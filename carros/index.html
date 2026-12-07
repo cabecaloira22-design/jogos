@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcas e Carros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: revista automotiva de banca, ficha técnica de concessionária; denso, confiante, rápido.
+   IDEA: a página se comporta como o catálogo de um salão do automóvel: estande por marca, ficha por carro.
+   PICTURE: fotos reais (Wikimedia) do carro-chefe ocupando o topo de cada marca; faixa de asfalto escura.
+   COLOUR and TYPE: asfalto #1b1d21, branco, vermelho de largada #e10600; Saira Condensed nos títulos, Saira no texto.
+   LAYOUT: barra de abas rolável no topo, grade de estandes, fichas em modal de tela cheia no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#141518,#eceef1);--mut:light-dark(#5d636b,#a3a9b2);--line:light-dark(#e2e2de,#2b2f36);--asf:#1b1d21;--red:#e10600;--ok:light-dark(#0f7a3d,#4cc27e);--bad:light-dark(#b3261e,#ff7b72);--soft:light-dark(#efefec,#22262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(26px,4vw,34px);font-weight:800}h3{font-size:22px;font-weight:600}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}.small{font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--asf);color:#fff;box-shadow:0 1px 0 #000}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font:800 24px/1 "Saira Condensed",sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:22px;height:22px;border-radius:50%;border:4px solid var(--red);position:relative}
+.logo i::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:9px;background:#fff;transform-origin:bottom;transform:translate(-50%,-100%) rotate(40deg)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;padding:0 12px;height:58px;display:flex;align-items:center;font-weight:600;font-size:15px;color:#c9ccd1;border-bottom:3px solid transparent}
+nav.tabs a.on{color:#fff;border-color:var(--red)}
+nav.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:700px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0}.logo{height:34px}nav.tabs{flex-basis:100%}nav.tabs a{height:44px}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#marcas"><i></i>Marcas e Carros</a>
+<nav class="tabs" id="tabs">
+<a href="#marcas" data-v="marcas">Marcas</a><a href="#carros" data-v="carros">Carros</a><a href="#comparar" data-v="comparar">Comparar</a><a href="#rankings" data-v="rankings">Rankings</a><a href="#grupos" data-v="grupos">Grupos</a><a href="#mercado" data-v="mercado">Mercado BR</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#glossario" data-v="glossario">Glossário</a>
+</nav></div></header>
+
+<style>
+.hero{background:var(--asf);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:clamp(24px,4vw,48px)}
+.hero p{color:#c9ccd1;max-width:56ch}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0}
+.stats b{display:block;font:800 clamp(30px,5vw,44px)/1 "Saira Condensed",sans-serif}
+.stats span{font-size:13px;color:#a3a9b2}
+.heroimg{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#2a2d33}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600}
+.heroimg figcaption a{color:#fff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+.search{flex:1 1 240px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.chip{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,.search:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.reg{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bcard{position:relative;display:block;text-decoration:none;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:190px}
+.bcard .ph{height:120px;background:var(--soft)}
+.bcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bcard .tx{padding:10px 14px 14px;border-top:4px solid var(--c,var(--red))}
+.bcard h3{font-size:26px;font-weight:800}
+.bcard .tx div{font-size:13px;color:var(--mut)}
+.bcard:hover h3{color:var(--red)}
+</style>
+<main id="v-marcas" class="view">
+<section class="hero"><div class="wrap">
+<div><h1>Todas as marcas, todos os carros, numa garagem só</h1>
+<p>História, criadores, onde cada marca é forte, os carros que marcaram época e os que estão à venda hoje, com potência, torque, preço lá fora e no Brasil, revenda, prós e contras.</p>
+<div class="stats" id="stats"></div></div>
+<figure class="heroimg" id="heroimg" style="margin:0"></figure>
+</div></section>
+<div class="wrap">
+<div class="bar"><input class="search" id="bq" type="search" placeholder="Buscar marca, país, criador ou grupo" aria-label="Buscar marca"><div id="regchips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+<div id="brandlist"></div>
+<p class="small mut" style="margin:30px 0">Primeira leva: marcas vendidas oficialmente no Brasil. Fotos: Wikipedia/Wikimedia Commons (podem mostrar outra geração do modelo). Preços e fichas são valores de referência da versão principal em 2026; confirme sempre na Tabela FIPE e no site da montadora.</p>
+</div>
+</main>
+
+<style>
+.bhero{position:relative;background:var(--asf);color:#fff}
+.bhero .ph{height:clamp(220px,40vw,420px);overflow:hidden;background:#2a2d33}
+.bhero .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.bhero .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:60px 0 22px}
+.bhero h1{font-size:clamp(44px,9vw,84px)}
+.back{display:inline-block;margin:14px 0 0;color:#fff;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0}
+.facts div{background:var(--card);padding:12px 14px}
+.facts b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.cols p{margin:0 0 12px;max-width:72ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box ul{margin:8px 0 0;padding-left:18px}.box li{margin:6px 0}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.ccard{display:flex;flex-direction:column;text-align:left;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:0;cursor:pointer}
+.ccard .ph{aspect-ratio:16/10;background:var(--soft);position:relative}
+.ccard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ccard h3{font-size:21px}
+.ccard .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:auto;padding-top:6px}
+.ccard .row b{white-space:nowrap}
+.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff}
+.tag.br{background:var(--red)}
+.ccard:hover h3{color:var(--red)}.ccard:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sil{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.sil svg{width:70%;height:auto;opacity:.5}
+</style>
+<main id="v-marca" class="view" hidden></main>
+
+<style>
+.vhead{padding:28px 0 8px}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.filters label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+select,.filters input{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer;font-size:15px}
+.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.more{display:flex;justify-content:center;margin:20px 0 40px}
+</style>
+<main id="v-carros" class="view" hidden><div class="wrap">
+<div class="vhead"><h1>Todos os carros</h1><p class="mut" id="ccount"></p></div>
+<input class="search" id="cq" type="search" placeholder="Buscar modelo, marca, motor..." aria-label="Buscar carro" style="width:100%">
+<div class="filters">
+<label>Região<select id="f-reg"></select></label>
+<label>Marca<select id="f-brand"></select></label>
+<label>Carroceria<select id="f-tipo"></select></label>
+<label>Combustível<select id="f-comb"></select></label>
+<label>Situação<select id="f-st"><option value="">Todas</option><option value="BR">À venda no Brasil</option><option value="GL">Atual, fora do Brasil</option><option value="IC">Ícone / fora de linha</option></select></label>
+<label>Preço máx. no Brasil<select id="f-preco"><option value="">Qualquer</option><option>100</option><option>150</option><option>200</option><option>300</option><option>500</option><option>1000</option></select></label>
+<label>Potência mínima<select id="f-cv"><option value="">Qualquer</option><option>100</option><option>150</option><option>200</option><option>300</option><option>500</option><option>700</option></select></label>
+<label>Ordenar<select id="f-ord"><option value="cv">Mais potentes</option><option value="pb">Mais baratos no Brasil</option><option value="pc">Mais caros no Brasil</option><option value="z">Mais rápidos (0-100)</option><option value="rv">Melhor revenda</option><option value="n">Nome</option></select></label>
+</div>
+<div class="grid" id="clist"></div>
+<div class="more"><button class="btn g" id="cmore">Mostrar mais</button></div>
+</div></main>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slot .ph{aspect-ratio:16/10;background:var(--soft)}.slot .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .in{padding:10px}
+.slot input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.slot h3{margin-top:8px;font-size:20px}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp th{font-size:13px;color:var(--mut);font-weight:500;width:18%}
+table.cmp td.w{color:var(--ok);font-weight:600}
+.mbar{height:6px;border-radius:3px;background:var(--soft);margin-top:4px}.mbar i{display:block;height:100%;border-radius:3px;background:var(--red)}
+@media(max-width:700px){.slots{grid-template-columns:1fr}.slot{display:grid;grid-template-columns:120px minmax(0,1fr)}.slot .ph{aspect-ratio:auto;height:100%;min-height:96px}table.cmp{font-size:14px}table.cmp th{width:26%}}
+</style>
+<main id="v-comparar" class="view" hidden><div class="wrap">
+<div class="vhead"><h1>Comparar carros</h1><p class="mut">Escolha até três carros. Em verde, o melhor de cada linha.</p></div>
+<datalist id="allcars"></datalist>
+<div class="slots" id="slots"></div>
+<div class="scroll" id="cmpt" style="margin-bottom:40px"></div>
+</div></main>
+
+<style>
+.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin:16px 0 40px}
+.rrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.rrow .n{font-weight:800;color:var(--mut);font-family:"Saira Condensed"}
+.rrow .v{font-weight:600;white-space:nowrap;text-align:right}
+.rrow .mbar{grid-column:2/4}
+@media(max-width:400px){.rk{grid-template-columns:1fr}}
+</style>
+<main id="v-rankings" class="view" hidden><div class="wrap">
+<div class="vhead"><h1>Rankings</h1><p class="mut">Calculados a partir das fichas do site. Toque num carro para abrir a ficha.</p></div>
+<div class="bar"><div id="rkchips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+<div class="rk" id="rklist"></div>
+</div></main>
+
+<style>
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gcard .bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gcard .bl a,.gcard .bl span{font-size:14px;padding:3px 10px;border-radius:14px;background:var(--soft);text-decoration:none}
+.gcard .bl a{background:var(--ink);color:var(--bg)}
+.tl{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 20px}
+.tl div{flex:none;width:150px;scroll-snap-align:start;border-top:3px solid var(--red);padding:8px 10px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{font:800 24px/1 "Saira Condensed";display:block;margin-top:6px}
+</style>
+<main id="v-grupos" class="view" hidden><div class="wrap">
+<div class="vhead"><h1>Quem é dono de quem</h1><p class="mut">Os grandes grupos e as marcas que controlam. Marcas em destaque têm página aqui no site.</p></div>
+<div class="grid" id="glist" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+<h2 style="margin:36px 0 6px">Linha do tempo das fundações</h2><p class="mut small">Arraste para o lado.</p>
+<div class="tl" id="tline"></div>
+</div></main>
+
+<main id="v-mercado" class="view" hidden></main>
+
+<style>
+.qbox{max-width:720px;margin:10px auto 50px}
+.qopts{display:grid;gap:8px;margin-top:14px}
+.qopts button{min-height:50px;text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:16px}
+.qopts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.qopts button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.qimg{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);margin-top:12px}.qimg img{width:100%;height:100%;object-fit:cover}
+.qprog{height:8px;background:var(--soft);border-radius:4px;margin:10px 0}.qprog i{display:block;height:100%;background:var(--red);border-radius:4px}
+</style>
+<main id="v-quiz" class="view" hidden><div class="wrap"><div class="qbox" id="quiz"></div></div></main>
+
+<style>
+.gl{columns:2 340px;column-gap:28px;margin:16px 0 40px}
+.gl div{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
+.gl b{font-family:"Saira Condensed";font-size:21px;display:block}
+</style>
+<main id="v-glossario" class="view" hidden><div class="wrap">
+<div class="vhead"><h1>Glossário</h1><p class="mut">Os termos que aparecem nas fichas, explicados sem enrolação.</p></div>
+<input class="search" id="gq" type="search" placeholder="Buscar termo" aria-label="Buscar termo" style="width:100%">
+<div class="gl" id="glos"></div>
+</div></main>
+
+<style>
+dialog#car{width:min(980px,100vw);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog#car::backdrop{background:rgba(0,0,0,.65)}
+@media(max-width:700px){dialog#car{border-radius:0;height:100dvh;max-height:100dvh}}
+.mh{position:relative;background:var(--asf)}
+.mh .ph{aspect-ratio:16/8;overflow:hidden}.mh .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mh .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:18px clamp(14px,3vw,28px) 28px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.badges span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--soft)}
+.badges .br{background:var(--red);color:#fff}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.spec div{background:var(--card);padding:10px 12px}
+.spec b{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.spec span{font-weight:600}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.price .box b{font:800 28px/1.1 "Saira Condensed";display:block;margin-top:4px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pc ul{margin:6px 0 0;padding-left:18px}.pc li{margin:4px 0}
+.pc .p h3{color:var(--ok)}.pc .c h3{color:var(--bad)}
+@media(max-width:600px){.pc{grid-template-columns:1fr}}
+.meter{display:flex;gap:4px;margin-top:6px}.meter i{flex:1;height:10px;border-radius:3px;background:var(--soft)}.meter i.on{background:var(--red)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts a{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+<dialog id="car" aria-label="Ficha do carro"><div id="carbody"></div></dialog>
+
+<footer class="wrap small mut" style="padding:20px max(4vw,14px) 40px;border-top:1px solid var(--line)">
+Fotos carregadas da Wikipedia/Wikimedia Commons, com crédito na página de cada imagem. Fichas técnicas: versão de referência de cada modelo; preços aproximados de 2026, sujeitos a mudança. Confira em <a href="https://veiculos.fipe.org.br/">veiculos.fipe.org.br</a>.
+</footer>
+
+<script>window.DB={brands:[],groups:[],gloss:[],mercado:null,add:function(b){this.brands.push(b)}};</script>
+<script src="data/glossario.js"></script>
+<script src="data/japao.js"></script>
+<script src="data/coreia.js"></script>
+<script src="data/china.js"></script>
+<script src="data/europa.js"></script>
+<script src="data/europa2.js"></script>
+<script src="data/eua.js"></script>
+<script src="data/mercado.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
