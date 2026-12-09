@@ -704,7 +704,8 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const $=id=>document.getElementById(id);
 
 const S={cats:new Set(CATS.map(c=>c.k)),sel:'BRA',tab:'all',hl:null,vav:false,vsel:null,mode:'crop'};
-let G={},paths={},P={},DL=[],saved=new Set();
+let G={},paths={},P={},DL=[],saved=new Set(),STAT=null;const RC={};
+const getStatic=c=>{if(!(c in RC))RC[c]=fetch(`receitas/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null);return RC[c]};
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const did=(c,n)=>c+'-'+slug(n);
 function setMode(m){
@@ -741,12 +742,12 @@ function colorVar(){return S.cats.size===1?`var(--${[...S.cats][0]})`:'var(--all
 
 function paintMap(){
   if(S.mode==='dish'){
-    for(const c in paths){const el=paths[c];const n=(P[c]||[]).filter(d=>saved.has(did(c,d[0]))).length;
-      el.style.fill=P[c]?`color-mix(in oklab, var(--dish) ${30+Math.min(60,n*6)}%, var(--land))`:'';
+    for(const c in paths){const el=paths[c];const n=STAT?(STAT[c]||0):(P[c]||[]).filter(d=>saved.has(did(c,d[0]))).length;
+      el.style.fill=P[c]?`color-mix(in oklab, var(--dish) ${STAT?25+Math.round(n/20*55):30+Math.min(60,n*6)}%, var(--land))`:'';
       el.classList.toggle('sel',c===S.sel);el.classList.remove('hl','dim')}
     if(S.sel&&paths[S.sel])paths[S.sel].parentNode.appendChild(paths[S.sel]);
     $('pins').innerHTML='';const L=$('legend');L.style.display='';
-    L.innerHTML=`<div>20 pratos típicos por país</div><div class="g" style="background:linear-gradient(90deg,color-mix(in oklab, var(--dish) 30%, var(--land)),var(--dish))"></div><div class="s"><span>sem receita aberta</span><span>muitas</span></div>`;
+    L.innerHTML=`<div>20 pratos típicos por país</div><div class="g" style="background:linear-gradient(90deg,color-mix(in oklab, var(--dish) 30%, var(--land)),var(--dish))"></div><div class="s"><span>${STAT?'poucas receitas':'sem receita aberta'}</span><span>${STAT?'20 receitas':'muitas'}</span></div>`;
     return;
   }
   const m=maxCnt(),cv=colorVar(),hl=S.hl?new Set(S.hl.o):null,vs=S.vsel!=null?new Set(VAV[S.vsel].p):null;
@@ -802,13 +803,13 @@ $('sheet').addEventListener('click',e=>{
 function drawDishSheet(){
   const el=$('sheet'),c=S.sel,L=P[c];
   if(!L){el.innerHTML=`<div class="sh"><h2>${esc(NM[c]||c)}</h2></div><div class="empty"><b>Este território não tem lista de pratos.</b><br>Escolha outro país no mapa.</div>`;return}
-  const n=L.filter(d=>saved.has(did(c,d[0]))).length;
-  el.innerHTML=`<div class="sh"><h2>${esc(NM[c])}</h2><div class="n"><b>${L.length}</b> pratos típicos${n?` · ${n} com receita pronta`:''}</div></div><div class="list dl">${L.map((d,i)=>`<button data-d="${i}"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span>${saved.has(did(c,d[0]))?'<span class="ok">Receita pronta</span>':''}</button>`).join('')}</div>`;
+  const full=STAT&&STAT[c]>=L.length;const n=full?L.length:L.filter(d=>saved.has(did(c,d[0]))).length;
+  el.innerHTML=`<div class="sh"><h2>${esc(NM[c])}</h2><div class="n"><b>${L.length}</b> pratos típicos${full?', todos com receita completa':n?` · ${n} com receita pronta`:''}</div></div><div class="list dl">${L.map((d,i)=>`<button data-d="${i}"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span>${!full&&saved.has(did(c,d[0]))?'<span class="ok">Receita pronta</span>':''}</button>`).join('')}</div>`;
 }
 function drawDishSide(){
   const el=$('dishside');if(S.mode!=='dish'){return}
   const rec=[...saved].slice(-14).reverse().map(id=>{const c=id.slice(0,3);const d=(P[c]||[]).findIndex(x=>did(c,x[0])===id);return d<0?null:{c,d}}).filter(Boolean);
-  el.innerHTML=`<div class="ds-side"><h2>Como funcionam as receitas</h2><p>As listas reúnem os pratos mais conhecidos de cada país, incluindo pães, doces e bebidas tradicionais onde fazem parte da mesa do dia a dia. A receita detalhada é escrita pelo Claude na primeira vez que alguém abre o prato e fica salva para as próximas visitas. As fotos abrem em busca de imagens reais do prato.</p>${rec.length?`<p style="margin-top:14px"><b style="color:var(--ink)">Receitas já prontas</b></p><div class="rc">${rec.map(r=>`<button data-c="${r.c}" data-d="${r.d}">${esc(P[r.c][r.d][0])} · ${esc(NM[r.c])}</button>`).join('')}</div>`:''}</div>`;
+  el.innerHTML=`<div class="ds-side"><h2>Como funcionam as receitas</h2><p>As listas reúnem os pratos mais conhecidos de cada país, incluindo pães, doces e bebidas tradicionais onde fazem parte da mesa do dia a dia. Cada prato tem uma receita completa, com ingredientes medidos, passo a passo e onde achar os ingredientes no Brasil. As fotos abrem em busca de imagens reais do prato.</p>${rec.length?`<p style="margin-top:14px"><b style="color:var(--ink)">Receitas já prontas</b></p><div class="rc">${rec.map(r=>`<button data-c="${r.c}" data-d="${r.d}">${esc(P[r.c][r.d][0])} · ${esc(NM[r.c])}</button>`).join('')}</div>`:''}</div>`;
 }
 $('dishside').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){S.sel=b.dataset.c;paintMap();drawSheet();openDish(b.dataset.c,+b.dataset.d)}});
 function drawTrail(){
@@ -990,7 +991,7 @@ function openDish(c,i){
   dbd.innerHTML=`<div id="fot"></div><p class="lead">${esc(d[1])}</p>
   <div class="ph"><a class="p" href="https://www.google.com/search?tbm=isch&q=${qy}" target="_blank" rel="noopener">Ver fotos reais</a><a href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(d[0])}" target="_blank" rel="noopener">Wikipédia</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(d[0]+' receita')}" target="_blank" rel="noopener">Vídeos da receita</a></div>
   <div class="rec" id="rec"><div class="st"><span class="sp"></span>Procurando a receita salva...</div></div>
-  <p class="ft">As fotos abrem fora desta página, numa busca de imagens reais. A receita é escrita pelo Claude e salva para as próximas visitas; confira quantidades de pimenta e sal ao seu gosto.</p>`;
+  <p class="ft">As fotos abrem fora desta página, numa busca de imagens reais. As receitas foram escritas pelo Claude; ajuste sal e pimenta ao seu gosto.</p>`;
   dlg.classList.add('on');document.body.style.overflow='hidden';$('pn').scrollTop=0;$('dclose').focus();
   loadRecipe(c,d);wikiPhoto(d);
 }
@@ -1014,8 +1015,11 @@ async function loadRecipe(c,d,force){
   if(db&&!force){
     try{const snap=await Promise.race([db.doc('recipes/'+id).get(),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
       if(!cur())return;
-      if(snap.exists&&snap.data().text){showRec(box,snap.data().text,c,d,true);return}}catch(e){}
+      if(snap.exists&&snap.data().text){showRec(box,snap.data().text,c,d,'db');return}}catch(e){}
   }
+  if(!force){const st=await getStatic(c);const i=P[c].indexOf(d);
+    if(!cur())return;
+    if(st&&st[i]){showRec(box,st[i],c,d,'static');return}}
   if(!cur())return;
   const sm=await getSm();
   if(!sm){box.innerHTML=`<div class="st">A receita detalhada é escrita pelo Claude e só aparece na versão do Atlas aberta no Claude:&nbsp;<a href="https://claude.ai/artifact/KknKVsUkLt6fSfAe9Y9p4N" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">abrir no Claude</a>.</div>`;return}
@@ -1024,7 +1028,7 @@ async function loadRecipe(c,d,force){
   try{
     const r=await sm(recipePrompt(c,d),{signal:my.signal,modelTier:'default',onText:({text})=>{if(cur()&&$('live'))$('live').innerHTML=md(text)}});
     if(!cur())return;
-    showRec(box,r.text,c,d,false);
+    showRec(box,r.text,c,d,'new');
     if(db&&r.text&&!r.truncated){try{await db.doc('recipes/'+id).set({text:r.text,name:d[0],country:c,at:Date.now()});saved.add(id);paintMap();drawSheet();drawDishSide()}catch(e){}}
   }catch(e){
     if(my.signal.aborted||!cur())return;
@@ -1033,9 +1037,10 @@ async function loadRecipe(c,d,force){
     $('retry').onclick=()=>loadRecipe(c,d,true);
   }finally{if(ac===my)ac=null}
 }
-function showRec(box,text,c,d,fromDb){
-  box.innerHTML=md(text)+`<div class="st" style="margin-top:20px">${fromDb?'Receita salva.':'Receita nova, salva para as próximas visitas.'}<button id="regen">Escrever outra versão</button></div>`;
-  $('regen').onclick=()=>loadRecipe(c,d,true);
+function showRec(box,text,c,d,src){
+  const lab={static:'Receita do Atlas.',db:'Receita salva por você.',new:'Receita nova, salva para as próximas visitas.'}[src];
+  box.innerHTML=md(text)+`<div class="st" style="margin-top:20px">${lab}<button id="regen" style="display:none">Escrever outra versão</button></div>`;
+  getSm().then(sm=>{const b=$('regen');if(sm&&b&&$('dt').textContent===d[0]){b.style.display='';b.onclick=()=>loadRecipe(c,d,true)}});
 }
 
 function boot(geo){
@@ -1044,7 +1049,7 @@ function boot(geo){
   document.querySelectorAll('#cs path').forEach(p=>paths[p.dataset.c]=p);
   let h=location.hash.slice(1).toUpperCase();const dm=h.startsWith('PRATOS-');if(dm)h=h.slice(7);if(NM[h]&&G[h])S.sel=h;
   render();applyView();
-  fetch('pratos.json').then(r=>r.json()).then(d=>{P=d;DL=[];for(const c in P)P[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1])}));if(dm)setMode('dish');else drawCats();initDb()}).catch(()=>{});
+  fetch('pratos.json').then(r=>r.json()).then(d=>{P=d;DL=[];for(const c in P)P[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1])}));if(dm)setMode('dish');else drawCats();initDb();fetch('receitas/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j){STAT=j;paintMap();drawSheet()}}).catch(()=>{})}).catch(()=>{});
 }
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase().replace('PRATOS-','');if(h!==S.sel&&NM[h]&&G[h])select(h,false)});
 drawCats();drawSheet();drawRank();
