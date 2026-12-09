@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas das Origens</title>
+<meta name="claude:search" content="Mapa-múndi interativo que mostra onde nasceram as frutas, hortaliças, especiarias, grãos e bebidas que comemos, com uma aba de 20 pratos típicos por país, links para fotos reais e receitas detalhadas escritas sob demanda. Clique num país para ver a lista de cultivos domesticados ali, com nome científico e uma curiosidade, ou busque um alimento para acender seus países de origem. Inclui filtros por categoria, ranking dos maiores berços agrícolas e os centros de origem de Vavilov. Parece um atlas botânico moderno com mapa coroplético.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday learning: curious, rich in facts, calm controls
+   IDEA a botanical seed atlas: each country a seed packet of the plants born there
+   PICTURE the world map, filled by how many crops were domesticated in each country
+   COLOUR white ground, sea in pale leaf green, category colours from produce (mango, leaf, chili, wheat, cacao)
+   TYPE Fraunces for names and titles + Figtree for text
+   LAYOUT title and search across the top, map left and country sheet right on a laptop; on a phone map then sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1513);--ink:light-dark(#14201c,#e8efe9);--mut:light-dark(#566660,#9fb0a8);--sea:light-dark(#dcefe6,#10241f);--land:light-dark(#eef1ec,#22302b);--edge:light-dark(#ffffff,#0d1513);--line:light-dark(#dfe6e1,#2a3833);--card:light-dark(#f6f8f5,#16211e);--acc:light-dark(#1f7a4d,#5fd39a);
+--F:light-dark(#e57a10,#ffa040);--V:light-dark(#2f8f3f,#5cc96b);--E:light-dark(#cc2f24,#ff6a5c);--G:light-dark(#b98a00,#e8bd3a);--B:light-dark(#7a4a32,#c48b68);--dish:light-dark(#d4512a,#ff8a5c);--all:light-dark(#1f7a4d,#4fc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px 32px;align-items:end;padding-bottom:12px}
+.top h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.top p{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.find{position:relative}
+.find input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 44px 0 16px;background:var(--card);font-size:16px}
+.find input:focus{border-color:var(--acc);outline:none}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.find .x{position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;display:none}
+.res{position:absolute;left:0;right:0;top:56px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgb(0 0 0/.14);max-height:360px;overflow:auto;display:none}
+.res button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:10px 14px;min-height:44px}
+.res button:hover,.res button.on{background:var(--card)}
+.res small{color:var(--mut);margin-left:auto;white-space:nowrap}
+.res i{color:var(--mut)}
+.res .h{padding:8px 14px 2px;font-size:13px;color:var(--mut);font-weight:600}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+</style>
+<header class="band wrap top" style="padding-bottom:12px">
+  <div>
+    <h1>De onde vem o que você come</h1>
+    <p>Clique em um país para ver as frutas, hortaliças, especiarias, grãos e bebidas domesticados ali, ou abra a aba de pratos típicos: 20 pratos por país, cada um com fotos reais e receita detalhada.</p>
+  </div>
+  <div class="find">
+    <label for="q" style="position:absolute;left:-9999px">Buscar alimento ou país</label>
+    <input id="q" type="search" placeholder="Buscar feijoada, manga, Peru..." autocomplete="off">
+    <button class="x" id="qx" aria-label="Limpar busca">×</button>
+    <div class="res" id="res" role="listbox"></div>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.chip .d{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:color-mix(in oklab,var(--c) 16%,var(--bg));border-color:var(--c)}
+.chip b{font-weight:500;color:var(--mut);font-size:14px}
+.bar .sp{flex:1}
+@media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar>*{flex:none}.bar .sp{display:none}}
+.mode{min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<style>
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:12px}
+.seg button{min-height:44px;padding:6px 18px;border-radius:10px;border:0;background:none;font-weight:700;font-size:16px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.seg button span{font-weight:500;font-size:14px;margin-left:6px;color:var(--mut)}
+.dishmode .crop-only{display:none!important}
+.dish-only{display:none}
+.dishmode .dish-only{display:block}
+</style>
+<div class="band wrap" style="padding-block:0"><div class="seg" id="seg" role="tablist"><button data-m="crop" aria-pressed="true">Cultivos de origem</button><button data-m="dish" aria-pressed="false">Pratos típicos<span>3.400</span></button></div></div>
+<nav class="band wrap bar" style="padding-block:0 12px" id="cats" aria-label="Categorias"></nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:'map sheet' 'rank sheet';grid-template-rows:auto 1fr;gap:24px;align-items:start;padding-top:0}
+.main>section:first-child{grid-area:map}.sheet{grid-area:sheet}.rankbox{grid-area:rank;padding-top:8px}
+.mapbox{position:relative;background:var(--sea);border-radius:18px;overflow:hidden;aspect-ratio:1000/500;user-select:none;-webkit-user-select:none}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.mapbox svg.drag{cursor:grabbing}
+.c{fill:var(--land);stroke:var(--edge);stroke-width:.6px;vector-effect:non-scaling-stroke;transition:fill .25s}
+.c:hover{stroke:var(--ink);stroke-width:1.2px}
+.c.sel{stroke:var(--ink);stroke-width:2.2px}
+.c.hl{stroke:var(--ink);stroke-width:1.6px}
+.c.dim{opacity:.35}
+.pin{fill:var(--ink);stroke:var(--bg);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.ring{fill:none;stroke:var(--ink);stroke-width:1.5px;vector-effect:non-scaling-stroke;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(.4);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:600;line-height:1}
+.legend{position:absolute;left:12px;bottom:12px;background:color-mix(in oklab,var(--bg) 88%,transparent);border-radius:10px;padding:8px 12px;font-size:13px;max-width:calc(100% - 24px)}
+.legend .g{height:10px;width:170px;max-width:100%;border-radius:5px;margin:4px 0 2px}
+.legend .s{display:flex;justify-content:space-between;color:var(--mut)}
+.legend .vv{display:flex;flex-wrap:wrap;gap:4px 10px;max-width:380px}
+.legend .vv span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend .vv i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:5px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);display:none;z-index:5}
+.trail{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.trail.on{display:flex}
+.trail .vv{display:flex;flex-wrap:wrap;gap:6px}
+.trail .vv button{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:500}
+.trail .vv button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.trail .vv i{width:11px;height:11px;border-radius:3px}
+.trail b{font-family:Fraunces,Georgia,serif;font-size:18px}
+.trail button{margin-left:auto;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px;font-weight:600}
+.hint{font-size:14px;color:var(--mut);margin:8px 2px 0}
+@media(max-width:980px){.main{grid-template-columns:1fr;grid-template-areas:'map' 'sheet' 'rank';grid-template-rows:auto}}
+@media(max-width:600px){.legend{top:8px;bottom:auto;left:8px}.mapbox{aspect-ratio:1000/600;border-radius:14px}.legend .g{width:120px}.legend .vv{max-width:260px}.legend{font-size:12px;padding:6px 9px}}
+</style>
+<main class="band wrap main">
+  <section aria-label="Mapa">
+    <div class="mapbox" id="mapbox">
+      <svg id="map" viewBox="0 30 1000 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa-múndi com o número de cultivos originários de cada país">
+        <g id="vp"><g id="cs"></g><g id="pins"></g></g>
+      </svg>
+      <div class="zoom"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zr" aria-label="Ver o mundo todo" style="font-size:15px">⟲</button></div>
+      <div class="legend" id="legend"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="trail crop-only" id="trail"></div>
+    <p class="hint">Arraste para mover; use os botões + e −, a roda do mouse ou dois dedos para aproximar. Países pequenos também aparecem na busca.</p>
+  </section>
+
+<style>
+.sheet{border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+@media(min-width:981px){.sheet{position:sticky;top:12px;max-height:calc(100svh - 24px);display:flex;flex-direction:column}.sheet .list{overflow:auto}}
+.sh{padding:18px 18px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.sh h2{font-size:clamp(28px,3vw,36px)}
+.sh .n{color:var(--mut);margin:6px 0 12px}
+.sh .n b{color:var(--ink);font-size:20px;font-family:Fraunces,Georgia,serif}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin-bottom:12px}
+.mix span{height:100%;background:var(--c)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.tabs button .d{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tabs button[aria-pressed=true]{border-color:var(--c);background:color-mix(in oklab,var(--c) 15%,var(--bg))}
+.list{padding:6px 0}
+.it{padding:12px 18px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it.cur{background:color-mix(in oklab,var(--c) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--c)}
+.it .t{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.it h3{font-size:19px;font-weight:600}
+.it .sci{font-style:italic;color:var(--mut);font-size:14px}
+.it .k{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--c);margin-left:auto;white-space:nowrap}
+.it .k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.it p{margin:4px 0 6px;font-size:15px}
+.it .o{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.it .o button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;min-height:32px;font-size:13px}
+.it .o button.me{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it .o .see{border-color:var(--acc);color:var(--acc);background:none;font-weight:600}
+.empty{padding:22px 18px;color:var(--mut)}
+.empty b{color:var(--ink)}
+.empty .o{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.empty .o button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px}
+</style>
+  <aside class="sheet" id="sheet" aria-live="polite"></aside>
+  <section class="rankbox" aria-label="Ranking">
+    <div class="dish-only" id="dishside"></div>
+    <div class="two crop-only">
+      <h2>Os grandes berços agrícolas</h2>
+      <p class="lead" id="ranklead">Países com mais cultivos originários neste atlas, por categoria.</p>
+      <div class="rank" id="rank"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.dl{padding:4px 0}
+.dl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 18px}
+.dl button:last-child{border-bottom:0}
+.dl button:hover{background:var(--card)}
+.dl b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.2}
+.dl span.ds{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+.dl .ok{font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap;margin-top:4px}
+.ds-side h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.ds-side p{color:var(--mut);margin:0 0 12px}
+.ds-side .rc{display:flex;flex-wrap:wrap;gap:6px}
+.ds-side .rc button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px}
+.dlg{position:fixed;inset:0;z-index:50;display:none;background:rgb(10 20 16/.45)}
+.dlg.on{display:block}
+.dlg .pn{position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);background:var(--bg);overflow:auto;box-shadow:-10px 0 40px rgb(0 0 0/.2);overscroll-behavior:contain}
+.dlg .hd{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:12px;align-items:flex-start;z-index:2}
+.dlg .hd h2{font-size:clamp(28px,4vw,40px)}
+.dlg .hd .co{color:var(--mut);margin-top:4px;font-size:15px}
+.dlg .cl{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.dlg .bd{padding:16px 20px 40px}
+.dlg .lead{font-size:17px;margin:0 0 14px}
+.fot{margin:0 0 16px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.fot img{display:block;width:100%;max-height:420px;object-fit:cover}
+.fot figcaption{font-size:13px;color:var(--mut);padding:8px 12px}
+.fot figcaption a{color:var(--acc)}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px;margin-bottom:18px}
+.ph a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:1.5px solid var(--dish);color:var(--dish);font-weight:700;text-decoration:none;padding:6px 12px;text-align:center}
+.ph a.p{background:var(--dish);color:#fff}
+.rec{border-top:1px solid var(--line);padding-top:6px}
+.rec h3{font-size:22px;margin:22px 0 8px}
+.rec h4{font-size:16px;margin:14px 0 4px;font-family:Figtree,system-ui,sans-serif}
+.rec p{margin:8px 0}
+.rec ul,.rec ol{margin:6px 0;padding-left:22px}
+.rec li{margin:5px 0}
+.rec ol li::marker{font-weight:700;color:var(--dish)}
+.rec .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rec .meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.st{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card);color:var(--mut);font-size:15px;margin:10px 0}
+.st .sp{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--dish);animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st button{margin-left:auto;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:4px 12px;font-weight:600}
+.dlg .ft{font-size:13px;color:var(--mut);margin-top:24px}
+@media(max-width:600px){.dlg .pn{width:100%}.dlg .hd{padding:12px 16px}.dlg .bd{padding:14px 16px 40px}.dl button{padding:12px 16px}}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="pn" id="pn"><div class="hd"><div><h2 id="dt"></h2><div class="co" id="dco"></div></div><button class="cl" id="dclose" aria-label="Fechar">×</button></div><div class="bd" id="dbd"></div></div></div>
+
+<style>
+.vavwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;align-items:start}
+.vavwrap .vav{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.two h2,.vavwrap h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}.two .lead,.vavwrap .lead{color:var(--mut);margin:0 0 16px}
+.two h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.two .lead{color:var(--mut);margin:0 0 16px}
+.rank{display:grid;gap:6px}
+.rank button{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;border:0;background:none;padding:4px 0;text-align:left;min-height:36px}
+.rank .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .tr{display:flex;height:16px;border-radius:4px;overflow:hidden}
+.rank .tr span{background:var(--c);height:100%}
+.rank .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rank button:hover .nm{color:var(--acc)}
+.vav{display:grid;gap:10px}
+.vav button{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px}
+.vav button i{width:14px;height:14px;border-radius:3px;margin-top:5px}
+.vav b{display:block;font-size:16px}
+.vav span{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.vavwrap{grid-template-columns:1fr}.rank button{grid-template-columns:7.5em minmax(0,1fr) 2.2em}}
+</style>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap vavwrap">
+    <div>
+      <h2>Os centros de Vavilov</h2>
+      <p class="lead">Em 1926 o botânico russo Nikolai Vavilov propôs que a agricultura nasceu em poucos centros de grande diversidade. Toque em um centro para vê-lo no mapa.</p>
+      <div class="vav" id="vav"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about h2{font-size:26px;margin-bottom:8px}
+.about p,.about li{font-size:15px;color:var(--mut)}
+.about ol{padding-left:20px;margin:0}
+.about li{margin-bottom:6px}
+.about a{color:var(--acc)}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="band">
+  <div class="wrap about">
+    <div>
+      <h2>Como ler este atlas</h2>
+      <p>"Origem" aqui significa o lugar onde a planta foi domesticada ou, quando ela é colhida da natureza, onde cresce nativamente. As regiões antigas foram atribuídas aos países atuais, então uma mesma planta pode aparecer em vários países vizinhos.</p>
+      <p>Variedades criadas mais tarde, como o brócolis italiano ou a couve-de-bruxelas belga, aparecem no país onde foram selecionadas, com a origem da espécie explicada na nota. Muitos países cultivam muito e não foram berço de nada: isso é normal, pois a domesticação aconteceu em poucos lugares.</p>
+      <p id="tot"></p>
+    </div>
+    <div>
+      <h2>Fontes</h2>
+      <ol>
+        <li>Khoury CK et al. Origins of food crops connect countries worldwide. Proc R Soc B, 2016. <a href="https://doi.org/10.1098/rspb.2016.0792">doi:10.1098/rspb.2016.0792</a></li>
+        <li>Vavilov NI. The origin, variation, immunity and breeding of cultivated plants. Chronica Botanica, 1951 (original de 1926).</li>
+        <li>Meyer RS, DuVal AE, Jensen HR. Patterns and processes in crop domestication. New Phytologist, 2012. <a href="https://doi.org/10.1111/j.1469-8137.2012.04253.x">doi:10.1111/j.1469-8137.2012.04253.x</a></li>
+        <li>Matsuoka Y et al. A single domestication for maize shown by multilocus microsatellite genotyping. PNAS, 2002. <a href="https://doi.org/10.1073/pnas.052125199">doi:10.1073/pnas.052125199</a></li>
+        <li>Olsen KM, Schaal BA. Evidence on the origin of cassava. PNAS, 1999. <a href="https://doi.org/10.1073/pnas.96.10.5586">doi:10.1073/pnas.96.10.5586</a></li>
+        <li>Zarrillo S et al. The use and domestication of Theobroma cacao during the mid-Holocene in the upper Amazon. Nature Ecology &amp; Evolution, 2018. <a href="https://doi.org/10.1038/s41559-018-0697-x">doi:10.1038/s41559-018-0697-x</a></li>
+        <li>Wu GA et al. Genomics of the origin and evolution of Citrus. Nature, 2018. <a href="https://doi.org/10.1038/nature25447">doi:10.1038/nature25447</a></li>
+        <li>Duan N et al. Genome re-sequencing reveals the history of apple. Nature Communications, 2017. <a href="https://doi.org/10.1038/s41467-017-00336-7">doi:10.1038/s41467-017-00336-7</a></li>
+        <li>Renner SS et al. A chromosome-level genome of a Kordofan melon illuminates the origin of domesticated watermelons. PNAS, 2021. <a href="https://doi.org/10.1073/pnas.2101486118">doi:10.1073/pnas.2101486118</a></li>
+        <li>Bertioli DJ et al. The genome sequences of Arachis duranensis and Arachis ipaensis, the diploid ancestors of cultivated peanut. Nature Genetics, 2016. <a href="https://doi.org/10.1038/ng.3517">doi:10.1038/ng.3517</a></li>
+        <li>Embrapa. Manga: 500 perguntas, 500 respostas; e Kew Gardens, Plants of the World Online (<a href="https://powo.science.kew.org">powo.science.kew.org</a>), para distribuição nativa das espécies.</li>
+      </ol>
+      <p style="margin-top:14px">Mapa: Natural Earth (1:110 milhões), domínio público.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const NAMES="AFG:Afeganistão|AGO:Angola|ALB:Albânia|ARE:Emirados Árabes Unidos|ARG:Argentina|ARM:Armênia|ATF:Terras Austrais Francesas|AUS:Austrália|AUT:Áustria|AZE:Azerbaijão|BDI:Burundi|BEL:Bélgica|BEN:Benin|BFA:Burkina Faso|BGD:Bangladesh|BGR:Bulgária|BHS:Bahamas|BIH:Bósnia e Herzegovina|BLR:Belarus|BLZ:Belize|BOL:Bolívia|BRA:Brasil|BRN:Brunei|BTN:Butão|BWA:Botsuana|CAF:República Centro-Africana|CAN:Canadá|CHE:Suíça|CHL:Chile|CHN:China|CIV:Costa do Marfim|CMR:Camarões|COD:RD do Congo|COG:Congo|COL:Colômbia|CRI:Costa Rica|CUB:Cuba|CYP:Chipre|CZE:Tchéquia|DEU:Alemanha|DJI:Djibuti|DNK:Dinamarca|DOM:República Dominicana|DZA:Argélia|ECU:Equador|EGY:Egito|ERI:Eritreia|ESH:Saara Ocidental|ESP:Espanha|EST:Estônia|ETH:Etiópia|FIN:Finlândia|FJI:Fiji|FLK:Ilhas Malvinas|FRA:França|GAB:Gabão|GBR:Reino Unido|GEO:Geórgia|GHA:Gana|GIN:Guiné|GMB:Gâmbia|GNB:Guiné-Bissau|GNQ:Guiné Equatorial|GRC:Grécia|GRL:Groenlândia|GTM:Guatemala|GUY:Guiana|HND:Honduras|HRV:Croácia|HTI:Haiti|HUN:Hungria|IDN:Indonésia|IND:Índia|IRL:Irlanda|IRN:Irã|IRQ:Iraque|ISL:Islândia|ISR:Israel|ITA:Itália|JAM:Jamaica|JOR:Jordânia|JPN:Japão|KAZ:Cazaquistão|KEN:Quênia|KGZ:Quirguistão|KHM:Camboja|KOR:Coreia do Sul|KWT:Kuwait|LAO:Laos|LBN:Líbano|LBR:Libéria|LBY:Líbia|LKA:Sri Lanka|LSO:Lesoto|LTU:Lituânia|LUX:Luxemburgo|LVA:Letônia|MAR:Marrocos|MDA:Moldávia|MDG:Madagascar|MEX:México|MKD:Macedônia do Norte|MLI:Mali|MMR:Mianmar|MNE:Montenegro|MNG:Mongólia|MOZ:Moçambique|MRT:Mauritânia|MWI:Malawi|MYS:Malásia|NAM:Namíbia|NCL:Nova Caledônia|NER:Níger|NGA:Nigéria|NIC:Nicarágua|NLD:Países Baixos|NOR:Noruega|NPL:Nepal|NZL:Nova Zelândia|OMN:Omã|PAK:Paquistão|PAN:Panamá|PER:Peru|PHL:Filipinas|PNG:Papua-Nova Guiné|POL:Polônia|PRI:Porto Rico|PRK:Coreia do Norte|PRT:Portugal|PRY:Paraguai|PSE:Palestina|QAT:Catar|ROU:Romênia|RUS:Rússia|RWA:Ruanda|SAU:Arábia Saudita|SDN:Sudão|SEN:Senegal|SLB:Ilhas Salomão|SLE:Serra Leoa|SLV:El Salvador|SOM:Somália|SRB:Sérvia|SSD:Sudão do Sul|SUR:Suriname|SVK:Eslováquia|SVN:Eslovênia|SWE:Suécia|SWZ:Essuatíni|SYR:Síria|TCD:Chade|TGO:Togo|THA:Tailândia|TJK:Tajiquistão|TKM:Turcomenistão|TLS:Timor-Leste|TTO:Trinidad e Tobago|TUN:Tunísia|TUR:Turquia|TWN:Taiwan|TZA:Tanzânia|UGA:Uganda|UKR:Ucrânia|URY:Uruguai|USA:Estados Unidos|UZB:Uzbequistão|VEN:Venezuela|VNM:Vietnã|VUT:Vanuatu|XKX:Kosovo|YEM:Iêmen|ZAF:África do Sul|ZMB:Zâmbia|ZWE:Zimbábue";
+const NM={};NAMES.split('|').forEach(s=>{const [k,v]=s.split(':');NM[k]=v});
+const RAW=`Abacaxi|Ananas comosus|F|BRA,PRY|Domesticado na bacia do Paraná-Paraguai; os portugueses o levaram à África e à Ásia.
+Caju|Anacardium occidentale|F|BRA|Nativo do litoral do Nordeste; a castanha é o fruto verdadeiro e o "caju" é o pedúnculo.
+Goiaba|Psidium guajava|F|MEX,GTM,COL,PER|Nativa da América tropical, do sul do México ao norte da América do Sul.
+Mamão|Carica papaya|F|MEX,GTM,BLZ,HND|Domesticado no sul do México e na América Central.
+Maracujá-azedo|Passiflora edulis|F|BRA,PRY,ARG|Nativo do sul do Brasil, Paraguai e norte da Argentina; o Brasil é o maior produtor.
+Maracujá-doce|Passiflora alata|F|BRA|Espécie brasileira de polpa doce, comum na Mata Atlântica.
+Granadilla|Passiflora ligularis|F|PER,ECU,COL,BOL|Maracujá dos Andes, de casca dura e polpa adocicada.
+Abacate|Persea americana|F|MEX,GTM|Domesticado na Mesoamérica há mais de 5 mil anos.
+Cupuaçu|Theobroma grandiflorum|F|BRA|Parente do cacau, nativo da Amazônia oriental.
+Açaí|Euterpe oleracea|F|BRA|Palmeira do estuário amazônico, base da alimentação ribeirinha no Pará.
+Acerola|Malpighia emarginata|F|MEX,CUB,DOM,VEN|Nativa do Caribe, Iucatã e norte da América do Sul; uma das maiores fontes de vitamina C.
+Pitanga|Eugenia uniflora|F|BRA,URY,ARG,PRY|Nativa da Mata Atlântica e do Pampa.
+Jabuticaba|Plinia cauliflora|F|BRA|Frutifica direto no tronco; endêmica do Sudeste brasileiro, inclusive Minas Gerais.
+Grumixama|Eugenia brasiliensis|F|BRA|Cereja nativa da Mata Atlântica, de cor roxa escura.
+Uvaia|Eugenia pyriformis|F|BRA|Fruta ácida e perfumada da Mata Atlântica.
+Cambuci|Campomanesia phaea|F|BRA|Fruta da Serra do Mar paulista, de formato de disco voador.
+Araçá|Psidium cattleyanum|F|BRA|Parente da goiaba, nativo do litoral do Sul e Sudeste.
+Gabiroba|Campomanesia xanthocarpa|F|BRA,PRY,ARG|Fruta de cerrado e mata, comum no interior de Minas e do Sul.
+Cereja-do-rio-grande|Eugenia involucrata|F|BRA|Nativa do Sul e Sudeste do Brasil.
+Camu-camu|Myrciaria dubia|F|PER,BRA|Arbusto de várzea amazônica, campeão de vitamina C.
+Cagaita|Eugenia dysenterica|F|BRA|Fruta típica do cerrado do Brasil Central.
+Graviola|Annona muricata|F|CUB,DOM,HTI,JAM,PRI,COL|Nativa das Antilhas e do norte da América do Sul.
+Fruta-do-conde (pinha)|Annona squamosa|F|CUB,JAM,DOM|Nativa das Antilhas; chegou à Bahia no século XVII.
+Cherimoia|Annona cherimola|F|ECU,PER|Nativa dos vales andinos do Equador e Peru.
+Biribá|Annona mucosa|F|BRA,PER|Anonácea da Amazônia, de polpa cremosa.
+Araticum|Annona crassiflora|F|BRA|Anonácea do cerrado, também chamada marolo em Minas.
+Pequi|Caryocar brasiliense|F|BRA|Símbolo da culinária do cerrado (Goiás e norte de Minas).
+Buriti|Mauritia flexuosa|F|BRA,VEN,COL,PER|Palmeira das veredas e várzeas, de polpa alaranjada rica em betacaroteno.
+Bacuri|Platonia insignis|F|BRA|Fruta amazônica do Pará e Maranhão, usada em doces e sorvetes.
+Cajá (taperebá)|Spondias mombin|F|BRA,COL,VEN,MEX|Nativa da América tropical; muito usada em sucos no Norte e Nordeste.
+Umbu|Spondias tuberosa|F|BRA|Árvore da caatinga que guarda água nas raízes; base da umbuzada.
+Seriguela|Spondias purpurea|F|MEX,GTM|Domesticada na Mesoamérica; muito popular no Nordeste.
+Mangaba|Hancornia speciosa|F|BRA|Fruta de cerrado e restinga; é a fruta-símbolo de Sergipe.
+Jenipapo|Genipa americana|F|BRA,COL,VEN|Usado em licores e como tinta corporal por povos indígenas.
+Murici|Byrsonima crassifolia|F|BRA,MEX,VEN,COL|Fruta pequena e ácida, nativa do México ao Brasil.
+Sapoti|Manilkara zapota|F|MEX,GTM,BLZ|Nativo do Iucatã; a seiva (chicle) originou a goma de mascar.
+Mamey|Pouteria sapota|F|MEX,GTM|Fruta mesoamericana de polpa alaranjada e cremosa.
+Abiu|Pouteria caimito|F|PER,BRA|Fruta amazônica de polpa gelatinosa e doce.
+Lúcuma|Pouteria lucuma|F|PER,ECU,CHL|Fruta andina usada em sorvetes no Peru.
+Canistel|Pouteria campechiana|F|MEX,GTM|Conhecida como "fruta-ovo" pela polpa seca e amarela.
+Caimito|Chrysophyllum cainito|F|CUB,JAM,DOM|Fruta antilhana de corte em formato de estrela.
+Abricó-de-são-domingos|Mammea americana|F|CUB,DOM,HTI,JAM|Nativo das Antilhas, de polpa alaranjada.
+Sapota-preta|Diospyros nigra|F|MEX,GTM|Parente do caqui com polpa escura de sabor achocolatado.
+Pupunha|Bactris gasipaes|F|PER,BRA,COL,BOL|Única palmeira domesticada de fato pelos povos amazônicos.
+Tucumã|Astrocaryum aculeatum|F|BRA|Palmeira amazônica, famosa no "x-caboquinho" de Manaus.
+Sapota-do-solimões|Quararibea cordata|F|BRA,PER,COL|Fruta da Amazônia ocidental, de polpa laranja e fibrosa.
+Ingá|Inga edulis|F|BRA,PER,COL,ECU|Vagem de polpa branca e doce, cultivada desde tempos pré-colombianos.
+Pitomba|Talisia esculenta|F|BRA|Fruta do Nordeste e da Amazônia, parente da lichia.
+Jatobá|Hymenaea courbaril|F|BRA,COL,VEN|A polpa farinácea vira farinha e bolo no cerrado.
+Pitaia|Selenicereus undatus|F|MEX,GTM|Cacto trepador mesoamericano, hoje cultivado no Vietnã e no Brasil.
+Figo-da-índia|Opuntia ficus-indica|F|MEX|Cacto domesticado no México, espalhado pelo Mediterrâneo pelos espanhóis.
+Physalis|Physalis peruviana|F|PER,ECU,COL|Nativa dos Andes, também chamada camapu.
+Tamarilho (tomate-de-árvore)|Solanum betaceum|F|PER,ECU,BOL|Fruta andina parente do tomate.
+Naranjilla (lulo)|Solanum quitoense|F|ECU,COL|Fruta andina usada em sucos no Equador e Colômbia.
+Pepino-doce|Solanum muricatum|F|PER,ECU,COL|Fruta andina com sabor entre melão e pepino.
+Morango|Fragaria × ananassa|F|CHL,USA,CAN,FRA|Híbrido do morango-da-virgínia (América do Norte) com o chileno, surgido na França no século XVIII.
+Mirtilo|Vaccinium corymbosum|F|USA,CAN|Domesticado nos EUA no início do século XX.
+Cranberry|Vaccinium macrocarpon|F|USA,CAN|Nativo dos pântanos do nordeste da América do Norte.
+Uva americana (Isabel, Niágara)|Vitis labrusca|F|USA|Espécie norte-americana que deu origem às uvas de mesa e de suco mais comuns no Brasil.
+Uva muscadínia|Vitis rotundifolia|F|USA|Uva nativa do sudeste dos EUA.
+Asimina (pawpaw)|Asimina triloba|F|USA,CAN|Maior fruta nativa da América do Norte, parente da graviola.
+Caqui-americano|Diospyros virginiana|F|USA|Nativo do leste dos EUA.
+Feijoa (goiaba-serrana)|Acca sellowiana|F|BRA,URY|Nativa das serras do Sul do Brasil e do Uruguai.
+Maqui|Aristotelia chilensis|F|CHL,ARG|Baga escura do sul do Chile, sagrada para os mapuches.
+Murta-chilena|Ugni molinae|F|CHL|Baga aromática do sul do Chile.
+Calafate|Berberis microphylla|F|ARG,CHL|Baga da Patagônia; diz a lenda que quem come volta à Patagônia.
+Manga|Mangifera indica|F|IND,MMR,BGD|Cultivada na Índia há mais de 4 mil anos; os portugueses a trouxeram ao Brasil no século XVI.
+Banana|Musa acuminata × balbisiana|F|PNG,IDN,MYS,PHL|Domesticada na Nova Guiné e no Sudeste Asiático há cerca de 7 mil anos.
+Banana-da-terra|Musa (grupo AAB)|F|PHL,IDN,PNG|Banana de cozinha nascida no Sudeste Asiático; a África se tornou um centro secundário.
+Jaca|Artocarpus heterophyllus|F|IND|Nativa dos Gates Ocidentais; é a maior fruta de árvore do mundo.
+Fruta-pão|Artocarpus altilis|F|PNG,IDN,SLB|Domesticada na Nova Guiné e espalhada pelo Pacífico pelos navegadores polinésios.
+Cempedak|Artocarpus integer|F|MYS,IDN|Parente da jaca, nativo da Península Malaia.
+Coco|Cocos nucifera|F|IDN,PHL,PNG,MYS,IND,LKA|Domesticado no Indo-Pacífico; chegou ao Brasil por volta de 1553.
+Laranja|Citrus × sinensis|F|CHN|Híbrido de pomelo e tangerina surgido no sul da China.
+Laranja-amarga|Citrus × aurantium|F|CHN,VNM|Base da marmelada inglesa e da água de flor de laranjeira.
+Limão-siciliano|Citrus × limon|F|IND,MMR,CHN|Surgiu no nordeste da Índia e em Mianmar; chegou ao Mediterrâneo com os árabes.
+Limão-galego|Citrus × aurantiifolia|F|IND,MYS,MMR|Lima ácida do Indo-Malaio, ancestral do limão-taiti.
+Limão-cravo|Citrus × limonia|F|IND|Híbrido indiano muito usado como porta-enxerto nos laranjais brasileiros.
+Tangerina (mexerica, bergamota)|Citrus reticulata|F|CHN,VNM|Uma das três espécies cítricas ancestrais, do sul da China.
+Pomelo|Citrus maxima|F|MYS,IDN,THA,VNM|Maior cítrico do mundo; é um dos pais da toranja, surgida em Barbados.
+Cidra|Citrus medica|F|IND,MMR,CHN|O primeiro cítrico a chegar ao Mediterrâneo; a casca vira doce cristalizado.
+Kinkan|Citrus japonica|F|CHN|Cítrico pequeno comido com casca, do sul da China.
+Yuzu|Citrus junos|F|CHN|Cítrico chinês que virou ingrediente-símbolo da cozinha japonesa.
+Pêssego|Prunus persica|F|CHN|Domesticado no vale do Yangtzé há cerca de 7 mil anos.
+Nectarina|Prunus persica var. nucipersica|F|CHN|Mutação do pêssego sem pelos, também de origem chinesa.
+Damasco|Prunus armeniaca|F|CHN,KAZ,KGZ|Domesticado na Ásia Central e na China, apesar do nome "armeniaca".
+Ameixa-japonesa|Prunus salicina|F|CHN|Apesar do nome, é chinesa; é a ameixa fresca mais vendida no Brasil.
+Ume|Prunus mume|F|CHN|Damasco japonês usado no umeboshi; nativo do sul da China.
+Maçã|Malus domestica|F|KAZ,KGZ,UZB,TJK|Descende da maçã-selvagem das montanhas Tian Shan, perto de Almaty.
+Pera-asiática (nashi)|Pyrus pyrifolia|F|CHN|Pera crocante e redonda do leste da Ásia.
+Nêspera|Eriobotrya japonica|F|CHN|Nativa do sudeste da China; chamada ameixa-amarela no Brasil.
+Caqui|Diospyros kaki|F|CHN|Cultivado na China há mais de 2 mil anos; chegou ao Brasil com imigrantes japoneses.
+Lichia|Litchi chinensis|F|CHN,VNM|Nativa de Guangdong e Fujian, no sul da China.
+Longana|Dimocarpus longan|F|CHN,MMR|Conhecida como "olho de dragão"; parente da lichia.
+Rambutã|Nephelium lappaceum|F|MYS,IDN|Nativo da Península Malaia e de Sumatra; o nome vem do malaio "rambut" (cabelo).
+Mangostão|Garcinia mangostana|F|MYS,IDN|Conhecido como "rainha das frutas"; nativo das ilhas da Sonda.
+Durião|Durio zibethinus|F|MYS,IDN,BRN|Fruta de cheiro forte nativa de Bornéu e Sumatra.
+Salak (fruta-cobra)|Salacca zalacca|F|IDN|Fruta de casca escamosa nativa de Java e Sumatra.
+Langsat|Lansium parasiticum|F|MYS,IDN|Fruta em cachos do arquipélago malaio.
+Carambola|Averrhoa carambola|F|IDN,MYS,PHL|Domesticada no Sudeste Asiático, provavelmente nas Molucas.
+Biri-biri|Averrhoa bilimbi|F|IDN|Parente da carambola, muito ácido, nativo das Molucas.
+Jambo|Syzygium malaccense|F|MYS,IDN|Fruta vermelha da Malásia; no Brasil forma tapetes de flores roxas.
+Jambo-amarelo|Syzygium jambos|F|MYS,IDN,MMR|Tem aroma de rosas; nativo do Sudeste Asiático.
+Jamelão|Syzygium cumini|F|IND,LKA,BGD,MMR,NPL|Fruta roxa que mancha a língua; nativa do subcontinente indiano.
+Jujuba|Ziziphus jujuba|F|CHN|Tâmara chinesa, cultivada há mais de 4 mil anos.
+Amora-branca|Morus alba|F|CHN|Árvore cultivada para alimentar o bicho-da-seda.
+Uva-japonesa|Hovenia dulcis|F|CHN,KOR,JPN|O "fruto" comestível é o pedúnculo retorcido; comum no Sul do Brasil.
+Kiwi|Actinidia chinensis var. deliciosa|F|CHN|Chamado groselha-chinesa até a Nova Zelândia rebatizá-lo nos anos 1950.
+Goji|Lycium barbarum|F|CHN|Baga da região de Ningxia, no norte da China.
+Espinheiro-marítimo|Hippophae rhamnoides|F|MNG,CHN,RUS|Baga laranja ácida das estepes e montanhas da Ásia.
+Amla|Phyllanthus emblica|F|IND|Groselha-indiana, muito usada na medicina ayurvédica.
+Bael|Aegle marmelos|F|IND|Fruta sagrada de casca dura do norte da Índia.
+Noni|Morinda citrifolia|F|IDN,PNG,AUS|Nativo do Sudeste Asiático e Australásia, levado ao Pacífico pelos polinésios.
+Lima-dedo|Citrus australasica|F|AUS|O "caviar cítrico" das florestas de Queensland e Nova Gales do Sul.
+Ameixa-kakadu|Terminalia ferdinandiana|F|AUS|Fruta do norte da Austrália com teor altíssimo de vitamina C.
+Quandong|Santalum acuminatum|F|AUS|Pêssego-do-deserto do interior australiano.
+Ameixa-davidson|Davidsonia pruriens|F|AUS|Fruta ácida das florestas tropicais de Queensland.
+Romã|Punica granatum|F|IRN,AFG,TKM|Cultivada desde a Antiguidade, do Irã ao norte da Índia.
+Figo|Ficus carica|F|TUR,SYR,LBN,ISR,PSE,IRQ|Um dos primeiros cultivos da humanidade, há mais de 11 mil anos no vale do Jordão.
+Tâmara|Phoenix dactylifera|F|IRQ,IRN,SAU,ARE,OMN|Cultivada na Mesopotâmia e no Golfo Pérsico há mais de 6 mil anos.
+Uva (vinífera)|Vitis vinifera|F|GEO,ARM,AZE,TUR,IRN|Domesticada no Cáucaso e no Oriente Próximo; a Geórgia tem o vinho mais antigo conhecido.
+Azeitona|Olea europaea|F|SYR,LBN,ISR,PSE,TUR,JOR|A oliveira foi domesticada no Levante há cerca de 7 mil anos.
+Alfarroba|Ceratonia siliqua|F|SYR,LBN,ISR,TUR,CYP|Vagem doce do Mediterrâneo oriental; suas sementes deram origem ao "quilate".
+Marmelo|Cydonia oblonga|F|IRN,TUR,AZE,ARM,GEO,TKM|Deu nome à marmelada; nativo do Cáucaso e do Irã.
+Pera-europeia|Pyrus communis|F|TUR,IRN,GEO,ARM|Domesticada na Ásia Menor e no Cáucaso.
+Ameixa-europeia|Prunus domestica|F|IRN,TUR,GEO,ARM,AZE|Origem da ameixa-preta seca; nativa do Cáucaso.
+Cereja|Prunus avium|F|TUR,GEO,ARM,AZE,IRN|Nativa da Anatólia e do Cáucaso; a Turquia é a maior produtora.
+Ginja|Prunus cerasus|F|TUR,IRN,AZE|Cereja ácida usada no licor de ginjinha português.
+Nêspera-europeia|Mespilus germanica|F|IRN,TUR,GEO|Fruta medieval, comida só depois de passar do ponto.
+Amora-preta (mulberry)|Morus nigra|F|IRN,AFG|A amora de árvore escura, do sudoeste da Ásia.
+Melão|Cucumis melo|F|IND,SDN|Domesticado pelo menos duas vezes: na Índia e no nordeste da África.
+Melancia|Citrullus lanatus|F|SDN|Genética recente aponta o melão-do-cordofão, no Sudão, como ancestral direto.
+Framboesa|Rubus idaeus|F|TUR,GRC|Nome científico vem do Monte Ida; nativa da Europa e da Ásia Menor.
+Amora-silvestre|Rubus fruticosus agg.|F|GBR,FRA,DEU|Nativa de quase toda a Europa; foi domesticada só no século XIX.
+Cassis (groselha-preta)|Ribes nigrum|F|RUS,FIN,SWE|Baga do norte da Europa, base do licor de cassis.
+Groselha-vermelha|Ribes rubrum|F|FRA,BEL,NLD,DEU|Cultivada desde a Idade Média na Europa ocidental.
+Groselha-espinhosa|Ribes uva-crispa|F|GBR,DEU,FRA|Muito apreciada na Inglaterra desde o século XVI.
+Mirtilo-europeu|Vaccinium myrtillus|F|SWE,FIN,NOR|Baga silvestre das florestas do norte europeu.
+Arando-vermelho (lingonberry)|Vaccinium vitis-idaea|F|SWE,FIN,NOR,RUS|Acompanhamento tradicional da almôndega sueca.
+Amora-ártica (cloudberry)|Rubus chamaemorus|F|NOR,SWE,FIN|Baga alaranjada das turfeiras escandinavas; aparece na moeda finlandesa de 2 euros.
+Sabugueiro|Sambucus nigra|F|DEU,GBR,FRA|Flores e bagas usadas em xaropes e licores europeus.
+Medronho|Arbutus unedo|F|PRT,ESP,ITA,GRC|Fruta mediterrânea que vira aguardente em Portugal.
+Tamarindo|Tamarindus indica|F|SDN,SSD,ETH|Apesar do nome ("tâmara da Índia"), é nativo da África tropical.
+Baobá|Adansonia digitata|F|SEN,MLI,BFA,NER,SDN,TZA,MOZ,ZWE|A polpa seca do fruto é rica em vitamina C e cálcio.
+Marula|Sclerocarya birrea|F|ZAF,BWA,MOZ,ZWE,NAM|Fruta da savana, base do licor Amarula.
+Kiwano (melão-africano)|Cucumis metuliferus|F|ZAF,BWA,NAM,ZWE|Fruta espinhosa do Kalahari, de polpa verde gelatinosa.
+Safou|Dacryodes edulis|F|CMR,NGA,COG,COD,GAB|Ameixa-africana cozida ou assada na África Central.
+Akee|Blighia sapida|F|GHA,CIV,NGA|Nativo da África Ocidental, hoje fruta nacional da Jamaica.
+Fruta-milagrosa|Synsepalum dulcificum|F|GHA,NGA,BEN,TGO|Faz comidas ácidas parecerem doces por cerca de uma hora.
+Batata|Solanum tuberosum|V|PER,BOL,CHL|Domesticada perto do lago Titicaca há cerca de 8 mil anos; a batata moderna vem da linhagem chilena.
+Batata-doce|Ipomoea batatas|V|MEX,GTM,COL,ECU,PER|Domesticada na América Central e no noroeste da América do Sul.
+Mandioca|Manihot esculenta|V|BRA,BOL|Domesticada no sudoeste da Amazônia (Rondônia e Mato Grosso) há cerca de 9 mil anos.
+Tomate|Solanum lycopersicum|V|PER,ECU,MEX|Ancestral selvagem do Peru e Equador; domesticado no México.
+Tomatillo|Physalis philadelphica|V|MEX|Base do molho verde mexicano.
+Pimentão|Capsicum annuum|V|MEX|Mesma espécie das pimentas jalapeño e caiena; a páprica em pó surgiu na Hungria e Espanha.
+Abobrinha e abóbora-moranga-de-halloween|Cucurbita pepo|V|MEX,USA|Uma das primeiras plantas domesticadas das Américas, há cerca de 10 mil anos.
+Abóbora-de-pescoço (jacarezinho)|Cucurbita moschata|V|COL,MEX|Base do doce de abóbora mineiro; domesticada no norte da América do Sul e no México.
+Moranga e abóbora-cabotiá|Cucurbita maxima|V|ARG,URY,BOL|Domesticada na América do Sul temperada.
+Abóbora-gila|Cucurbita ficifolia|V|PER,BOL|Abóbora andina usada no doce de "chila" em Portugal.
+Chuchu|Sechium edule|V|MEX,GTM|Domesticado na Mesoamérica; folhas e raízes também se comem.
+Yacon|Smallanthus sonchifolius|V|PER,BOL,ECU|Raiz andina doce e crocante, rica em inulina.
+Oca|Oxalis tuberosa|V|PER,BOL|Tubérculo andino ácido, segundo mais plantado nos Andes depois da batata.
+Olluco|Ullucus tuberosus|V|PER,BOL,ECU|Tubérculo andino colorido, de textura gelatinosa.
+Mashua|Tropaeolum tuberosum|V|PER,BOL|Tubérculo andino de sabor picante, parente da capuchinha.
+Maca|Lepidium meyenii|V|PER|Raiz cultivada acima de 4 mil metros na puna peruana.
+Mandioquinha (batata-baroa)|Arracacia xanthorrhiza|V|COL,ECU,PER|Raiz andina que virou tradição no Sul de Minas.
+Jicama|Pachyrhizus erosus|V|MEX|Raiz crocante comida crua com limão e pimenta no México.
+Tupinambo|Helianthus tuberosus|V|USA,CAN|Tubérculo de um girassol norte-americano, também chamado alcachofra-de-jerusalém.
+Alho-selvagem americano (ramps)|Allium tricoccum|V|USA,CAN|Colhido na primavera nas florestas dos Apalaches.
+Taioba|Xanthosoma sagittifolium|V|BRA,VEN,COL|Folha muito usada em Minas Gerais, refogada como couve.
+Cará-mimoso|Dioscorea trifida|V|BRA,GUY,SUR|O único cará domesticado nas Américas.
+Ariá|Goeppertia allouia|V|BRA|Tubérculo amazônico de sabor de milho-verde.
+Araruta|Maranta arundinacea|V|BRA,VEN,COL|Seu polvilho fino é usado em biscoitos tradicionais.
+Ora-pro-nóbis|Pereskia aculeata|V|BRA,ARG,PRY|Cacto de folhas ricas em proteína, tradicional em Sabará e na culinária mineira.
+Chaya|Cnidoscolus aconitifolius|V|MEX,GTM|Espinafre-maia, consumido cozido.
+Nopal|Opuntia ficus-indica (raquetes)|V|MEX|As raquetes do cacto, consumidas grelhadas ou em saladas.
+Pepino|Cucumis sativus|V|IND|Domesticado no sopé do Himalaia, na Índia.
+Berinjela|Solanum melongena|V|IND,CHN|Domesticada na Índia e no sudeste da China.
+Espinafre|Spinacia oleracea|V|IRN|Nativo da antiga Pérsia; chegou à Europa pela Espanha árabe.
+Cenoura|Daucus carota subsp. sativus|V|AFG,IRN|As primeiras eram roxas e amarelas; a laranja foi selecionada na Holanda no século XVII.
+Cebola|Allium cepa|V|AFG,IRN,TKM,TJK,UZB|Domesticada na Ásia Central há mais de 5 mil anos.
+Nabo|Brassica rapa|V|AFG,TJK|Estudos genéticos apontam o Hindu Kush como berço da espécie.
+Acelga-chinesa (pak choi)|Brassica rapa subsp. chinensis|V|CHN|Cultivada na China desde o século V.
+Acelga-japonesa (couve-chinesa)|Brassica rapa subsp. pekinensis|V|CHN|Base do kimchi; surgiu no norte da China.
+Mostarda (folha)|Brassica juncea|V|CHN,IND|As formas de folha foram desenvolvidas na China; a semente também é especiaria.
+Rabanete e daikon|Raphanus sativus|V|CHN|Domesticado na China e no Sudeste Asiático.
+Cebolinha|Allium fistulosum|V|CHN|A cebolinha verde do cheiro-verde brasileiro; nativa da China.
+Nirá|Allium tuberosum|V|CHN|Cebolinha-chinesa de folha chata e sabor de alho.
+Broto de bambu|Phyllostachys edulis|V|CHN|Colhido jovem no sul da China.
+Raiz de lótus|Nelumbo nucifera|V|CHN,IND|Rizoma da flor sagrada da Ásia.
+Castanha-d'água chinesa|Eleocharis dulcis|V|CHN|Bulbo crocante de áreas alagadas.
+Konjac|Amorphophallus konjac|V|CHN|Tubérculo que vira gelatina e macarrão shirataki.
+Inhame-chinês|Dioscorea polystachya|V|CHN|Ralado cru vira o tororo japonês.
+Shiitake|Lentinula edodes|V|CHN,JPN|Cultivado em toras na China e no Japão há cerca de mil anos.
+Pepino-amargo (melão-de-são-caetano)|Momordica charantia|V|IND|Hortaliça amarga muito usada na Índia e na China.
+Bucha|Luffa aegyptiaca|V|IND|Comestível quando jovem; madura vira esponja de banho.
+Abóbora-d'água|Benincasa hispida|V|CHN,VNM|Melão-de-inverno usado em sopas asiáticas.
+Taro (inhame no Sudeste)|Colocasia esculenta|V|IND,MMR,PNG|O "inhame" das feiras do Sudeste brasileiro; domesticado na Índia e na Nova Guiné.
+Cará-roxo|Dioscorea alata|V|PNG,IDN,MYS|Cará de origem asiática, muito plantado no Nordeste.
+Sagu|Metroxylon sagu|V|PNG,IDN|Amido extraído do tronco da palmeira; o "sagu" brasileiro é feito de mandioca.
+Feijão-alado|Psophocarpus tetragonolobus|V|PNG|Vagem de quatro asas; quase toda a planta é comestível.
+Bertalha|Basella alba|V|IND,IDN|Espinafre trepador, comum no Rio e em Minas.
+Moringa|Moringa oleifera|V|IND|Árvore do sopé do Himalaia, de folhas ricas em proteína.
+Espinafre-da-nova-zelândia|Tetragonia tetragonioides|V|NZL,AUS|Coletado pela tripulação do capitão Cook em 1770.
+Ruibarbo|Rheum rhabarbarum|V|CHN,MNG,RUS|Talo ácido usado em tortas; a raiz foi remédio na China antiga.
+Repolho|Brassica oleracea var. capitata|V|GRC,TUR|A espécie vem do repolho-selvagem do Mediterrâneo oriental.
+Couve|Brassica oleracea var. acephala|V|GRC,TUR|A forma mais próxima do repolho-selvagem; essencial no feijão-tropeiro.
+Brócolis|Brassica oleracea var. italica|V|ITA|Selecionado pelos romanos e etruscos na Itália.
+Couve-flor|Brassica oleracea var. botrytis|V|ITA,CYP|Descende do brócolis; os árabes a registraram vinda de Chipre.
+Couve-de-bruxelas|Brassica oleracea var. gemmifera|V|BEL|Selecionada perto de Bruxelas a partir do século XVI.
+Couve-rábano|Brassica oleracea var. gongylodes|V|DEU|Surgiu no norte da Europa no século XVI.
+Rutabaga|Brassica napus var. napobrassica|V|SWE|Também chamada nabo-sueco.
+Alface|Lactuca sativa|V|EGY,TUR,ARM|Aparece em pinturas egípcias de 4.500 anos; domesticada no Oriente Próximo.
+Beterraba|Beta vulgaris|V|GRC,ITA,TUR,EGY|Descende da acelga-marítima do Mediterrâneo; a raiz vermelha surgiu na Europa.
+Acelga|Beta vulgaris var. cicla|V|ITA|Forma de folha da beterraba, desenvolvida na Sicília.
+Aipo (salsão)|Apium graveolens|V|ITA,GRC,EGY|Planta mediterrânea; guirlandas de aipo foram achadas na tumba de Tutancâmon.
+Aspargo|Asparagus officinalis|V|TUR,GRC,SYR|Cultivado por gregos e romanos; nativo do Mediterrâneo oriental.
+Alcachofra|Cynara cardunculus var. scolymus|V|ITA|Domesticada na Sicília a partir do cardo selvagem.
+Funcho-bulboso (finocchio)|Foeniculum vulgare var. azoricum|V|ITA|Variedade italiana de bulbo carnudo.
+Rúcula|Eruca vesicaria|V|ITA,GRC,TUR|Erva mediterrânea comida desde os romanos.
+Radicchio|Cichorium intybus var. foliosum|V|ITA|Chicória vermelha do Vêneto.
+Endívia|Cichorium intybus (witloof)|V|BEL|Descoberta por acaso em um porão de Bruxelas por volta de 1830.
+Escarola|Cichorium endivia|V|EGY,TUR|Chicória de folha larga do Mediterrâneo oriental.
+Alho-poró|Allium ampeloprasum|V|TUR,SYR,LBN,ISR,EGY|Símbolo do País de Gales, mas nativo do Mediterrâneo oriental.
+Raiz-forte|Armoracia rusticana|V|UKR,RUS|Nativa do sudeste da Europa e oeste da Rússia.
+Champignon|Agaricus bisporus|V|FRA|Cultivado pela primeira vez nas pedreiras de Paris no século XVII.
+Trufa-negra|Tuber melanosporum|V|FRA,ITA,ESP|Fungo subterrâneo do Périgord, na França.
+Junça (chufa)|Cyperus esculentus|V|EGY|Tubérculo do Egito antigo, base da horchata valenciana.
+Quiabo|Abelmoschus esculentus|V|ETH,SDN|Origem africana mais aceita (Etiópia e Sudão); chegou ao Brasil com os africanos escravizados.
+Maxixe|Cucumis anguria|V|ZWE,ZAF,BWA,MOZ|Descende de um pepino-selvagem africano; chegou ao Brasil pelo tráfico atlântico.
+Jiló|Solanum aethiopicum (grupo Gilo)|V|NGA,GHA,CIV,SEN,CMR|Berinjela africana trazida pelos escravizados; virou paixão mineira.
+Cará-branco africano|Dioscorea rotundata|V|NGA,BEN,GHA,TGO,CIV|Domesticado no "cinturão do inhame" da África Ocidental.
+Ensete (falsa-bananeira)|Ensete ventricosum|V|ETH|Alimenta cerca de 20 milhões de pessoas no sul da Etiópia.
+Molokhia|Corchorus olitorius|V|EGY,SDN|Folha de juta cozida em sopa, prato nacional do Egito.
+Cabaça (porongo)|Lagenaria siceraria|V|ZWE,ZAF|Uma das plantas cultivadas mais antigas; de origem africana, chegou às Américas pelo mar.
+Baunilha|Vanilla planifolia|E|MEX|Orquídea de Veracruz, polinizada naturalmente só por abelhas mexicanas.
+Pimenta-jalapeño e caiena|Capsicum annuum|E|MEX|Domesticada no centro-leste do México há mais de 6 mil anos.
+Pimenta-de-cheiro e habanero|Capsicum chinense|E|BRA,PER,BOL|Apesar do nome "chinense", é amazônica.
+Pimenta-malagueta e tabasco|Capsicum frutescens|E|BRA,PER|Pimenta brasileira; o nome veio da "malagueta" africana, outra planta.
+Pimenta-dedo-de-moça e ají amarillo|Capsicum baccatum|E|BOL,PER|Domesticada na Bolívia e no Peru.
+Rocoto|Capsicum pubescens|E|BOL,PER|Pimenta andina de folhas peludas e sementes pretas.
+Urucum|Bixa orellana|E|BRA,PER,BOL|Base do colorau; usado por indígenas como tinta corporal.
+Pimenta-da-jamaica|Pimenta dioica|E|JAM,MEX,GTM|Única especiaria clássica nativa do Caribe; lembra cravo, canela e noz-moscada.
+Pimenta-rosa (aroeira)|Schinus terebinthifolia|E|BRA,ARG,PRY,URY|Aroeira do litoral brasileiro, valorizada na cozinha francesa.
+Cumaru (fava-tonka)|Dipteryx odorata|E|BRA,VEN,GUY,SUR|Semente amazônica com aroma de baunilha e amêndoa.
+Jambu|Acmella oleracea|E|BRA|Erva amazônica que adormece a boca; essencial no tacacá e no pato no tucupi.
+Chicória-do-pará (coentro-bravo)|Eryngium foetidum|E|BRA,VEN,COL,MEX|Erva de sabor de coentro intenso, usada no Norte do Brasil.
+Mastruz (epazote)|Dysphania ambrosioides|E|MEX,GTM,PER|Erva aromática usada no feijão mexicano e como chá no Brasil.
+Huacatay|Tagetes minuta|E|PER,BOL,ARG,CHL|Erva andina do molho ocopa peruano.
+Orégano-mexicano|Lippia graveolens|E|MEX,GTM|De família diferente do orégano europeu, com sabor mais cítrico.
+Hoja santa|Piper auritum|E|MEX,GTM|Folha de aroma anisado usada em tamales e moles.
+Sassafrás|Sassafras albidum|E|USA,CAN|As folhas secas viram o pó "filé" da culinária cajun.
+Pimenta-do-reino|Piper nigrum|E|IND|Nativa da costa do Malabar (Kerala); motivou a viagem de Vasco da Gama.
+Pimenta-longa|Piper longum|E|IND|Mais popular que a pimenta-do-reino na Roma antiga.
+Cubeba|Piper cubeba|E|IDN|Pimenta-de-java, de cauda curta e sabor resinoso.
+Canela-do-ceilão|Cinnamomum verum|E|LKA|A canela "verdadeira", de casca fina em camadas.
+Canela-cássia|Cinnamomum cassia|E|CHN,VNM|Canela de casca grossa, a mais vendida no Brasil.
+Canela-de-saigon|Cinnamomum loureiroi|E|VNM|A canela de maior teor de óleo essencial.
+Cravo-da-índia|Syzygium aromaticum|E|IDN|Botões florais nativos de cinco ilhas das Molucas.
+Noz-moscada e macis|Myristica fragrans|E|IDN|Nativa só das minúsculas ilhas Banda, disputadas por portugueses e holandeses.
+Cardamomo|Elettaria cardamomum|E|IND,LKA|Nativo dos Gates Ocidentais; a terceira especiaria mais cara do mundo.
+Cardamomo-negro|Amomum subulatum|E|NPL,IND,BTN|Seco na fumaça, com aroma defumado; cultivado no leste do Himalaia.
+Gengibre|Zingiber officinale|E|IDN,MYS,PHL|Domesticado no Sudeste Asiático insular; não existe mais na forma selvagem.
+Cúrcuma (açafrão-da-terra)|Curcuma longa|E|IND,BGD|Raiz do sul da Ásia, base do curry e do caril.
+Galanga|Alpinia galanga|E|IDN,MYS,THA|Parente do gengibre, essencial na cozinha tailandesa.
+Capim-limão (capim-santo)|Cymbopogon citratus|E|IND,LKA,MYS|Erva do sul da Ásia, base do chá de capim-santo brasileiro.
+Folha de lima-kaffir|Citrus hystrix|E|IDN,MYS,THA|Folha dupla perfumada da culinária tailandesa.
+Folha de curry|Murraya koenigii|E|IND,LKA|Folha do sul da Índia; não tem relação com o pó de curry.
+Pandan|Pandanus amaryllifolius|E|IDN|A "baunilha da Ásia", de aroma de arroz jasmim.
+Manjericão|Ocimum basilicum|E|IND|Nativo da Índia; chegou à Itália pelo Oriente Médio.
+Manjericão-sagrado (tulsi)|Ocimum tenuiflorum|E|IND|Planta sagrada do hinduísmo.
+Coentro-vietnamita|Persicaria odorata|E|VNM|Erva picante de sopas e saladas vietnamitas.
+Anis-estrelado|Illicium verum|E|CHN,VNM|Fruto em estrela do sul da China, base do pó de cinco especiarias.
+Pimenta-de-sichuan|Zanthoxylum bungeanum|E|CHN|Causa formigamento na boca em vez de ardor.
+Sansho|Zanthoxylum piperitum|E|JPN,KOR|Pimenta japonesa da enguia grelhada.
+Wasabi|Eutrema japonicum|E|JPN|Cresce em riachos frios de montanha no Japão; a maior parte do "wasabi" vendido é raiz-forte tingida.
+Myoga|Zingiber mioga|E|JPN,CHN|Botão de gengibre japonês comido fatiado.
+Shissô|Perilla frutescens|E|CHN|Erva de folha roxa ou verde, comum com sushi e no Brasil nipônico.
+Ajowan|Trachyspermum ammi|E|IND,IRN|Sementes de sabor de tomilho usadas em pães indianos.
+Pimenta-da-tasmânia|Tasmannia lanceolata|E|AUS|Folha e baga picantes das montanhas da Tasmânia.
+Murta-limão|Backhousia citriodora|E|AUS|Folha australiana mais rica em citral do que o capim-limão.
+Semente de acácia (wattleseed)|Acacia victoriae|E|AUS|Torrada, tem aroma de café e chocolate; alimento tradicional aborígene.
+Açafrão (saffron)|Crocus sativus|E|GRC,IRN|Estigmas de flor; genética aponta a Ática, na Grécia; o Irã é o maior produtor.
+Cominho|Cuminum cyminum|E|EGY,SYR,TUR,IRN|Usado no Egito antigo; nativo do Mediterrâneo oriental ao Irã.
+Coentro|Coriandrum sativum|E|ISR,EGY,TUR,SYR|Sementes achadas na tumba de Tutancâmon; nativo do Oriente Próximo.
+Endro|Anethum graveolens|E|IRN,TUR,EGY|Erva do sudoeste da Ásia, clássica nos picles do Leste Europeu.
+Anis (erva-doce em grão)|Pimpinella anisum|E|EGY,GRC,TUR,LBN|Base do ouzo, do arak e do pastis.
+Funcho (semente)|Foeniculum vulgare|E|ITA,GRC,TUR|Planta mediterrânea de semente adocicada.
+Feno-grego|Trigonella foenum-graecum|E|IRQ,TUR,IRN|Semente amarga do Crescente Fértil, chave no curry em pó.
+Nigela (cominho-preto)|Nigella sativa|E|TUR,SYR,IRQ|Sementes pretas usadas em pães do Oriente Médio e da Índia.
+Sumagre|Rhus coriaria|E|TUR,SYR,IRN,LBN|Pó vermelho e ácido, ingrediente do za'atar.
+Za'atar (orégano-sírio)|Origanum syriacum|E|SYR,LBN,ISR,JOR,PSE|Erva que dá nome à mistura com sumagre e gergelim.
+Mahlab|Prunus mahaleb|E|IRN,TUR|Caroço de cereja-selvagem moído, usado em pães festivos.
+Assa-fétida|Ferula assa-foetida|E|IRN,AFG|Resina de cheiro forte que substitui alho e cebola na cozinha jainista.
+Alcaçuz|Glycyrrhiza glabra|E|TUR,IRN,SYR|Raiz 50 vezes mais doce que o açúcar.
+Alho|Allium sativum|E|KAZ,KGZ,UZB,TJK,TKM|Domesticado nas montanhas da Ásia Central.
+Louro|Laurus nobilis|E|TUR,GRC,SYR,LBN|Coroava os vencedores na Grécia antiga; a Turquia é a maior exportadora.
+Alecrim|Salvia rosmarinus|E|ITA,ESP,GRC,MAR,TUN,PRT|Arbusto das encostas secas do Mediterrâneo.
+Tomilho|Thymus vulgaris|E|ESP,FRA,ITA|Erva das garrigas do Mediterrâneo ocidental.
+Sálvia|Salvia officinalis|E|HRV,ALB,MNE,GRC|Nativa da costa adriática dos Bálcãs.
+Orégano|Origanum vulgare|E|GRC,TUR,ITA|"Alegria da montanha" em grego; popularizado pela pizza no século XX.
+Manjerona|Origanum majorana|E|CYP,TUR|Erva de Chipre e da Anatólia, mais suave que o orégano.
+Salsa|Petroselinum crispum|E|GRC,ITA,LBN|Nativa do Mediterrâneo central e oriental; a outra metade do cheiro-verde.
+Hortelã|Mentha spicata|E|TUR,GRC,EGY|A hortelã comum, do Mediterrâneo oriental.
+Hortelã-pimenta|Mentha × piperita|E|GBR|Híbrido de hortelã com menta-d'água descrito na Inglaterra no século XVII.
+Lavanda|Lavandula angustifolia|E|FRA,ESP,ITA|Erva das montanhas do sul da França, usada em doces e no herbes de Provence.
+Estragão|Artemisia dracunculus|E|RUS,KAZ|Nativo da Sibéria e Ásia Central; essencial no molho béarnaise.
+Alcaparra|Capparis spinosa|E|ITA,GRC,TUR,MAR|Botões florais em conserva de um arbusto mediterrâneo.
+Mostarda (semente)|Brassica nigra; Sinapis alba|E|TUR,GRC,EGY|Sementes do Mediterrâneo e Oriente Próximo; Dijon fez a mostarda famosa.
+Papoula (semente)|Papaver somniferum|E|ESP,ITA,FRA|Domesticada no Mediterrâneo ocidental no Neolítico.
+Pimenta-da-guiné (grãos-do-paraíso)|Aframomum melegueta|E|GHA,LBR,CIV,SLE,NGA|A "malagueta" original, que deu nome à Costa da Malagueta.
+Pimenta-de-macaco africana|Xylopia aethiopica|E|SEN,GHA,NGA,CMR,COD|Vagem defumada usada em sopas da África Ocidental.
+Korarima|Aframomum corrorima|E|ETH,ERI|Cardamomo-etíope, ingrediente do berberé.
+Milho|Zea mays|G|MEX|Domesticado no vale do rio Balsas, México, há cerca de 9 mil anos a partir do teosinto.
+Feijão-comum|Phaseolus vulgaris|G|MEX,GTM,PER,BOL,ARG|Domesticado duas vezes: na Mesoamérica (feijão preto) e nos Andes (feijão grande).
+Feijão-de-lima (fava-belém)|Phaseolus lunatus|G|PER,ECU,MEX|Leva o nome de Lima, no Peru.
+Feijão-tepari|Phaseolus acutifolius|G|MEX,USA|Feijão resistente à seca do deserto de Sonora.
+Feijão-da-espanha|Phaseolus coccineus|G|MEX,GTM|Feijão trepador de flor vermelha, do planalto mexicano.
+Amendoim|Arachis hypogaea|G|BOL,ARG|Híbrido de duas espécies selvagens do sul da Bolívia e noroeste da Argentina.
+Quinoa|Chenopodium quinoa|G|BOL,PER|Domesticada às margens do lago Titicaca.
+Amaranto|Amaranthus caudatus; A. hypochondriacus|G|MEX,GTM,PER,BOL|Grão sagrado dos astecas, proibido pelos espanhóis.
+Chia|Salvia hispanica|G|MEX,GTM|Semente asteca que dá nome ao estado de Chiapas.
+Tarwi|Lupinus mutabilis|G|PER,BOL,ECU|Tremoço andino rico em proteína.
+Girassol|Helianthus annuus|G|USA|Domesticado no leste da América do Norte há cerca de 5 mil anos.
+Arroz-selvagem|Zizania palustris|G|USA,CAN|Colhido de canoa pelos povos ojíbuas nos Grandes Lagos.
+Noz-pecã|Carya illinoinensis|G|USA,MEX|Árvore do vale do Mississippi e do norte do México.
+Castanha-do-pará|Bertholletia excelsa|G|BRA,BOL,PER|Não se cultiva bem: depende de abelhas e da cotia da floresta amazônica.
+Pinhão|Araucaria angustifolia|G|BRA,ARG|Semente da araucária, símbolo do inverno no Sul e na Serra da Mantiqueira.
+Baru|Dipteryx alata|G|BRA|Castanha do cerrado, rica em proteína.
+Castanha-de-sapucaia|Lecythis pisonis|G|BRA|Castanha da Mata Atlântica em "panelas" de madeira.
+Babaçu|Attalea speciosa|G|BRA|Palmeira do Maranhão; óleo e mesocarpo sustentam as quebradeiras de coco.
+Avelã-chilena|Gevuina avellana|G|CHL|Noz das florestas do sul do Chile.
+Trigo|Triticum aestivum; T. dicoccum|G|TUR,SYR,IRQ,IRN|Domesticado no Crescente Fértil há cerca de 10 mil anos.
+Cevada|Hordeum vulgare|G|ISR,JOR,SYR,TUR,IRQ,IRN|Um dos primeiros cereais; base da cerveja.
+Centeio|Secale cereale|G|TUR,ARM,IRN|Começou como erva daninha do trigo na Anatólia.
+Aveia|Avena sativa|G|TUR|Também nasceu como daninha do trigo; foi domesticada depois, na Europa.
+Lentilha|Lens culinaris|G|TUR,SYR,IRQ,ISR,JOR|Uma das oito "culturas fundadoras" do Neolítico.
+Grão-de-bico|Cicer arietinum|G|TUR|Domesticado no sudeste da Turquia, perto de Diyarbakir.
+Ervilha|Pisum sativum|G|TUR,SYR,IRQ,ISR|Cultura fundadora do Crescente Fértil; famosa pelos experimentos de Mendel.
+Fava|Vicia faba|G|ISR,SYR,TUR|Achados de 10 mil anos na Galileia; base do ful medames egípcio.
+Tremoço|Lupinus albus|G|GRC,TUR|Petisco em salmoura de Portugal e do Mediterrâneo.
+Linhaça|Linum usitatissimum|G|TUR,SYR,IRQ,IRN|Linho domesticado no Crescente Fértil, para fibra e semente.
+Amêndoa|Prunus dulcis|G|IRN,TUR,SYR|Domesticada no Oriente Próximo a partir de amêndoas-selvagens amargas.
+Pistache|Pistacia vera|G|IRN,AFG,TKM|Nativo dos desertos da Ásia Central e do Irã.
+Noz|Juglans regia|G|IRN,KGZ,TJK|A "noz-persa", das florestas de nogueira do Quirguistão e Irã.
+Avelã|Corylus avellana|G|TUR,GEO|Nativa da Europa e Ásia Menor; a Turquia produz cerca de 70% do mundo.
+Castanha-portuguesa|Castanea sativa|G|TUR,GEO,GRC,BGR|Nativa da Ásia Menor e dos Bálcãs, levada pelos romanos.
+Pinole (pinhão-europeu)|Pinus pinea|G|ITA,ESP,PRT,GRC,TUR,LBN|Semente do pinheiro-manso, essencial no pesto.
+Canola|Brassica napus|G|CAN|Variedade de colza com pouco ácido erúcico, criada no Canadá nos anos 1970.
+Arroz-asiático|Oryza sativa|G|CHN,IND|Domesticado no vale do Yangtzé; o grupo indica se formou depois na Índia.
+Soja|Glycine max|G|CHN|Domesticada no norte da China há cerca de 5 mil anos.
+Feijão-azuki|Vigna angularis|G|CHN,JPN|Base do doce de feijão (anko) japonês.
+Feijão-mungo (moyashi)|Vigna radiata|G|IND|Seus brotos são o moyashi.
+Feijão-guandu|Cajanus cajan|G|IND|Domesticado no centro da Índia; muito plantado no Nordeste.
+Trigo-sarraceno|Fagopyrum esculentum|G|CHN|Não é trigo; domesticado em Yunnan, base do soba japonês.
+Painço|Panicum miliaceum|G|CHN|Cultivado no norte da China há cerca de 10 mil anos.
+Milheto italiano|Setaria italica|G|CHN|Primeiro cereal do norte da China, antes do arroz.
+Gergelim|Sesamum indicum|G|IND|Domesticado no vale do Indo há cerca de 5 mil anos.
+Noz-de-ginkgo|Ginkgo biloba|G|CHN|Semente de uma árvore-fóssil viva, servida assada no Japão.
+Macadâmia|Macadamia integrifolia; M. tetraphylla|G|AUS|A única noz australiana de comércio mundial.
+Noz-de-bunya|Araucaria bidwillii|G|AUS|Semente gigante de uma araucária de Queensland.
+Noz-pili|Canarium ovatum|G|PHL|Castanha amanteigada das Filipinas.
+Sorgo|Sorghum bicolor|G|SDN,ETH,TCD|Domesticado no Sudão há cerca de 6 mil anos.
+Milheto (pérola)|Pennisetum glaucum|G|MLI,MRT,NER|Domesticado no Sahel ocidental, resistente à seca extrema.
+Teff|Eragrostis tef|G|ETH,ERI|Menor grão do mundo; vira a injera etíope.
+Fonio|Digitaria exilis|G|MLI,GIN,SEN,BFA|Um dos cereais mais antigos da África Ocidental.
+Arroz-africano|Oryza glaberrima|G|MLI|Domesticado no delta interior do rio Níger; trouxe técnicas de cultivo ao Maranhão.
+Feijão-de-corda (caupi)|Vigna unguiculata|G|NGA,NER,MLI,BFA|Feijão africano base do baião-de-dois e do acarajé.
+Feijão-bambara|Vigna subterranea|G|NGA,CMR|Leguminosa que amadurece enterrada, como o amendoim.
+Dendê|Elaeis guineensis|G|NGA,BEN,GHA,CMR,CIV,COD,AGO|Palmeira da África Ocidental, base do azeite de dendê baiano.
+Karité|Vitellaria paradoxa|G|BFA,MLI,GHA,NGA,CIV,NER,TCD,SDN,UGA|A manteiga de karité é gordura de cozinha no Sahel.
+Cacau|Theobroma cacao|B|ECU,PER,BRA,COL|Domesticado na alta Amazônia equatoriana há 5.300 anos; depois levado à Mesoamérica.
+Guaraná|Paullinia cupana|B|BRA|Domesticado pelos povos Sateré-Mawé em Maués, Amazonas.
+Erva-mate|Ilex paraguariensis|B|PRY,ARG,BRA|Bebida dos guaranis, base do chimarrão e do tereré.
+Estévia|Stevia rebaudiana|B|PRY,BRA|Usada pelos guaranis como "erva doce" (ka'a he'ê).
+Xarope de bordo|Acer saccharum|B|CAN,USA|Seiva concentrada do bordo-açucareiro, técnica dos povos indígenas.
+Agave|Agave tequilana; A. americana|B|MEX|Base da tequila, do mezcal e do pulque.
+Café-arábica|Coffea arabica|B|ETH,SSD|Nativo das florestas montanhosas do sudoeste da Etiópia.
+Café-robusta|Coffea canephora|B|COD,UGA,CMR,CAF|Nativo da África Central; o conilon capixaba é desta espécie.
+Noz-de-cola|Cola nitida|B|CIV,GHA,SLE,LBR,GIN|Semente estimulante da África Ocidental que inspirou os refrigerantes de cola.
+Hibisco (vinagreira)|Hibiscus sabdariffa|B|SDN,NGA|O bissap africano; no Maranhão as folhas fazem o arroz-de-cuxá.
+Rooibos|Aspalathus linearis|B|ZAF|Arbusto que só cresce nas montanhas Cederberg, na África do Sul.
+Chá|Camellia sinensis|B|CHN,MMR,IND|Nativo de Yunnan; a variedade assamica é do nordeste da Índia.
+Cana-de-açúcar|Saccharum officinarum|B|PNG|Domesticada na Nova Guiné há cerca de 8 mil anos.
+Kava|Piper methysticum|B|VUT|Raiz de bebida cerimonial, domesticada em Vanuatu.
+Lúpulo|Humulus lupulus|B|DEU,CZE|Planta europeia cujo uso na cerveja se firmou em mosteiros da Alemanha e da Boêmia.
+Beterraba-açucareira|Beta vulgaris var. altissima|B|DEU,POL|Selecionada na Prússia e na Silésia no século XVIII para fugir do açúcar colonial.`;
+const CATS=[{k:'F',n:'Frutas'},{k:'V',n:'Hortaliças'},{k:'E',n:'Especiarias e ervas'},{k:'G',n:'Grãos e castanhas'},{k:'B',n:'Bebidas e estimulantes'}];
+const CN={};CATS.forEach(c=>CN[c.k]=c.n);
+const VAV=[
+ {n:'Chinês',d:'Soja, arroz, pêssego, laranja, chá, painço',c:'#d1495b',p:['CHN','MNG','TWN','KOR','PRK']},
+ {n:'Indiano',d:'Manga, pepino, pimenta-do-reino, gergelim, berinjela',c:'#edae49',p:['IND','MMR','BGD','LKA','NPL','BTN']},
+ {n:'Indo-malaio',d:'Banana, coco, cravo, noz-moscada, gengibre',c:'#f28f3b',p:['MYS','IDN','PHL','THA','VNM','KHM','LAO','BRN','TLS']},
+ {n:'Ásia Central',d:'Maçã, cebola, alho, cenoura, pistache',c:'#9b5de5',p:['AFG','PAK','TJK','UZB','KGZ','TKM','KAZ']},
+ {n:'Oriente Próximo',d:'Trigo, cevada, lentilha, uva, figo, romã',c:'#00798c',p:['TUR','IRN','ARM','GEO','AZE','IRQ','SYR','LBN','ISR','PSE','JOR']},
+ {n:'Mediterrâneo',d:'Azeitona, repolho, aipo, alcachofra, ervas',c:'#30638e',p:['PRT','ESP','FRA','ITA','GRC','HRV','ALB','MNE','MAR','DZA','TUN','LBY','EGY','CYP']},
+ {n:'Etíope',d:'Café, teff, sorgo, quiabo, ensete',c:'#8c564b',p:['ETH','ERI']},
+ {n:'Mesoamericano',d:'Milho, feijão, abacate, tomate, baunilha',c:'#2a9d8f',p:['MEX','GTM','BLZ','HND','SLV','NIC','CRI','PAN']},
+ {n:'Andino',d:'Batata, quinoa, tomate silvestre, oca, maca',c:'#e76f51',p:['PER','ECU','BOL']},
+ {n:'Chiloé',d:'Batata moderna, morango-chileno',c:'#c08497',p:['CHL']},
+ {n:'Brasil-Paraguai',d:'Mandioca, abacaxi, amendoim, caju, mate',c:'#57a773',p:['BRA','PRY']}
+];
+const VC={};VAV.forEach((v,i)=>v.p.forEach(c=>VC[c]=i));
+
+const items=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{i,n:p[0],s:p[1],k:p[2],o:p[3].split(','),t:p[4]}});
+const byC={};items.forEach(it=>it.o.forEach(c=>(byC[c]=byC[c]||[]).push(it)));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const $=id=>document.getElementById(id);
+
+const S={cats:new Set(CATS.map(c=>c.k)),sel:'BRA',tab:'all',hl:null,vav:false,vsel:null,mode:'crop'};
+let G={},paths={},P={},DL=[],saved=new Set();
+const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const did=(c,n)=>c+'-'+slug(n);
+function setMode(m){
+  S.mode=m;document.body.classList.toggle('dishmode',m==='dish');
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  if(m==='dish'){S.hl=null;S.vav=false;if(!P[S.sel])S.sel='BRA'}
+  try{history.replaceState(null,'','#'+(m==='dish'?'pratos-':'')+S.sel)}catch(e){}
+  render();
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+
+/* category bar */
+function drawCats(){
+  if(S.mode==='dish'){$('cats').innerHTML=`<button class="mode" id="rndd">Sortear prato</button><span style="color:var(--mut);font-size:15px">${Object.keys(P).length} países, ${DL.length.toLocaleString('pt-BR')} pratos. Toque num prato para ver fotos e a receita.</span>`;return}
+  const counts={};items.forEach(it=>counts[it.k]=(counts[it.k]||0)+1);
+  $('cats').innerHTML=CATS.map(c=>`<button class="chip" data-k="${c.k}" style="--c:var(--${c.k})" aria-pressed="${S.cats.has(c.k)}"><span class="d"></span>${c.n} <b>${counts[c.k]}</b></button>`).join('')+
+  `<span class="sp"></span><button class="mode" id="vbtn" aria-pressed="${S.vav}">Centros de Vavilov</button><button class="mode" id="rnd">Sortear alimento</button>`;
+}
+$('cats').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rndd'){const d=DL[Math.floor(Math.random()*DL.length)];if(d){S.sel=d.c;paintMap();drawSheet();openDish(d.c,d.i)}return}
+  if(b.id==='vbtn'){S.vav=!S.vav;S.vsel=null;S.hl=null;render();return}
+  if(b.id==='rnd'){const pool=items.filter(it=>S.cats.has(it.k));const it=pool[Math.floor(Math.random()*pool.length)];showItem(it);return}
+  const k=b.dataset.k;
+  if(S.cats.size===CATS.length){S.cats=new Set([k])}
+  else if(S.cats.has(k)){S.cats.delete(k);if(!S.cats.size)S.cats=new Set(CATS.map(c=>c.k))}
+  else S.cats.add(k);
+  S.tab='all';render();
+});
+
+const cnt=c=>(byC[c]||[]).filter(it=>S.cats.has(it.k)).length;
+function maxCnt(){let m=1;for(const c in byC)m=Math.max(m,cnt(c));return m}
+function colorVar(){return S.cats.size===1?`var(--${[...S.cats][0]})`:'var(--all)'}
+
+function paintMap(){
+  if(S.mode==='dish'){
+    for(const c in paths){const el=paths[c];const n=(P[c]||[]).filter(d=>saved.has(did(c,d[0]))).length;
+      el.style.fill=P[c]?`color-mix(in oklab, var(--dish) ${30+Math.min(60,n*6)}%, var(--land))`:'';
+      el.classList.toggle('sel',c===S.sel);el.classList.remove('hl','dim')}
+    if(S.sel&&paths[S.sel])paths[S.sel].parentNode.appendChild(paths[S.sel]);
+    $('pins').innerHTML='';const L=$('legend');L.style.display='';
+    L.innerHTML=`<div>20 pratos típicos por país</div><div class="g" style="background:linear-gradient(90deg,color-mix(in oklab, var(--dish) 30%, var(--land)),var(--dish))"></div><div class="s"><span>sem receita aberta</span><span>muitas</span></div>`;
+    return;
+  }
+  const m=maxCnt(),cv=colorVar(),hl=S.hl?new Set(S.hl.o):null,vs=S.vsel!=null?new Set(VAV[S.vsel].p):null;
+  for(const c in paths){
+    const el=paths[c];let f='';
+    if(S.vav){f=VC[c]!=null?VAV[VC[c]].c:''}
+    else{const n=cnt(c);if(n){const t=Math.round(16+84*Math.sqrt(n/m));f=`color-mix(in oklab, ${cv} ${t}%, var(--land))`}}
+    el.style.fill=f;
+    el.classList.toggle('sel',c===S.sel);
+    el.classList.toggle('hl',!!hl&&hl.has(c));
+    el.classList.toggle('dim',(!!hl&&!hl.has(c))||(!!vs&&!vs.has(c)));
+  }
+  if(S.sel&&paths[S.sel])paths[S.sel].parentNode.appendChild(paths[S.sel]);
+  if(hl)hl.forEach(c=>paths[c]&&paths[c].parentNode.appendChild(paths[c]));
+  $('pins').innerHTML=hl?S.hl.o.filter(c=>G[c]).map(c=>{const [x,y]=G[c][1];const r=3.2/view.k;return `<circle class="ring" cx="${x}" cy="${y}" r="${r*2}"/><circle class="pin" cx="${x}" cy="${y}" r="${r}"/>`}).join(''):'';
+  const L=$('legend');
+  L.style.display=S.vav?'none':'';
+  if(!S.vav)L.innerHTML=`<div>Cultivos originários${S.cats.size===1?': '+CN[[...S.cats][0]].toLowerCase():''}</div><div class="g" style="background:linear-gradient(90deg,color-mix(in oklab, ${cv} 16%, var(--land)),${cv})"></div><div class="s"><span>1</span><span>${m}</span></div>`;
+}
+
+/* country sheet */
+function drawSheet(){
+  if(S.mode==='dish'){drawDishSheet();return}
+  const el=$('sheet'),c=S.sel;
+  if(!c){el.innerHTML=`<div class="empty"><b>Escolha um país no mapa.</b></div>`;return}
+  const all=(byC[c]||[]).filter(it=>S.cats.has(it.k));
+  const per={};all.forEach(it=>per[it.k]=(per[it.k]||0)+1);
+  const shown=S.tab==='all'?all:all.filter(it=>it.k===S.tab);
+  const order={F:0,V:1,E:2,G:3,B:4};
+  shown.sort((a,b)=>(S.hl===b)-(S.hl===a)||order[a.k]-order[b.k]||a.n.localeCompare(b.n,'pt'));
+  let h=`<div class="sh"><h2>${esc(NM[c]||c)}</h2><div class="n"><b>${all.length}</b> ${all.length===1?'cultivo originário':'cultivos originários'}${S.vav&&VC[c]!=null?' · centro '+VAV[VC[c]].n:''}</div>`;
+  if(all.length){
+    h+=`<div class="mix">${CATS.filter(k=>per[k.k]).map(k=>`<span style="--c:var(--${k.k});width:${per[k.k]/all.length*100}%" title="${k.n}: ${per[k.k]}"></span>`).join('')}</div>`;
+    h+=`<div class="tabs"><button data-t="all" style="--c:var(--ink)" aria-pressed="${S.tab==='all'}">Todos ${all.length}</button>${CATS.filter(k=>per[k.k]).map(k=>`<button data-t="${k.k}" style="--c:var(--${k.k})" aria-pressed="${S.tab===k.k}"><span class="d"></span>${k.n} ${per[k.k]}</button>`).join('')}</div>`;
+  }
+  h+=`</div><div class="list">`;
+  if(!all.length){
+    const top=Object.keys(byC).sort((a,b)=>cnt(b)-cnt(a)).slice(0,6);
+    h+=`<div class="empty"><b>Nenhum cultivo deste atlas nasceu aqui${S.cats.size<CATS.length?' nas categorias escolhidas':''}.</b><br>A maioria dos países cultiva plantas vindas de outros lugares; a domesticação aconteceu em poucos centros. Veja os maiores berços:<div class="o">${top.map(t=>`<button data-c="${t}">${esc(NM[t])} (${cnt(t)})</button>`).join('')}</div></div>`;
+  }
+  h+=shown.map(it=>`<article class="it${S.hl===it?' cur':''}" style="--c:var(--${it.k})"><div class="t"><h3>${esc(it.n)}</h3><span class="sci">${esc(it.s)}</span><span class="k">${CN[it.k]}</span></div><p>${esc(it.t)}</p><div class="o">${it.o.length>1?'Origem compartilhada:':'Origem:'} ${it.o.map(o=>`<button data-c="${o}" class="${o===c?'me':''}">${esc(NM[o]||o)}</button>`).join('')}<button class="see" data-i="${it.i}">Ver no mapa</button></div></article>`).join('');
+  h+=`</div>`;
+  el.innerHTML=h;
+}
+$('sheet').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d){openDish(S.sel,+b.dataset.d);return}
+  if(b.dataset.t){S.tab=b.dataset.t;drawSheet();return}
+  if(b.dataset.i){showItem(items[+b.dataset.i]);return}
+  if(b.dataset.c){select(b.dataset.c,true)}
+});
+
+function drawDishSheet(){
+  const el=$('sheet'),c=S.sel,L=P[c];
+  if(!L){el.innerHTML=`<div class="sh"><h2>${esc(NM[c]||c)}</h2></div><div class="empty"><b>Este território não tem lista de pratos.</b><br>Escolha outro país no mapa.</div>`;return}
+  const n=L.filter(d=>saved.has(did(c,d[0]))).length;
+  el.innerHTML=`<div class="sh"><h2>${esc(NM[c])}</h2><div class="n"><b>${L.length}</b> pratos típicos${n?` · ${n} com receita pronta`:''}</div></div><div class="list dl">${L.map((d,i)=>`<button data-d="${i}"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span>${saved.has(did(c,d[0]))?'<span class="ok">Receita pronta</span>':''}</button>`).join('')}</div>`;
+}
+function drawDishSide(){
+  const el=$('dishside');if(S.mode!=='dish'){return}
+  const rec=[...saved].slice(-14).reverse().map(id=>{const c=id.slice(0,3);const d=(P[c]||[]).findIndex(x=>did(c,x[0])===id);return d<0?null:{c,d}}).filter(Boolean);
+  el.innerHTML=`<div class="ds-side"><h2>Como funcionam as receitas</h2><p>As listas reúnem os pratos mais conhecidos de cada país, incluindo pães, doces e bebidas tradicionais onde fazem parte da mesa do dia a dia. A receita detalhada é escrita pelo Claude na primeira vez que alguém abre o prato e fica salva para as próximas visitas. As fotos abrem em busca de imagens reais do prato.</p>${rec.length?`<p style="margin-top:14px"><b style="color:var(--ink)">Receitas já prontas</b></p><div class="rc">${rec.map(r=>`<button data-c="${r.c}" data-d="${r.d}">${esc(P[r.c][r.d][0])} · ${esc(NM[r.c])}</button>`).join('')}</div>`:''}</div>`;
+}
+$('dishside').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){S.sel=b.dataset.c;paintMap();drawSheet();openDish(b.dataset.c,+b.dataset.d)}});
+function drawTrail(){
+  const t=$('trail');
+  if(!S.hl&&S.vav){t.className='trail on';t.innerHTML=`<div class="vv">${VAV.map((v,i)=>`<button data-v="${i}" aria-pressed="${S.vsel===i}"><i style="background:${v.c}"></i>${v.n}</button>`).join('')}</div>`;return}
+  if(!S.hl){t.className='trail';t.innerHTML='';return}
+  t.className='trail on';
+  t.innerHTML=`<span style="width:12px;height:12px;border-radius:50%;background:var(--${S.hl.k})"></span><div><b>${esc(S.hl.n)}</b> <i style="color:var(--mut)">${esc(S.hl.s)}</i><div style="font-size:14px;color:var(--mut)">${S.hl.o.map(o=>esc(NM[o]||o)).join(', ')}</div></div><button id="clr">Limpar destaque</button>`;
+}
+$('trail').addEventListener('click',e=>{if(e.target.id==='clr'){S.hl=null;render();return}const b=e.target.closest('[data-v]');if(b){const i=+b.dataset.v;S.vsel=S.vsel===i?null:i;paintMap();drawTrail();if(S.vsel!=null)fitTo(VAV[i].p)}});
+
+function drawRank(){
+  const rows=Object.keys(byC).map(c=>{const per={};let n=0;(byC[c]).forEach(it=>{if(S.cats.has(it.k)){per[it.k]=(per[it.k]||0)+1;n++}});return{c,n,per}}).filter(r=>r.n).sort((a,b)=>b.n-a.n).slice(0,15);
+  const m=rows.length?rows[0].n:1;
+  $('rank').innerHTML=rows.map(r=>`<button data-c="${r.c}"><span class="nm">${esc(NM[r.c])}</span><span class="tr" style="width:${r.n/m*100}%">${CATS.filter(k=>r.per[k.k]).map(k=>`<span style="--c:var(--${k.k});width:${r.per[k.k]/r.n*100}%"></span>`).join('')}</span><span class="v">${r.n}</span></button>`).join('');
+}
+$('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.c,true)});
+
+$('vav').innerHTML=VAV.map((v,i)=>`<button data-v="${i}"><i style="background:${v.c}"></i><div><b>${v.n}</b><span>${v.d}</span></div></button>`).join('');
+$('vav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vav=true;S.hl=null;S.vsel=+b.dataset.v;render();fitTo(VAV[S.vsel].p);$('mapbox').scrollIntoView({behavior:'smooth',block:'center'})});
+
+function render(){drawCats();paintMap();drawSheet();drawTrail();drawRank();drawDishSide()}
+
+function select(c,scroll){
+  S.sel=c;S.tab='all';S.vsel=null;
+  try{history.replaceState(null,'','#'+(S.mode==='dish'?'pratos-':'')+c)}catch(e){}
+  paintMap();drawSheet();
+  if(scroll&&window.innerWidth<=980)$('sheet').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(scroll)$('mapbox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function showItem(it){
+  if(S.mode!=='crop'){S.mode='crop';document.body.classList.remove('dishmode');document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==='crop'))}
+  S.hl=it;S.vsel=null;S.vav=false;
+  if(!S.cats.has(it.k))S.cats.add(it.k);
+  S.sel=it.o.includes(S.sel)?S.sel:it.o[0];S.tab='all';
+  render();fitTo(it.o);
+  $('mapbox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* search */
+const q=$('q'),res=$('res');let hits=[],cur=-1;
+function search(){
+  const v=norm(q.value.trim());$('qx').style.display=v?'block':'none';
+  if(v.length<2){res.style.display='none';hits=[];return}
+  const cs=Object.keys(NM).filter(c=>G[c]&&norm(NM[c]).includes(v)).slice(0,5).map(c=>({c}));
+  const sc=it=>{const n=norm(it.n);return n===v?0:n.startsWith(v)?1:n.split(/[ (-]/).includes(v)?2:n.includes(v)?3:4};
+  const is=items.filter(it=>norm(it.n).includes(v)||norm(it.s).includes(v)).sort((a,b)=>sc(a)-sc(b)||a.n.length-b.n.length).slice(0,12).map(it=>({it}));
+  const ds=v.length<3?[]:DL.filter(d=>d.k.includes(v)).sort((a,b)=>(a.k.startsWith(v)?0:1)-(b.k.startsWith(v)?0:1)).slice(0,10).map(d=>({d}));
+  hits=S.mode==='dish'?[...cs,...ds,...is]:[...cs,...is,...ds];cur=-1;
+  const dsH=()=>ds.length?`<div class="h">Pratos típicos</div>`+ds.map(x=>`<button data-x="${hits.indexOf(x)}"><span style="width:9px;height:9px;border-radius:50%;flex:none;background:var(--dish)"></span><span>${esc(P[x.d.c][x.d.i][0])}</span><small>${esc(NM[x.d.c])}</small></button>`).join(''):'';
+  if(!hits.length){res.innerHTML=`<div class="h" style="padding:12px 14px">Nada encontrado para "${esc(q.value)}"</div>`;res.style.display='block';return}
+  let h='';
+  if(cs.length)h+=`<div class="h">Países</div>`+cs.map(x=>`<button data-x="${hits.indexOf(x)}">${esc(NM[x.c])}<small>${cnt(x.c)} cultivos</small></button>`).join('');
+  if(S.mode==='dish')h+=dsH();
+  if(is.length)h+=`<div class="h">Cultivos</div>`+is.map(x=>`<button data-x="${hits.indexOf(x)}"><span style="width:9px;height:9px;border-radius:50%;flex:none;background:var(--${x.it.k})"></span><span>${esc(x.it.n)} <i>${esc(x.it.s)}</i></span><small>${esc(x.it.o.map(o=>NM[o]).slice(0,2).join(', '))}${x.it.o.length>2?'…':''}</small></button>`).join('');
+  if(S.mode!=='dish')h+=dsH();
+  res.innerHTML=h;res.style.display='block';
+}
+function pick(x){res.style.display='none';q.blur();if(x.d){if(S.mode!=='dish')setMode('dish');S.sel=x.d.c;paintMap();drawSheet();fitTo([x.d.c]);openDish(x.d.c,x.d.i);return}if(x.c){S.hl=null;select(x.c,false);drawTrail();fitTo([x.c]);if(window.innerWidth<=980)$('mapbox').scrollIntoView({behavior:'smooth',block:'start'})}else showItem(x.it)}
+q.addEventListener('input',search);
+q.addEventListener('focus',search);
+q.addEventListener('keydown',e=>{
+  const bs=res.querySelectorAll('button');
+  if(e.key==='ArrowDown'){cur=Math.min(cur+1,bs.length-1);e.preventDefault()}
+  else if(e.key==='ArrowUp'){cur=Math.max(cur-1,0);e.preventDefault()}
+  else if(e.key==='Enter'){if(hits.length)pick(hits[Math.max(cur,0)]);return}
+  else if(e.key==='Escape'){res.style.display='none';return}
+  bs.forEach((b,i)=>b.classList.toggle('on',i===cur));
+  if(bs[cur])bs[cur].scrollIntoView({block:'nearest'});
+});
+res.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits[+b.dataset.x])});
+$('qx').addEventListener('click',()=>{q.value='';search();q.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))res.style.display='none'});
+
+/* map: pan and zoom */
+const svg=$('map'),vp=$('vp'),VB={x:0,y:30,w:1000,h:470};
+const view={x:0,y:0,k:1};
+function applyView(){
+  view.k=Math.max(1,Math.min(14,view.k));const k=view.k;
+  view.x=Math.min(VB.x*(1-k),Math.max((VB.x+VB.w)*(1-k),view.x));
+  view.y=Math.min(VB.y*(1-k),Math.max((VB.y+VB.h)*(1-k),view.y));
+  vp.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${k})`);
+  svg.style.touchAction=k>1?'none':'pan-y';
+  const r=3.2/k;document.querySelectorAll('#pins .pin').forEach(p=>p.setAttribute('r',r));document.querySelectorAll('#pins .ring').forEach(p=>p.setAttribute('r',r*2));
+}
+function svgPt(cx,cy){const b=svg.getBoundingClientRect();const s=Math.min(b.width/VB.w,b.height/VB.h);const ox=(b.width-VB.w*s)/2,oy=(b.height-VB.h*s)/2;return[(cx-b.left-ox)/s+VB.x,(cy-b.top-oy)/s+VB.y,s]}
+function zoomAt(px,py,f){const nk=Math.max(1,Math.min(14,view.k*f));const wx=(px-view.x)/view.k,wy=(py-view.y)/view.k;view.k=nk;view.x=px-wx*nk;view.y=py-wy*nk;applyView()}
+function fitTo(cs){
+  const pts=cs.filter(c=>G[c]).map(c=>paths[c].getBBox());if(!pts.length)return;
+  let x0=Math.min(...pts.map(b=>b.x)),y0=Math.min(...pts.map(b=>b.y)),x1=Math.max(...pts.map(b=>b.x+b.width)),y1=Math.max(...pts.map(b=>b.y+b.height));
+  const pad=40,w=x1-x0+pad*2,h=y1-y0+pad*2;
+  const k=Math.max(1,Math.min(6,Math.min(VB.w/w,VB.h/h)));
+  view.k=k;view.x=VB.x+VB.w/2-(x0+x1)/2*k;view.y=VB.y+VB.h/2-(y0+y1)/2*k;applyView();
+}
+svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=svgPt(e.clientX,e.clientY);zoomAt(x,y,e.deltaY<0?1.25:0.8)},{passive:false});
+$('zi').onclick=()=>zoomAt(VB.x+VB.w/2,VB.y+VB.h/2,1.6);
+$('zo').onclick=()=>zoomAt(VB.x+VB.w/2,VB.y+VB.h/2,1/1.6);
+$('zr').onclick=()=>{view.k=1;view.x=0;view.y=0;applyView()};
+const ptrs=new Map();let moved=0,start=null,pinch=null;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;start={x:view.x,y:view.y,cx:e.clientX,cy:e.clientY,t:e.target};
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:view.k}}});
+svg.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId)){hover(e);return}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const [x,y]=svgPt((a[0]+b[0])/2,(a[1]+b[1])/2);zoomAt(x,y,(pinch.k*d/pinch.d)/view.k);moved=99;return}
+  const s=svgPt(0,0)[2];const dx=e.clientX-start.cx,dy=e.clientY-start.cy;moved=Math.max(moved,Math.hypot(dx,dy));
+  if(moved>4){svg.classList.add('drag');$('tip').style.display='none';view.x=start.x+dx/s;view.y=start.y+dy/s;applyView()}
+});
+function up(e){
+  if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);svg.classList.remove('drag');
+  if(ptrs.size<2)pinch=null;
+  if(ptrs.size===0&&moved<=4&&e.type==='pointerup'){const c=start.t&&start.t.dataset&&start.t.dataset.c;if(c)select(c,false)}
+}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('dblclick',e=>{const [x,y]=svgPt(e.clientX,e.clientY);zoomAt(x,y,1.8)});
+const tip=$('tip');
+function hover(e){
+  const c=e.target.dataset&&e.target.dataset.c;
+  if(!c||e.pointerType==='touch'){tip.style.display='none';return}
+  const b=$('mapbox').getBoundingClientRect();
+  tip.style.display='block';tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
+  tip.textContent=S.mode==='dish'?`${NM[c]||c} · ${P[c]?'20 pratos típicos':'sem lista'}`:`${NM[c]||c} · ${S.vav?(VC[c]!=null?'centro '+VAV[VC[c]].n:'fora dos centros'):cnt(c)+' cultivos'}`;
+}
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+
+$('tot').textContent=`Este atlas reúne ${items.length} cultivos de ${Object.keys(byC).length} países: ${CATS.map(c=>items.filter(i=>i.k===c.k).length+' '+c.n.toLowerCase()).join(', ')}.`;
+
+/* dish dialog, photos and recipes */
+let dbP=null,smP=null,ac=null,lastFocus=null;
+const dlg=$('dlg'),dbd=$('dbd');
+function md(t){
+  const out=[];let list=null;
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const close=()=>{if(list){out.push(`</${list}>`);list=null}};
+  for(const raw of t.split('\n')){const l=raw.trim();
+    if(!l){close();continue}
+    let m;
+    if(m=l.match(/^###\s+(.*)/)){close();out.push(`<h4>${inl(m[1])}</h4>`)}
+    else if(m=l.match(/^#{1,2}\s+(.*)/)){close();out.push(`<h3>${inl(m[1])}</h3>`)}
+    else if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){close();out.push('<ul>');list='ul'}out.push(`<li>${inl(m[1])}</li>`)}
+    else if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){close();out.push('<ol>');list='ol'}out.push(`<li>${inl(m[1])}</li>`)}
+    else if(m=l.match(/^(Rendimento:.*)/i)){close();out.push(`<div class="meta">${m[1].split(/\s*[·|]\s*/).map(x=>`<span>${inl(x)}</span>`).join('')}</div>`)}
+    else{close();out.push(`<p>${inl(l)}</p>`)}
+  }
+  close();return out.join('');
+}
+function recipePrompt(c,d){
+  return `Você é um chef e historiador da culinária. Escreva em português do Brasil uma receita detalhada e autêntica de "${d[0]}" (${d[1]}), prato típico de ${NM[c]}.
+Use exatamente este formato em Markdown simples, sem emojis, sem tabelas e sem título no topo:
+Rendimento: N porções · Tempo total: X · Dificuldade: fácil, média ou difícil
+## Sobre o prato
+Duas ou três frases sobre a origem, quando e como é comido. Não invente datas ou fatos de que não tenha certeza.
+## Ingredientes
+Lista com "- " e quantidades precisas em gramas, ml, xícaras e colheres. Use subtítulos "### " se houver partes (massa, molho, recheio).
+## Utensílios
+Lista curta.
+## Modo de preparo
+Passos numerados ("1. "), detalhados, com tempos, temperaturas em °C, fogo e sinais de ponto.
+## Dicas e variações
+Lista.
+## Onde achar os ingredientes no Brasil
+Lista com substitutos possíveis para ingredientes difíceis.
+## Como servir
+Uma ou duas frases.
+Se for bebida, doce ou pão, adapte as seções sem mudar os títulos.`;
+}
+async function getDb(){if(!dbP)dbP=window.claude?window.claude.use('db').catch(()=>null):Promise.resolve(null);return dbP}
+async function getSm(){if(!smP)smP=window.claude?window.claude.use('sample').catch(()=>null):Promise.resolve(null);return smP}
+async function initDb(){
+  const db=await getDb();if(!db)return;
+  try{const snap=await db.collection('recipes').get();snap.docs.forEach(d=>{let id=d.id||(d.ref&&d.ref.id);if(!id){const x=d.data();if(x&&x.country&&x.name)id=did(x.country,x.name)}if(id)saved.add(id)});paintMap();drawSheet();drawDishSide()}catch(e){}
+}
+function openDish(c,i){
+  const d=P[c]&&P[c][i];if(!d)return;
+  lastFocus=document.activeElement;
+  if(ac){ac.abort();ac=null}
+  $('dt').textContent=d[0];$('dco').textContent=NM[c]+' · prato típico';
+  const qy=encodeURIComponent(d[0]+' '+NM[c]+' comida');
+  dbd.innerHTML=`<div id="fot"></div><p class="lead">${esc(d[1])}</p>
+  <div class="ph"><a class="p" href="https://www.google.com/search?tbm=isch&q=${qy}" target="_blank" rel="noopener">Ver fotos reais</a><a href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(d[0])}" target="_blank" rel="noopener">Wikipédia</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(d[0]+' receita')}" target="_blank" rel="noopener">Vídeos da receita</a></div>
+  <div class="rec" id="rec"><div class="st"><span class="sp"></span>Procurando a receita salva...</div></div>
+  <p class="ft">As fotos abrem fora desta página, numa busca de imagens reais. A receita é escrita pelo Claude e salva para as próximas visitas; confira quantidades de pimenta e sal ao seu gosto.</p>`;
+  dlg.classList.add('on');document.body.style.overflow='hidden';$('pn').scrollTop=0;$('dclose').focus();
+  loadRecipe(c,d);wikiPhoto(d);
+}
+async function wikiPhoto(d){
+  const t=d[0].replace(/\s*\(.*?\)\s*/g,' ').trim();
+  for(const lang of ['pt','en']){
+    try{const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();
+      if(j.type==='disambiguation'||!j.thumbnail||$('dt').textContent!==d[0])continue;
+      const src=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:j.thumbnail.source);const page=j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page;
+      if(!/^https:\/\//.test(src))continue;
+      $('fot').innerHTML=`<figure class="fot"><img src="${esc(src)}" alt="${esc(d[0])}" loading="lazy"><figcaption>Foto: Wikipédia${page&&/^https:\/\//.test(page)?`, <a href="${esc(page)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:''}</figcaption></figure>`;return}catch(e){}
+  }
+}
+function closeDish(){dlg.classList.remove('on');document.body.style.overflow='';if(ac){ac.abort();ac=null}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('dclose').addEventListener('click',closeDish);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDish()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeDish()});
+async function loadRecipe(c,d,force){
+  const id=did(c,d[0]),box=$('rec');const cur=()=>$('dt').textContent===d[0];
+  const db=await getDb();
+  if(db&&!force){
+    try{const snap=await Promise.race([db.doc('recipes/'+id).get(),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
+      if(!cur())return;
+      if(snap.exists&&snap.data().text){showRec(box,snap.data().text,c,d,true);return}}catch(e){}
+  }
+  if(!cur())return;
+  const sm=await getSm();
+  if(!sm){box.innerHTML=`<div class="st">A receita detalhada é escrita pelo Claude e só aparece na versão do Atlas aberta no Claude:&nbsp;<a href="https://claude.ai/artifact/KknKVsUkLt6fSfAe9Y9p4N" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">abrir no Claude</a>.</div>`;return}
+  box.innerHTML=`<div class="st"><span class="sp"></span>Escrevendo a receita de ${esc(d[0])}... leva cerca de meio minuto na primeira vez.</div><div id="live"></div>`;
+  ac=new AbortController();const my=ac;
+  try{
+    const r=await sm(recipePrompt(c,d),{signal:my.signal,modelTier:'default',onText:({text})=>{if(cur()&&$('live'))$('live').innerHTML=md(text)}});
+    if(!cur())return;
+    showRec(box,r.text,c,d,false);
+    if(db&&r.text&&!r.truncated){try{await db.doc('recipes/'+id).set({text:r.text,name:d[0],country:c,at:Date.now()});saved.add(id);paintMap();drawSheet();drawDishSide()}catch(e){}}
+  }catch(e){
+    if(my.signal.aborted||!cur())return;
+    const msg=e&&e.code==='not_granted'?'O acesso ao Claude não foi permitido nesta página.':e&&e.code==='rate_limited'?'Muitas receitas em pouco tempo. Espere um minuto e tente de novo.':'Não foi possível escrever a receita agora.';
+    box.innerHTML=`<div class="st">${msg}<button id="retry">Tentar de novo</button></div>`;
+    $('retry').onclick=()=>loadRecipe(c,d,true);
+  }finally{if(ac===my)ac=null}
+}
+function showRec(box,text,c,d,fromDb){
+  box.innerHTML=md(text)+`<div class="st" style="margin-top:20px">${fromDb?'Receita salva.':'Receita nova, salva para as próximas visitas.'}<button id="regen">Escrever outra versão</button></div>`;
+  $('regen').onclick=()=>loadRecipe(c,d,true);
+}
+
+function boot(geo){
+  G=geo;
+  $('cs').innerHTML=Object.keys(G).map(c=>`<path class="c" data-c="${c}" d="${G[c][0]}"></path>`).join('');
+  document.querySelectorAll('#cs path').forEach(p=>paths[p.dataset.c]=p);
+  let h=location.hash.slice(1).toUpperCase();const dm=h.startsWith('PRATOS-');if(dm)h=h.slice(7);if(NM[h]&&G[h])S.sel=h;
+  render();applyView();
+  fetch('pratos.json').then(r=>r.json()).then(d=>{P=d;DL=[];for(const c in P)P[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1])}));if(dm)setMode('dish');else drawCats();initDb()}).catch(()=>{});
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase().replace('PRATOS-','');if(h!==S.sel&&NM[h]&&G[h])select(h,false)});
+drawCats();drawSheet();drawRank();
+fetch('geo.json').then(r=>r.json()).then(boot).catch(()=>{$('legend').textContent='Não foi possível carregar o mapa. Recarregue a página.'});
+}
+</script>
+</body>
+</html>
