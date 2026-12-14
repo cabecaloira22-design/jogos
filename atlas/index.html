@@ -184,6 +184,25 @@ button{cursor:pointer}
 .dl b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.2}
 .dl span.ds{display:block;font-size:15px;color:var(--mut);margin-top:2px}
 .dl .ok{font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap;margin-top:4px}
+.brseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--line);margin-top:2px}
+.brseg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--mut)}
+.brseg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.ufbox{padding:12px 14px 4px;border-bottom:1px solid var(--line)}
+.ufmap{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.ufmap path{fill:var(--land);stroke:var(--edge);stroke-width:1.2;cursor:pointer;transition:fill .15s}
+.ufmap path[data-r="1"]{fill:light-dark(#cfe7da,#244a3a)}.ufmap path[data-r="2"]{fill:light-dark(#f4dcc4,#4a3626)}.ufmap path[data-r="3"]{fill:light-dark(#d6ead0,#2c4428)}.ufmap path[data-r="4"]{fill:light-dark(#f6e6b8,#4a4122)}.ufmap path[data-r="5"]{fill:light-dark(#dcd6ee,#35304a)}
+.ufmap path:hover{fill:light-dark(#f1b79a,#7a4a36)}
+.ufmap path.on{fill:var(--dish)}
+.ufmap text{font:700 11px Figtree,system-ui,sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:var(--bg);stroke-width:2.5px}
+.ufmap text.on{fill:#fff;stroke:none}
+.ufchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.ufchips button{min-height:36px;min-width:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-weight:700;font-size:14px}
+.ufchips button[aria-pressed=true]{background:var(--dish);border-color:var(--dish);color:#fff}
+.ufh{padding:14px 18px 4px}
+.ufh h3{font-size:24px}
+.ufh p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.ph a.yt{border-color:#c4302b;color:#c4302b}
+.ph a.yt svg{flex:none}
 .ds-side h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
 .ds-side p{color:var(--mut);margin:0 0 12px}
 .ds-side .rc{display:flex;flex-wrap:wrap;gap:6px}
@@ -703,30 +722,45 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const $=id=>document.getElementById(id);
 
-const S={cats:new Set(CATS.map(c=>c.k)),sel:'BRA',tab:'all',hl:null,vav:false,vsel:null,mode:'crop'};
+const S={cats:new Set(CATS.map(c=>c.k)),sel:'BRA',tab:'all',hl:null,vav:false,vsel:null,mode:'crop',br:'pais',uf:null};
 let G={},paths={},P={},DL=[],saved=new Set(),STAT=null;const RC={};
 const getStatic=c=>{if(!(c in RC))RC[c]=fetch(`receitas/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null);return RC[c]};
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const did=(c,n)=>c+'-'+slug(n);
+/* estados do Brasil: códigos BR-XX convivem com os países em P e NM */
+let UF=null,UFG=null,UFP=null;const isUF=c=>/^BR-[A-Z]{2}$/.test(c);
+const REG={1:'Sul',2:'Sudeste',3:'Norte',4:'Nordeste',5:'Centro-Oeste'};
+function loadUF(){
+  if(!UFP)UFP=Promise.all([fetch('estados.json').then(r=>r.json()),fetch('brgeo.json').then(r=>r.json())]).then(([e,g])=>{
+    UF=e;UFG=g;for(const c in e.p){P[c]=e.p[c];NM[c]=e.nm[c];e.p[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1]+' '+e.nm[c])}))}
+    if(S.mode==='dish'){drawCats();drawSheet()}
+  }).catch(()=>{UFP=null});
+  return UFP;
+}
+function goDish(c,i){
+  if(S.mode!=='dish')setMode('dish');
+  if(isUF(c)){S.sel='BRA';S.br='uf';S.uf=c}else{S.sel=c}
+  paintMap();drawSheet();openDish(c,i);
+}
 function setMode(m){
   S.mode=m;document.body.classList.toggle('dishmode',m==='dish');
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   if(m==='dish'){S.hl=null;S.vav=false;if(!P[S.sel])S.sel='BRA'}
-  try{history.replaceState(null,'','#'+(m==='dish'?'pratos-':'')+S.sel)}catch(e){}
+  try{history.replaceState(null,'','#'+(m==='dish'?'pratos-'+(S.sel==='BRA'&&S.br==='uf'&&S.uf?S.uf:S.sel):S.sel))}catch(e){}
   render();
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 
 /* category bar */
 function drawCats(){
-  if(S.mode==='dish'){$('cats').innerHTML=`<button class="mode" id="rndd">Sortear prato</button><span style="color:var(--mut);font-size:15px">${Object.keys(P).length} países, ${DL.length.toLocaleString('pt-BR')} pratos. Toque num prato para ver fotos e a receita.</span>`;return}
+  if(S.mode==='dish'){$('cats').innerHTML=`<button class="mode" id="rndd">Sortear prato</button><span style="color:var(--mut);font-size:15px">${Object.keys(P).filter(c=>!isUF(c)).length} países, ${DL.length.toLocaleString('pt-BR')} pratos${UF?', com os 27 estados brasileiros':''}. Toque num prato para ver fotos, vídeos e a receita.</span>`;return}
   const counts={};items.forEach(it=>counts[it.k]=(counts[it.k]||0)+1);
   $('cats').innerHTML=CATS.map(c=>`<button class="chip" data-k="${c.k}" style="--c:var(--${c.k})" aria-pressed="${S.cats.has(c.k)}"><span class="d"></span>${c.n} <b>${counts[c.k]}</b></button>`).join('')+
   `<span class="sp"></span><button class="mode" id="vbtn" aria-pressed="${S.vav}">Centros de Vavilov</button><button class="mode" id="rnd">Sortear alimento</button>`;
 }
 $('cats').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='rndd'){const d=DL[Math.floor(Math.random()*DL.length)];if(d){S.sel=d.c;paintMap();drawSheet();openDish(d.c,d.i)}return}
+  if(b.id==='rndd'){const d=DL[Math.floor(Math.random()*DL.length)];if(d)goDish(d.c,d.i);return}
   if(b.id==='vbtn'){S.vav=!S.vav;S.vsel=null;S.hl=null;render();return}
   if(b.id==='rnd'){const pool=items.filter(it=>S.cats.has(it.k));const it=pool[Math.floor(Math.random()*pool.length)];showItem(it);return}
   const k=b.dataset.k;
@@ -793,15 +827,44 @@ function drawSheet(){
   el.innerHTML=h;
 }
 $('sheet').addEventListener('click',e=>{
+  const pu=e.target.closest('path[data-uf]');if(pu){pickUF(pu.dataset.uf);return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.d){openDish(S.sel,+b.dataset.d);return}
+  if(b.dataset.br){S.br=b.dataset.br;drawSheet();return}
+  if(b.dataset.uf){pickUF(b.dataset.uf);return}
+  if(b.dataset.d){openDish(b.dataset.dc||S.sel,+b.dataset.d);return}
   if(b.dataset.t){S.tab=b.dataset.t;drawSheet();return}
   if(b.dataset.i){showItem(items[+b.dataset.i]);return}
   if(b.dataset.c){select(b.dataset.c,true)}
 });
 
+function pickUF(c){
+  S.uf=c;S.br='uf';
+  try{history.replaceState(null,'','#pratos-'+c)}catch(e){}
+  drawSheet();
+  const h=$('ufh');if(h){const l=h.closest('.list');if(l&&l.scrollHeight>l.clientHeight)l.scrollTo({top:h.offsetTop-l.offsetTop-8,behavior:'smooth'});else if(window.innerWidth<=980)h.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function drawUFSheet(el){
+  const L=P.BRA,seg=`<div class="brseg" role="group" aria-label="Pratos do Brasil"><button data-br="pais" aria-pressed="${S.br!=='uf'}">Brasil inteiro</button><button data-br="uf" aria-pressed="${S.br==='uf'}">Por estado</button></div>`;
+  if(S.br!=='uf'){
+    const full=STAT&&STAT.BRA>=L.length;
+    el.innerHTML=`<div class="sh"><h2>${esc(NM.BRA)}</h2><div class="n"><b>${L.length}</b> pratos típicos do país${full?', todos com receita completa':''}</div>${seg}</div><div class="list dl">${L.map((d,i)=>`<button data-d="${i}" data-dc="BRA"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span></button>`).join('')}</div>`;
+    return;
+  }
+  if(!UF||!UFG){el.innerHTML=`<div class="sh"><h2>${esc(NM.BRA)}</h2>${seg}</div><div class="empty"><span class="sp"></span> Carregando os estados...</div>`;loadUF();return}
+  const tot=Object.values(UF.p).reduce((a,v)=>a+v.length,0);
+  const ks=Object.keys(UFG).sort((a,b)=>UFG[a].n.localeCompare(UFG[b].n,'pt'));
+  const u=S.uf&&UF.p[S.uf]?S.uf:null,s2=u&&u.slice(3);
+  const map=`<svg class="ufmap" viewBox="0 0 600 600" role="img" aria-label="Mapa do Brasil por estado">${ks.map(k=>`<path data-uf="BR-${k}" data-r="${UFG[k].r}" class="${s2===k?'on':''}" d="${UFG[k].d}"><title>${esc(UFG[k].n)}</title></path>`).join('')}${ks.map(k=>`<text x="${UFG[k].c[0]+(k==='DF'?10:0)}" y="${UFG[k].c[1]+(k==='DF'?-8:0)}" class="${s2===k?'on':''}">${k}</text>`).join('')}</svg>`;
+  const chips=`<div class="ufchips" role="group" aria-label="Escolha o estado">${ks.map(k=>`<button data-uf="BR-${k}" aria-pressed="${s2===k}" title="${esc(UFG[k].n)}">${k}</button>`).join('')}</div>`;
+  let body='';
+  if(u){const D=UF.p[u],full=STAT&&STAT[u]>=D.length;
+    body=`<div class="ufh" id="ufh"><h3>${esc(UF.nm[u])}</h3><p>${D.length} pratos típicos · região ${REG[UFG[s2].r]}${full?' · todos com receita completa':''}</p></div><div class="dl">${D.map((d,i)=>`<button data-d="${i}" data-dc="${u}"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span></button>`).join('')}</div>`}
+  else body=`<div class="empty" id="ufh"><b>Toque num estado no mapa</b><br>ou numa sigla acima para ver os pratos típicos dele.</div>`;
+  el.innerHTML=`<div class="sh"><h2>${esc(NM.BRA)}</h2><div class="n"><b>27</b> estados e <b>${tot}</b> pratos regionais</div>${seg}</div><div class="list"><div class="ufbox">${map}${chips}</div>${body}</div>`;
+}
 function drawDishSheet(){
   const el=$('sheet'),c=S.sel,L=P[c];
+  if(c==='BRA'&&L){drawUFSheet(el);return}
   if(!L){el.innerHTML=`<div class="sh"><h2>${esc(NM[c]||c)}</h2></div><div class="empty"><b>Este território não tem lista de pratos.</b><br>Escolha outro país no mapa.</div>`;return}
   const full=STAT&&STAT[c]>=L.length;const n=full?L.length:L.filter(d=>saved.has(did(c,d[0]))).length;
   el.innerHTML=`<div class="sh"><h2>${esc(NM[c])}</h2><div class="n"><b>${L.length}</b> pratos típicos${full?', todos com receita completa':n?` · ${n} com receita pronta`:''}</div></div><div class="list dl">${L.map((d,i)=>`<button data-d="${i}"><span><b>${esc(d[0])}</b><span class="ds">${esc(d[1])}</span></span>${!full&&saved.has(did(c,d[0]))?'<span class="ok">Receita pronta</span>':''}</button>`).join('')}</div>`;
@@ -809,7 +872,7 @@ function drawDishSheet(){
 function drawDishSide(){
   const el=$('dishside');if(S.mode!=='dish'){return}
   const rec=[...saved].slice(-14).reverse().map(id=>{const c=id.slice(0,3);const d=(P[c]||[]).findIndex(x=>did(c,x[0])===id);return d<0?null:{c,d}}).filter(Boolean);
-  el.innerHTML=`<div class="ds-side"><h2>Como funcionam as receitas</h2><p>As listas reúnem os pratos mais conhecidos de cada país, incluindo pães, doces e bebidas tradicionais onde fazem parte da mesa do dia a dia. Cada prato tem uma receita completa, com ingredientes medidos, passo a passo e onde achar os ingredientes no Brasil. As fotos abrem em busca de imagens reais do prato.</p>${rec.length?`<p style="margin-top:14px"><b style="color:var(--ink)">Receitas já prontas</b></p><div class="rc">${rec.map(r=>`<button data-c="${r.c}" data-d="${r.d}">${esc(P[r.c][r.d][0])} · ${esc(NM[r.c])}</button>`).join('')}</div>`:''}</div>`;
+  el.innerHTML=`<div class="ds-side"><h2>Como funcionam as receitas</h2><p>As listas reúnem os pratos mais conhecidos de cada país, incluindo pães, doces e bebidas tradicionais onde fazem parte da mesa do dia a dia. Cada prato tem uma receita completa, com ingredientes medidos, passo a passo e onde achar os ingredientes no Brasil. As fotos abrem em busca de imagens reais do prato, e o botão do YouTube leva a vídeos da receita. No Brasil, a ficha tem também a opção <b>Por estado</b>, com um mapa dos 27 estados e os pratos regionais de cada um.</p>${rec.length?`<p style="margin-top:14px"><b style="color:var(--ink)">Receitas já prontas</b></p><div class="rc">${rec.map(r=>`<button data-c="${r.c}" data-d="${r.d}">${esc(P[r.c][r.d][0])} · ${esc(NM[r.c])}</button>`).join('')}</div>`:''}</div>`;
 }
 $('dishside').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){S.sel=b.dataset.c;paintMap();drawSheet();openDish(b.dataset.c,+b.dataset.d)}});
 function drawTrail(){
@@ -868,7 +931,7 @@ function search(){
   if(S.mode!=='dish')h+=dsH();
   res.innerHTML=h;res.style.display='block';
 }
-function pick(x){res.style.display='none';q.blur();if(x.d){if(S.mode!=='dish')setMode('dish');S.sel=x.d.c;paintMap();drawSheet();fitTo([x.d.c]);openDish(x.d.c,x.d.i);return}if(x.c){S.hl=null;select(x.c,false);drawTrail();fitTo([x.c]);if(window.innerWidth<=980)$('mapbox').scrollIntoView({behavior:'smooth',block:'start'})}else showItem(x.it)}
+function pick(x){res.style.display='none';q.blur();if(x.d){goDish(x.d.c,x.d.i);fitTo([isUF(x.d.c)?'BRA':x.d.c]);return}if(x.c){S.hl=null;select(x.c,false);drawTrail();fitTo([x.c]);if(window.innerWidth<=980)$('mapbox').scrollIntoView({behavior:'smooth',block:'start'})}else showItem(x.it)}
 q.addEventListener('input',search);
 q.addEventListener('focus',search);
 q.addEventListener('keydown',e=>{
@@ -986,24 +1049,41 @@ function openDish(c,i){
   const d=P[c]&&P[c][i];if(!d)return;
   lastFocus=document.activeElement;
   if(ac){ac.abort();ac=null}
-  $('dt').textContent=d[0];$('dco').textContent=NM[c]+' · prato típico';
+  const uf=isUF(c);
+  $('dt').textContent=d[0];$('dco').textContent=uf?NM[c]+' · prato típico do estado':NM[c]+' · prato típico';
   const qy=encodeURIComponent(d[0]+' '+NM[c]+' comida');
+  const yq=encodeURIComponent('receita '+d[0]+(uf?' '+NM[c]:''));
   dbd.innerHTML=`<div id="fot"></div><p class="lead">${esc(d[1])}</p>
-  <div class="ph"><a class="p" href="https://www.google.com/search?tbm=isch&q=${qy}" target="_blank" rel="noopener">Ver fotos reais</a><a href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(d[0])}" target="_blank" rel="noopener">Wikipédia</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(d[0]+' receita')}" target="_blank" rel="noopener">Vídeos da receita</a></div>
+  <div class="ph"><a class="p" href="https://www.google.com/search?tbm=isch&q=${qy}" target="_blank" rel="noopener">Ver fotos reais</a><a class="yt" href="https://www.youtube.com/results?search_query=${yq}" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#c4302b"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>Vídeos no YouTube</a><a href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(d[0])}" target="_blank" rel="noopener">Wikipédia</a></div>
   <div class="rec" id="rec"><div class="st"><span class="sp"></span>Procurando a receita salva...</div></div>
   <p class="ft">As fotos abrem fora desta página, numa busca de imagens reais. As receitas foram escritas pelo Claude; ajuste sal e pimenta ao seu gosto.</p>`;
   dlg.classList.add('on');document.body.style.overflow='hidden';$('pn').scrollTop=0;$('dclose').focus();
-  loadRecipe(c,d);wikiPhoto(d);
+  loadRecipe(c,d);wikiPhoto(d,c);
 }
-async function wikiPhoto(d){
-  const t=d[0].replace(/\s*\(.*?\)\s*/g,' ').trim();
-  for(const lang of ['pt','en']){
-    try{const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();
-      if(j.type==='disambiguation'||!j.thumbnail||$('dt').textContent!==d[0])continue;
-      const src=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:j.thumbnail.source);const page=j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page;
-      if(!/^https:\/\//.test(src))continue;
-      $('fot').innerHTML=`<figure class="fot"><img src="${esc(src)}" alt="${esc(d[0])}" loading="lazy"><figcaption>Foto: Wikipédia${page&&/^https:\/\//.test(page)?`, <a href="${esc(page)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:''}</figcaption></figure>`;return}catch(e){}
+/* nomes estaduais como "Quibe acreano" ou "Moqueca capixaba": tenta também sem o gentílico */
+const GENT=/\s+(acreano|acreana|alagoano|alagoana|amapaense|amazonense|baiano|baiana|cearense|brasiliense|capixaba|goiano|goiana|maranhense|mineiro|mineira|sul-mato-grossense|mato-grossense|cuiabano|cuiabana|paraense|paraibano|paraibana|pernambucano|pernambucana|piauiense|paranaense|carioca|potiguar|rondoniense|roraimense|gaúcho|gaúcha|catarinense|sergipano|sergipana|paulista|paulistano|tocantinense|de [A-ZÁÉ][\wçãéíóú]+.*)$/;
+/* fotos com título ambíguo na Wikipédia: aponta direto para o artigo certo */
+const PHOTO={'MWI|Usipa':'Engraulicypris sardella','BR-SP|Bauru':'Bauru (sanduíche)'};
+/* descarta artigos que não são de comida: clubes, empresas, cidades, pessoas, obras */
+const NOTFOOD=/\b(clube|futebol|futebolista|esporte|empresa|companhia|siderúrgica|município|cidade|vila|aldeia|distrito|bairro|banda|álbum|canção|filme|série|cantor|cantora|político|jogador|football|club|company|municipality|city|town|village|district|album|song|film|band|singer|politician|footballer|steel)\b/i;
+const foodOk=j=>!NOTFOOD.test(j.description||'')&&!/\b(clube|futebol|football club|siderúrgica|usiminas)\b/i.test((j.extract||'').slice(0,200));
+async function wikiPhoto(d,c){
+  const t=d[0].replace(/\s*\(.*?\)\s*/g,' ').trim(),alt=t.replace(GENT,'').trim(),ov=c&&PHOTO[c+'|'+d[0]];
+  const show=(j,src)=>{const page=j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page;
+    $('fot').innerHTML=`<figure class="fot"><img src="${esc(src)}" alt="${esc(d[0])}" loading="lazy"><figcaption>Foto: Wikipédia${page&&/^https:\/\//.test(page)?`, <a href="${esc(page)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:''}</figcaption></figure>`};
+  const tries=ov?[['pt',ov],['en',ov]]:[['pt',t],['en',t]];if(!ov&&alt&&alt!==t)tries.push(['pt',alt],['en',alt]);
+  for(const [lang,n] of tries){
+    try{const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(n.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();
+      if(j.type==='disambiguation'||!j.thumbnail||$('dt').textContent!==d[0]||(!ov&&!foodOk(j)))continue;
+      const src=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:j.thumbnail.source);
+      if(!/^https:\/\//.test(src))continue;show(j,src);return}catch(e){}
   }
+  /* último recurso: busca na Wikipédia em português, só aceita resultado cujo título contenha a primeira palavra do prato */
+  try{const w=norm(alt||t).split(/\s+/)[0];if(w.length<3)return;
+    const r=await fetch(`https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent((alt||t)+' culinária')}&prop=pageimages|info|description&inprop=url&piprop=thumbnail&pithumbsize=1000`);if(!r.ok)return;const j=await r.json();
+    const pg=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail&&norm(p.title).includes(w)&&foodOk(p));
+    if(pg&&$('dt').textContent===d[0]&&/^https:\/\//.test(pg.thumbnail.source))show({title:pg.title,content_urls:{desktop:{page:pg.fullurl}}},pg.thumbnail.source);
+  }catch(e){}
 }
 function closeDish(){dlg.classList.remove('on');document.body.style.overflow='';if(ac){ac.abort();ac=null}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('dclose').addEventListener('click',closeDish);
@@ -1047,11 +1127,11 @@ function boot(geo){
   G=geo;
   $('cs').innerHTML=Object.keys(G).map(c=>`<path class="c" data-c="${c}" d="${G[c][0]}"></path>`).join('');
   document.querySelectorAll('#cs path').forEach(p=>paths[p.dataset.c]=p);
-  let h=location.hash.slice(1).toUpperCase();const dm=h.startsWith('PRATOS-');if(dm)h=h.slice(7);if(NM[h]&&G[h])S.sel=h;
+  let h=location.hash.slice(1).toUpperCase();const dm=h.startsWith('PRATOS-');if(dm)h=h.slice(7);if(isUF(h)){S.sel='BRA';S.br='uf';S.uf=h}else if(NM[h]&&G[h])S.sel=h;
   render();applyView();
-  fetch('pratos.json').then(r=>r.json()).then(d=>{P=d;DL=[];for(const c in P)P[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1])}));if(dm)setMode('dish');else drawCats();initDb();fetch('receitas/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j){STAT=j;paintMap();drawSheet()}}).catch(()=>{})}).catch(()=>{});
+  fetch('pratos.json').then(r=>r.json()).then(d=>{P=d;DL=[];for(const c in P)P[c].forEach((x,i)=>DL.push({c,i,k:norm(x[0]+' '+x[1])}));if(dm)setMode('dish');else drawCats();initDb();loadUF();fetch('receitas/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j){STAT=j;paintMap();drawSheet()}}).catch(()=>{})}).catch(()=>{});
 }
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase().replace('PRATOS-','');if(h!==S.sel&&NM[h]&&G[h])select(h,false)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase().replace('PRATOS-','');if(isUF(h)){if(S.mode!=='dish')setMode('dish');S.sel='BRA';pickUF(h);paintMap();return}if(h!==S.sel&&NM[h]&&G[h])select(h,false)});
 drawCats();drawSheet();drawRank();
 fetch('geo.json').then(r=>r.json()).then(boot).catch(()=>{$('legend').textContent='Não foi possível carregar o mapa. Recarregue a página.'});
 }
