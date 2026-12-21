@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos práticos 1: mercado e comercialização · Manual do Agro</title>
+<meta name="claude:search" content="Manual em português sobre agropecuária brasileira: soja, bovinos de corte, Mato Grosso, golpes e armadilhas do campo, glossário, painel de preços e calculadoras de custo, preço e venda. Visual de caderno técnico com fontes numeradas.">
+<meta name="description" content="Dez casos de decisão com números sobre base, paridade, carrego, hedge, forma de venda, venda escalonada, quebra de safra, desconto de grão e jejum.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem("ma:tema");if(t)document.documentElement.dataset.theme=t;var n=localStorage.getItem("ma:nivel");if(n)document.documentElement.dataset.nivel=n}catch(e){}</script>
+</head>
+<body data-raiz="../" data-pagina="aprendizado/casos-praticos-1.html">
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<header class="topo">
+  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="marca" href="../index.html">Manual do Agro</a>
+  <button type="button" id="abrir-busca">Buscar</button>
+  <button type="button" id="tema" aria-label="Alternar entre tema claro e escuro">Tema</button>
+</header>
+<nav id="menu" class="menu" aria-label="Partes do manual">
+  
+  <p class="menu-parte">Fundamentos</p>
+  <ul><li><a href="../fundamentos/index.html" data-u="fundamentos/index.html">Fundamentos</a></li><li><a href="../fundamentos/o-agro-em-uma-hora.html" data-u="fundamentos/o-agro-em-uma-hora.html">O agro em uma hora</a></li><li><a href="../fundamentos/historia-ciclos-e-conquistas.html" data-u="fundamentos/historia-ciclos-e-conquistas.html">História: ciclos e conquistas</a></li><li><a href="../fundamentos/historia-crises-e-licoes.html" data-u="fundamentos/historia-crises-e-licoes.html">História: crises e lições</a></li><li><a href="../fundamentos/unidades-e-conversoes.html" data-u="fundamentos/unidades-e-conversoes.html">Unidades e conversões</a></li><li><a href="../fundamentos/solo-clima-e-planta-1.html" data-u="fundamentos/solo-clima-e-planta-1.html">Solo, clima e planta (1)</a></li><li><a href="../fundamentos/solo-clima-e-planta-2.html" data-u="fundamentos/solo-clima-e-planta-2.html">Solo, clima e planta (2)</a></li><li><a href="../fundamentos/animal-1.html" data-u="fundamentos/animal-1.html">Animal (1)</a></li><li><a href="../fundamentos/animal-2.html" data-u="fundamentos/animal-2.html">Animal (2)</a></li></ul>
+  
+  <p class="menu-parte">Culturas</p>
+  <ul><li><a href="../culturas/index.html" data-u="culturas/index.html">Índice de culturas</a></li><li><a href="../culturas/soja.html" data-u="culturas/soja.html">Soja</a></li><li><a href="../culturas/milho.html" data-u="culturas/milho.html">Milho (grão)</a></li><li><a href="../culturas/milho-silagem-pipoca.html" data-u="culturas/milho-silagem-pipoca.html">Milho silagem e pipoca</a></li><li><a href="../culturas/sorgo.html" data-u="culturas/sorgo.html">Sorgo</a></li><li><a href="../culturas/trigo.html" data-u="culturas/trigo.html">Trigo</a></li><li><a href="../culturas/arroz.html" data-u="culturas/arroz.html">Arroz</a></li><li><a href="../culturas/feijao.html" data-u="culturas/feijao.html">Feijão</a></li><li><a href="../culturas/algodao.html" data-u="culturas/algodao.html">Algodão</a></li><li><a href="../culturas/cana.html" data-u="culturas/cana.html">Cana-de-açúcar</a></li><li><a href="../culturas/cafe-arabica.html" data-u="culturas/cafe-arabica.html">Café arábica</a></li><li><a href="../culturas/cafe-conilon.html" data-u="culturas/cafe-conilon.html">Café conilon</a></li><li><a href="../culturas/laranja-citros.html" data-u="culturas/laranja-citros.html">Laranja e citros</a></li><li><a href="../culturas/cacau.html" data-u="culturas/cacau.html">Cacau</a></li><li><a href="../culturas/eucalipto.html" data-u="culturas/eucalipto.html">Eucalipto</a></li><li><a href="../culturas/pinus.html" data-u="culturas/pinus.html">Pinus</a></li><li><a href="../culturas/seringueira.html" data-u="culturas/seringueira.html">Seringueira</a></li><li><a href="../culturas/mandioca.html" data-u="culturas/mandioca.html">Mandioca</a></li><li><a href="../culturas/batata.html" data-u="culturas/batata.html">Batata</a></li><li><a href="../culturas/tomate.html" data-u="culturas/tomate.html">Tomate</a></li><li><a href="../culturas/cebola.html" data-u="culturas/cebola.html">Cebola</a></li><li><a href="../culturas/alho.html" data-u="culturas/alho.html">Alho</a></li><li><a href="../culturas/cenoura.html" data-u="culturas/cenoura.html">Cenoura</a></li><li><a href="../culturas/folhosas.html" data-u="culturas/folhosas.html">Folhosas</a></li><li><a href="../culturas/banana.html" data-u="culturas/banana.html">Banana</a></li><li><a href="../culturas/manga.html" data-u="culturas/manga.html">Manga</a></li><li><a href="../culturas/uva.html" data-u="culturas/uva.html">Uva</a></li><li><a href="../culturas/maca.html" data-u="culturas/maca.html">Maçã</a></li><li><a href="../culturas/mamao.html" data-u="culturas/mamao.html">Mamão</a></li><li><a href="../culturas/melao.html" data-u="culturas/melao.html">Melão</a></li><li><a href="../culturas/melancia.html" data-u="culturas/melancia.html">Melancia</a></li><li><a href="../culturas/abacaxi.html" data-u="culturas/abacaxi.html">Abacaxi</a></li><li><a href="../culturas/abacate.html" data-u="culturas/abacate.html">Abacate</a></li><li><a href="../culturas/acai.html" data-u="culturas/acai.html">Açaí</a></li><li><a href="../culturas/coco.html" data-u="culturas/coco.html">Coco</a></li><li><a href="../culturas/maracuja.html" data-u="culturas/maracuja.html">Maracujá</a></li><li><a href="../culturas/limao.html" data-u="culturas/limao.html">Limão</a></li><li><a href="../culturas/goiaba.html" data-u="culturas/goiaba.html">Goiaba</a></li><li><a href="../culturas/morango.html" data-u="culturas/morango.html">Morango</a></li><li><a href="../culturas/amendoim.html" data-u="culturas/amendoim.html">Amendoim</a></li><li><a href="../culturas/gergelim.html" data-u="culturas/gergelim.html">Gergelim</a></li><li><a href="../culturas/girassol.html" data-u="culturas/girassol.html">Girassol</a></li><li><a href="../culturas/canola.html" data-u="culturas/canola.html">Canola</a></li><li><a href="../culturas/cevada.html" data-u="culturas/cevada.html">Cevada</a></li><li><a href="../culturas/erva-mate.html" data-u="culturas/erva-mate.html">Erva-mate</a></li><li><a href="../culturas/fumo.html" data-u="culturas/fumo.html">Fumo</a></li><li><a href="../culturas/pimenta-do-reino.html" data-u="culturas/pimenta-do-reino.html">Pimenta-do-reino</a></li><li><a href="../culturas/dende.html" data-u="culturas/dende.html">Dendê</a></li><li><a href="../culturas/macauba.html" data-u="culturas/macauba.html">Macaúba</a></li><li><a href="../culturas/castanhas.html" data-u="culturas/castanhas.html">Castanhas</a></li><li><a href="../culturas/flores.html" data-u="culturas/flores.html">Flores</a></li><li><a href="../culturas/cogumelos.html" data-u="culturas/cogumelos.html">Cogumelos</a></li><li><a href="../culturas/forrageiras.html" data-u="culturas/forrageiras.html">Forrageiras</a></li><li><a href="../culturas/sementes-de-pasto.html" data-u="culturas/sementes-de-pasto.html">Sementes de pasto</a></li></ul>
+  
+  <p class="menu-parte">Pecuária</p>
+  <ul><li><a href="../pecuaria/index.html" data-u="pecuaria/index.html">Índice de criações</a></li><li><a href="../pecuaria/bovinos-de-corte.html" data-u="pecuaria/bovinos-de-corte.html">Bovinos de corte</a></li><li><a href="../pecuaria/leite.html" data-u="pecuaria/leite.html">Bovinos de leite</a></li><li><a href="../pecuaria/suinos.html" data-u="pecuaria/suinos.html">Suínos</a></li><li><a href="../pecuaria/frango-de-corte.html" data-u="pecuaria/frango-de-corte.html">Frango de corte</a></li><li><a href="../pecuaria/postura.html" data-u="pecuaria/postura.html">Postura</a></li><li><a href="../pecuaria/peru.html" data-u="pecuaria/peru.html">Peru</a></li><li><a href="../pecuaria/codorna.html" data-u="pecuaria/codorna.html">Codorna</a></li><li><a href="../pecuaria/ovinos.html" data-u="pecuaria/ovinos.html">Ovinos</a></li><li><a href="../pecuaria/caprinos.html" data-u="pecuaria/caprinos.html">Caprinos</a></li><li><a href="../pecuaria/bufalos.html" data-u="pecuaria/bufalos.html">Búfalos</a></li><li><a href="../pecuaria/equinos.html" data-u="pecuaria/equinos.html">Equinos e muares</a></li><li><a href="../pecuaria/tilapia.html" data-u="pecuaria/tilapia.html">Tilápia</a></li><li><a href="../pecuaria/peixes-nativos.html" data-u="pecuaria/peixes-nativos.html">Tambaqui e pintado</a></li><li><a href="../pecuaria/camarao.html" data-u="pecuaria/camarao.html">Camarão</a></li><li><a href="../pecuaria/ostras-mexilhoes.html" data-u="pecuaria/ostras-mexilhoes.html">Ostras e mexilhões</a></li><li><a href="../pecuaria/abelhas.html" data-u="pecuaria/abelhas.html">Apicultura</a></li><li><a href="../pecuaria/meliponicultura.html" data-u="pecuaria/meliponicultura.html">Abelhas sem ferrão</a></li><li><a href="../pecuaria/seda.html" data-u="pecuaria/seda.html">Bicho-da-seda</a></li><li><a href="../pecuaria/nicho.html" data-u="pecuaria/nicho.html">Criações de nicho</a></li></ul>
+  
+  <p class="menu-parte">Regiões</p>
+  <ul><li><a href="../regioes/index.html" data-u="regioes/index.html">Índice de regiões</a></li><li><a href="../regioes/polos.html" data-u="regioes/polos.html">Polos agrícolas</a></li><li><a href="../regioes/comparador.html" data-u="regioes/comparador.html">Comparador de regiões</a></li><li><a href="../regioes/mato-grosso.html" data-u="regioes/mato-grosso.html">Mato Grosso</a></li><li><a href="../regioes/rondonia.html" data-u="regioes/rondonia.html">Rondônia</a></li><li><a href="../regioes/acre.html" data-u="regioes/acre.html">Acre</a></li><li><a href="../regioes/amazonas.html" data-u="regioes/amazonas.html">Amazonas</a></li><li><a href="../regioes/roraima.html" data-u="regioes/roraima.html">Roraima</a></li><li><a href="../regioes/para.html" data-u="regioes/para.html">Pará</a></li><li><a href="../regioes/amapa.html" data-u="regioes/amapa.html">Amapá</a></li><li><a href="../regioes/tocantins.html" data-u="regioes/tocantins.html">Tocantins</a></li><li><a href="../regioes/maranhao.html" data-u="regioes/maranhao.html">Maranhão</a></li><li><a href="../regioes/piaui.html" data-u="regioes/piaui.html">Piauí</a></li><li><a href="../regioes/ceara.html" data-u="regioes/ceara.html">Ceará</a></li><li><a href="../regioes/rio-grande-do-norte.html" data-u="regioes/rio-grande-do-norte.html">Rio Grande do Norte</a></li><li><a href="../regioes/paraiba.html" data-u="regioes/paraiba.html">Paraíba</a></li><li><a href="../regioes/pernambuco.html" data-u="regioes/pernambuco.html">Pernambuco</a></li><li><a href="../regioes/alagoas.html" data-u="regioes/alagoas.html">Alagoas</a></li><li><a href="../regioes/sergipe.html" data-u="regioes/sergipe.html">Sergipe</a></li><li><a href="../regioes/bahia.html" data-u="regioes/bahia.html">Bahia</a></li><li><a href="../regioes/goias.html" data-u="regioes/goias.html">Goiás</a></li><li><a href="../regioes/mato-grosso-do-sul.html" data-u="regioes/mato-grosso-do-sul.html">Mato Grosso do Sul</a></li><li><a href="../regioes/distrito-federal.html" data-u="regioes/distrito-federal.html">Distrito Federal</a></li><li><a href="../regioes/sao-paulo.html" data-u="regioes/sao-paulo.html">São Paulo</a></li><li><a href="../regioes/minas-gerais.html" data-u="regioes/minas-gerais.html">Minas Gerais</a></li><li><a href="../regioes/espirito-santo.html" data-u="regioes/espirito-santo.html">Espírito Santo</a></li><li><a href="../regioes/rio-de-janeiro.html" data-u="regioes/rio-de-janeiro.html">Rio de Janeiro</a></li><li><a href="../regioes/parana.html" data-u="regioes/parana.html">Paraná</a></li><li><a href="../regioes/santa-catarina.html" data-u="regioes/santa-catarina.html">Santa Catarina</a></li><li><a href="../regioes/rio-grande-do-sul.html" data-u="regioes/rio-grande-do-sul.html">Rio Grande do Sul</a></li></ul>
+  
+  <p class="menu-parte">Mercados</p>
+  <ul><li><a href="../mercados/index.html" data-u="mercados/index.html">Como ler o mercado</a></li><li><a href="../mercados/formacao-de-preco.html" data-u="mercados/formacao-de-preco.html">Formação do preço</a></li><li><a href="../mercados/base-premio-e-paridade.html" data-u="mercados/base-premio-e-paridade.html">Base, prêmio e paridade</a></li><li><a href="../mercados/sazonalidade-e-calendario.html" data-u="mercados/sazonalidade-e-calendario.html">Sazonalidade e calendário</a></li><li><a href="../mercados/formas-de-venda.html" data-u="mercados/formas-de-venda.html">Formas de venda</a></li><li><a href="../mercados/hedge.html" data-u="mercados/hedge.html">Hedge</a></li><li><a href="../mercados/comercializacao-escalonada.html" data-u="mercados/comercializacao-escalonada.html">Comercialização escalonada</a></li><li><a href="../mercados/quem-manda.html" data-u="mercados/quem-manda.html">Quem manda no mercado</a></li><li><a href="../mercados/logistica.html" data-u="mercados/logistica.html">Logística e armazenagem</a></li><li><a href="../mercados/comercio-exterior.html" data-u="mercados/comercio-exterior.html">Comércio exterior</a></li></ul>
+  
+  <p class="menu-parte">Dinheiro e tributo</p>
+  <ul><li><a href="../dinheiro/index.html" data-u="dinheiro/index.html">Visão geral</a></li><li><a href="../dinheiro/plano-safra.html" data-u="dinheiro/plano-safra.html">Plano Safra 2026/27 por dentro</a></li><li><a href="../dinheiro/pronaf.html" data-u="dinheiro/pronaf.html">Pronaf</a></li><li><a href="../dinheiro/fontes-de-recursos-e-equalizacao.html" data-u="dinheiro/fontes-de-recursos-e-equalizacao.html">Fontes de recursos e equalização</a></li><li><a href="../dinheiro/como-obter-credito.html" data-u="dinheiro/como-obter-credito.html">Como obter crédito rural</a></li><li><a href="../dinheiro/credito-privado.html" data-u="dinheiro/credito-privado.html">CPR, LCA, CRA, CDCA e Fiagro</a></li><li><a href="../dinheiro/cooperativas-de-credito.html" data-u="dinheiro/cooperativas-de-credito.html">Cooperativas de crédito</a></li><li><a href="../dinheiro/taxa-efetiva.html" data-u="dinheiro/taxa-efetiva.html">Taxa efetiva real</a></li><li><a href="../dinheiro/garantias.html" data-u="dinheiro/garantias.html">Garantias do crédito rural</a></li><li><a href="../dinheiro/seguro-rural.html" data-u="dinheiro/seguro-rural.html">Seguro rural, PSR e paramétrico</a></li><li><a href="../dinheiro/proagro.html" data-u="dinheiro/proagro.html">Proagro</a></li><li><a href="../dinheiro/endividamento.html" data-u="dinheiro/endividamento.html">Dívida rural: prorrogação e renegociação</a></li><li><a href="../dinheiro/recuperacao-judicial.html" data-u="dinheiro/recuperacao-judicial.html">Recuperação judicial do produtor</a></li><li><a href="../dinheiro/ir-atividade-rural.html" data-u="dinheiro/ir-atividade-rural.html">Imposto de renda da atividade rural</a></li><li><a href="../dinheiro/funrural.html" data-u="dinheiro/funrural.html">Funrural: venda ou folha</a></li><li><a href="../dinheiro/itr.html" data-u="dinheiro/itr.html">ITR</a></li><li><a href="../dinheiro/icms-exportacao.html" data-u="dinheiro/icms-exportacao.html">ICMS, diferimento e exportação</a></li><li><a href="../dinheiro/reforma-tributaria.html" data-u="dinheiro/reforma-tributaria.html">CBS, IBS e crédito presumido em 2027</a></li><li><a href="../dinheiro/pf-pj-holding.html" data-u="dinheiro/pf-pj-holding.html">Pessoa física, empresa e holding</a></li><li><a href="../dinheiro/sucessao-itcmd.html" data-u="dinheiro/sucessao-itcmd.html">ITCMD e doação em vida</a></li><li><a href="../dinheiro/sucessao-fazenda.html" data-u="dinheiro/sucessao-fazenda.html">Sucessão da fazenda</a></li><li><a href="../dinheiro/custos-e-centro-de-custo.html" data-u="dinheiro/custos-e-centro-de-custo.html">Custo de produção e centro de custo</a></li><li><a href="../dinheiro/dre-e-fluxo-de-caixa.html" data-u="dinheiro/dre-e-fluxo-de-caixa.html">DRE e fluxo de caixa</a></li><li><a href="../dinheiro/depreciacao-e-reposicao.html" data-u="dinheiro/depreciacao-e-reposicao.html">Depreciação e reposição</a></li><li><a href="../dinheiro/lucro-economico.html" data-u="dinheiro/lucro-economico.html">Lucro econômico</a></li><li><a href="../dinheiro/analise-de-investimento.html" data-u="dinheiro/analise-de-investimento.html">VPL, TIR e payback</a></li><li><a href="../dinheiro/comprar-ou-arrendar.html" data-u="dinheiro/comprar-ou-arrendar.html">Comprar ou arrendar terra</a></li></ul>
+  
+  <p class="menu-parte">Terra, lei e trabalho</p>
+  <ul><li><a href="../terra/index.html" data-u="terra/index.html">Visão geral</a></li><li><a href="../terra/comprar-fazenda.html" data-u="terra/comprar-fazenda.html">Comprar fazenda</a></li><li><a href="../terra/posse-propriedade-grilagem.html" data-u="terra/posse-propriedade-grilagem.html">Posse, propriedade e grilagem</a></li><li><a href="../terra/arrendamento-e-parceria.html" data-u="terra/arrendamento-e-parceria.html">Arrendamento e parceria</a></li><li><a href="../terra/codigo-florestal.html" data-u="terra/codigo-florestal.html">Código Florestal</a></li><li><a href="../terra/embargo-licenca-agua-e-fogo.html" data-u="terra/embargo-licenca-agua-e-fogo.html">Embargo, licença, água e fogo</a></li><li><a href="../terra/contratar-trabalhador-rural.html" data-u="terra/contratar-trabalhador-rural.html">Contratar trabalhador rural</a></li><li><a href="../terra/nr-31-seguranca-e-alojamento.html" data-u="terra/nr-31-seguranca-e-alojamento.html">NR-31, água e alojamento</a></li><li><a href="../terra/trabalho-escravo-e-lista-suja.html" data-u="terra/trabalho-escravo-e-lista-suja.html">Trabalho escravo e lista suja</a></li><li><a href="../terra/defensivos-registro-e-classificacao.html" data-u="terra/defensivos-registro-e-classificacao.html">Defensivos: registro e classificação</a></li><li><a href="../terra/receituario-e-embalagem-vazia.html" data-u="terra/receituario-e-embalagem-vazia.html">Receituário e embalagem vazia</a></li><li><a href="../terra/bioinsumos-e-producao-on-farm.html" data-u="terra/bioinsumos-e-producao-on-farm.html">Bioinsumos e produção on farm</a></li><li><a href="../terra/sementes-cultivares-e-royalties.html" data-u="terra/sementes-cultivares-e-royalties.html">Sementes, cultivares e royalties</a></li><li><a href="../terra/inspecao-sif-sie-sim-e-sisbi.html" data-u="terra/inspecao-sif-sie-sim-e-sisbi.html">Inspeção: SIM, SIE, SIF e SISBI</a></li><li><a href="../terra/gta-e-transito-animal.html" data-u="terra/gta-e-transito-animal.html">GTA e trânsito animal</a></li><li><a href="../terra/autocontrole-multas-e-recursos.html" data-u="terra/autocontrole-multas-e-recursos.html">Autocontrole, multas e recursos</a></li><li><a href="../terra/controversia-desmatamento.html" data-u="terra/controversia-desmatamento.html">Controvérsia: desmatamento e Código Florestal</a></li><li><a href="../terra/controversia-agrotoxicos.html" data-u="terra/controversia-agrotoxicos.html">Controvérsia: agrotóxicos</a></li><li><a href="../terra/controversia-emissoes-e-metano.html" data-u="terra/controversia-emissoes-e-metano.html">Controvérsia: emissões e metano</a></li><li><a href="../terra/controversia-marco-temporal.html" data-u="terra/controversia-marco-temporal.html">Controvérsia: marco temporal e terras indígenas</a></li><li><a href="../terra/controversia-reforma-agraria-e-mst.html" data-u="terra/controversia-reforma-agraria-e-mst.html">Controvérsia: reforma agrária, MST e ocupações</a></li><li><a href="../terra/controversia-agua-e-irrigacao.html" data-u="terra/controversia-agua-e-irrigacao.html">Controvérsia: água, irrigação e outorga</a></li><li><a href="../terra/controversia-subsidio.html" data-u="terra/controversia-subsidio.html">Controvérsia: o agro é subsidiado?</a></li><li><a href="../terra/controversia-concentracao-de-mercado.html" data-u="terra/controversia-concentracao-de-mercado.html">Controvérsia: concentração de mercado e Cade</a></li><li><a href="../terra/controversia-exportacao-e-preco-dos-alimentos.html" data-u="terra/controversia-exportacao-e-preco-dos-alimentos.html">Controvérsia: exportação e preço dos alimentos</a></li><li><a href="../terra/controversia-antimicrobianos.html" data-u="terra/controversia-antimicrobianos.html">Controvérsia: antimicrobianos e o veto europeu</a></li></ul>
+  
+  <p class="menu-parte">Tecnologia e futuro</p>
+  <ul><li><a href="../tecnologia/index.html" data-u="tecnologia/index.html">Tecnologia e futuro</a></li><li><a href="../tecnologia/agricultura-de-precisao.html" data-u="tecnologia/agricultura-de-precisao.html">Agricultura de precisão</a></li><li><a href="../tecnologia/drones-e-satelite.html" data-u="tecnologia/drones-e-satelite.html">Drones e satélite</a></li><li><a href="../tecnologia/conectividade-ia-e-robotica.html" data-u="tecnologia/conectividade-ia-e-robotica.html">Conectividade, IA e robôs</a></li><li><a href="../tecnologia/biologicos-e-edicao-genica.html" data-u="tecnologia/biologicos-e-edicao-genica.html">Biológicos e edição gênica</a></li><li><a href="../tecnologia/irrigacao.html" data-u="tecnologia/irrigacao.html">Irrigação</a></li><li><a href="../tecnologia/credito-de-carbono.html" data-u="tecnologia/credito-de-carbono.html">Crédito de carbono</a></li><li><a href="../tecnologia/biocombustiveis.html" data-u="tecnologia/biocombustiveis.html">Biocombustíveis</a></li><li><a href="../tecnologia/regenerativa-proteina-alternativa-e-agtechs.html" data-u="tecnologia/regenerativa-proteina-alternativa-e-agtechs.html">Regenerativa, proteína alternativa e agtechs</a></li></ul>
+  
+  <p class="menu-parte">Negócios e estratégia</p>
+  <ul><li><a href="../negocios/index.html" data-u="negocios/index.html">Visão geral</a></li><li><a href="../negocios/mapa-por-capital.html" data-u="negocios/mapa-por-capital.html">Mapa por capital</a></li><li><a href="../negocios/capital-ate-50-mil.html" data-u="negocios/capital-ate-50-mil.html">Capital até R$ 50 mil</a></li><li><a href="../negocios/capital-ate-300-mil.html" data-u="negocios/capital-ate-300-mil.html">Capital até R$ 300 mil</a></li><li><a href="../negocios/capital-ate-1-milhao.html" data-u="negocios/capital-ate-1-milhao.html">Capital até R$ 1 milhão</a></li><li><a href="../negocios/capital-ate-10-milhoes.html" data-u="negocios/capital-ate-10-milhoes.html">Capital até R$ 10 milhões</a></li><li><a href="../negocios/capital-acima-de-10-milhoes.html" data-u="negocios/capital-acima-de-10-milhoes.html">Capital acima de R$ 10 milhões</a></li><li><a href="../negocios/carreiras-e-salarios.html" data-u="negocios/carreiras-e-salarios.html">Carreiras e salários</a></li><li><a href="../negocios/carreiras-nivel-superior.html" data-u="negocios/carreiras-nivel-superior.html">Carreiras de nível superior</a></li><li><a href="../negocios/carreiras-tecnicas-e-de-campo.html" data-u="negocios/carreiras-tecnicas-e-de-campo.html">Carreiras técnicas e de campo</a></li><li><a href="../negocios/casos-de-estudo.html" data-u="negocios/casos-de-estudo.html">Doze casos reais: visão geral</a></li><li><a href="../negocios/casos-que-cresceram-1.html" data-u="negocios/casos-que-cresceram-1.html">Casos que cresceram, parte 1</a></li><li><a href="../negocios/casos-que-cresceram-2.html" data-u="negocios/casos-que-cresceram-2.html">Casos que cresceram, parte 2</a></li><li><a href="../negocios/casos-que-quebraram-1.html" data-u="negocios/casos-que-quebraram-1.html">Casos que quebraram, parte 1</a></li><li><a href="../negocios/casos-que-quebraram-2.html" data-u="negocios/casos-que-quebraram-2.html">Casos que quebraram, parte 2</a></li><li><a href="../negocios/roteiro-comum-para-abrir.html" data-u="negocios/roteiro-comum-para-abrir.html">Roteiro comum para abrir</a></li><li><a href="../negocios/drone-pulverizacao.html" data-u="negocios/drone-pulverizacao.html">Serviço de drone agrícola</a></li><li><a href="../negocios/iatf-servico.html" data-u="negocios/iatf-servico.html">Serviço de IATF</a></li><li><a href="../negocios/turismo-rural.html" data-u="negocios/turismo-rural.html">Turismo rural</a></li><li><a href="../negocios/queijaria-artesanal.html" data-u="negocios/queijaria-artesanal.html">Queijaria artesanal</a></li><li><a href="../negocios/torrefacao.html" data-u="negocios/torrefacao.html">Torrefação pequena</a></li><li><a href="../negocios/polpa-de-frutas.html" data-u="negocios/polpa-de-frutas.html">Polpa de frutas</a></li><li><a href="../negocios/frigorifico-pequeno.html" data-u="negocios/frigorifico-pequeno.html">Frigorífico pequeno</a></li><li><a href="../negocios/revenda-de-insumos.html" data-u="negocios/revenda-de-insumos.html">Revenda de insumos</a></li><li><a href="../negocios/servico-de-colheita.html" data-u="negocios/servico-de-colheita.html">Serviço de colheita</a></li><li><a href="../negocios/agtech.html" data-u="negocios/agtech.html">Agtech</a></li><li><a href="../negocios/trading-pequena.html" data-u="negocios/trading-pequena.html">Trading pequena</a></li><li><a href="../negocios/abrir-fazenda.html" data-u="negocios/abrir-fazenda.html">Abrir uma fazenda</a></li></ul>
+  
+  <p class="menu-parte">Malícias e golpes</p>
+  <ul><li><a href="../malicias/index.html" data-u="malicias/index.html">Todas as fichas</a></li><li><a href="../malicias/lista-de-verificacao.html" data-u="malicias/lista-de-verificacao.html">Lista de verificação</a></li><li><a href="../malicias/gado-peso-e-abate.html" data-u="malicias/gado-peso-e-abate.html">Gado: peso, abate e pagamento</a></li><li><a href="../malicias/gado-lote-e-origem.html" data-u="malicias/gado-lote-e-origem.html">Gado: lote, origem e leilão</a></li><li><a href="../malicias/graos-na-entrega.html" data-u="malicias/graos-na-entrega.html">Grãos: classificação e armazém</a></li><li><a href="../malicias/graos-no-contrato.html" data-u="malicias/graos-no-contrato.html">Grãos: comprador, corretor e contrato</a></li><li><a href="../malicias/cafe-leite-e-hortifruti.html" data-u="malicias/cafe-leite-e-hortifruti.html">Café, leite e hortifruti</a></li><li><a href="../malicias/insumos.html" data-u="malicias/insumos.html">Insumos</a></li><li><a href="../malicias/maquinas.html" data-u="malicias/maquinas.html">Máquinas</a></li><li><a href="../malicias/terra.html" data-u="malicias/terra.html">Terra</a></li><li><a href="../malicias/credito-e-seguro.html" data-u="malicias/credito-e-seguro.html">Crédito e seguro</a></li><li><a href="../malicias/contratos.html" data-u="malicias/contratos.html">Contratos</a></li><li><a href="../malicias/investidor-urbano.html" data-u="malicias/investidor-urbano.html">Investidor urbano</a></li><li><a href="../malicias/poder-e-politica.html" data-u="malicias/poder-e-politica.html">Poder e política</a></li><li><a href="../malicias/50-perguntas.html" data-u="malicias/50-perguntas.html">50 perguntas</a></li><li><a href="../malicias/glossario-de-malandragem.html" data-u="malicias/glossario-de-malandragem.html">Glossário de malandragem</a></li><li><a href="../malicias/desconto-em-cascata.html" data-u="malicias/desconto-em-cascata.html">Desconto em cascata no armazém</a></li><li><a href="../malicias/jejum-e-pesagem.html" data-u="malicias/jejum-e-pesagem.html">Jejum e horário de pesagem</a></li><li><a href="../malicias/soja-a-fixar.html" data-u="malicias/soja-a-fixar.html">Soja a fixar que some</a></li><li><a href="../malicias/taxa-antecipada.html" data-u="malicias/taxa-antecipada.html">Taxa para liberar crédito</a></li><li><a href="../malicias/piramide-boi-gordo.html" data-u="malicias/piramide-boi-gordo.html">Gado de papel: Boi Gordo</a></li></ul>
+  
+  <p class="menu-parte">Aprendizado</p>
+  <ul><li><a href="../aprendizado/index.html" data-u="aprendizado/index.html">Aprendizado</a></li><li><a href="../aprendizado/trilha-7-dias.html" data-u="aprendizado/trilha-7-dias.html">Trilha de 7 dias: conversar bem sobre agro</a></li><li><a href="../aprendizado/trilha-30-dias.html" data-u="aprendizado/trilha-30-dias.html">Trilha de 30 dias: analisar um negócio rural</a></li><li><a href="../aprendizado/trilha-90-dias.html" data-u="aprendizado/trilha-90-dias.html">Trilha de 90 dias: nível avançado</a></li><li><a href="../aprendizado/calendario-anual.html" data-u="aprendizado/calendario-anual.html">Calendário anual do agro, mês a mês</a></li><li><a href="../aprendizado/mitos-e-verdades.html" data-u="aprendizado/mitos-e-verdades.html">Mitos e verdades do agro</a></li><li><a href="../aprendizado/mitos-e-verdades-1.html" data-u="aprendizado/mitos-e-verdades-1.html">Mitos e verdades 1: conceitos, números e história</a></li><li><a href="../aprendizado/mitos-e-verdades-2.html" data-u="aprendizado/mitos-e-verdades-2.html">Mitos e verdades 2: lavoura, pecuária e mercado</a></li><li><a href="../aprendizado/mitos-e-verdades-3.html" data-u="aprendizado/mitos-e-verdades-3.html">Mitos e verdades 3: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/mitos-e-verdades-4.html" data-u="aprendizado/mitos-e-verdades-4.html">Mitos e verdades 4: terra, lei, trabalho, tecnologia e golpes</a></li><li><a href="../aprendizado/roteiros-de-visita.html" data-u="aprendizado/roteiros-de-visita.html">Roteiros de visita</a></li><li><a href="../aprendizado/banco-de-questoes.html" data-u="aprendizado/banco-de-questoes.html">Banco de questões</a></li><li><a href="../aprendizado/banco-de-questoes-1.html" data-u="aprendizado/banco-de-questoes-1.html">Banco de questões 1: fundamentos</a></li><li><a href="../aprendizado/banco-de-questoes-2.html" data-u="aprendizado/banco-de-questoes-2.html">Banco de questões 2: culturas e pecuária</a></li><li><a href="../aprendizado/banco-de-questoes-3.html" data-u="aprendizado/banco-de-questoes-3.html">Banco de questões 3: mercados</a></li><li><a href="../aprendizado/banco-de-questoes-4.html" data-u="aprendizado/banco-de-questoes-4.html">Banco de questões 4: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/banco-de-questoes-5.html" data-u="aprendizado/banco-de-questoes-5.html">Banco de questões 5: terra, lei e trabalho</a></li><li><a href="../aprendizado/banco-de-questoes-6.html" data-u="aprendizado/banco-de-questoes-6.html">Banco de questões 6: tecnologia, negócios e malícias</a></li><li><a href="../aprendizado/banco-de-questoes-7.html" data-u="aprendizado/banco-de-questoes-7.html">Banco de questões 7: casos reais e revisão</a></li><li><a href="../aprendizado/casos-praticos.html" data-u="aprendizado/casos-praticos.html">Casos práticos de decisão</a></li><li><a href="../aprendizado/casos-praticos-1.html" data-u="aprendizado/casos-praticos-1.html" aria-current="page">Casos práticos 1: mercado e comercialização</a></li><li><a href="../aprendizado/casos-praticos-2.html" data-u="aprendizado/casos-praticos-2.html">Casos práticos 2: dinheiro, crédito e terra</a></li><li><a href="../aprendizado/casos-praticos-3.html" data-u="aprendizado/casos-praticos-3.html">Casos práticos 3: tecnologia, negócios e golpes</a></li><li><a href="../aprendizado/biblioteca.html" data-u="aprendizado/biblioteca.html">Biblioteca do agro</a></li></ul>
+  
+  <p class="menu-parte">Ferramentas</p>
+  <ul><li><a href="../ferramentas/index.html" data-u="ferramentas/index.html">Todas as calculadoras</a></li><li><a href="../ferramentas/custo.html" data-u="ferramentas/custo.html">Custo e ponto de equilíbrio</a></li><li><a href="../ferramentas/preco-soja.html" data-u="ferramentas/preco-soja.html">Preço da soja na fazenda</a></li><li><a href="../ferramentas/preco-milho.html" data-u="ferramentas/preco-milho.html">Preço do milho na fazenda</a></li><li><a href="../ferramentas/hedge.html" data-u="ferramentas/hedge.html">Hedge em cinco cenários</a></li><li><a href="../ferramentas/boi.html" data-u="ferramentas/boi.html">Venda do boi</a></li><li><a href="../ferramentas/classificacao.html" data-u="ferramentas/classificacao.html">Descontos na classificação</a></li><li><a href="../ferramentas/lotacao.html" data-u="ferramentas/lotacao.html">Lotação de pasto</a></li><li><a href="../ferramentas/comprar-arrendar.html" data-u="ferramentas/comprar-arrendar.html">Comprar ou arrendar</a></li><li><a href="../ferramentas/investimento.html" data-u="ferramentas/investimento.html">Análise de investimento</a></li><li><a href="../ferramentas/confinamento.html" data-u="ferramentas/confinamento.html">Confinamento: vale a pena fechar este lote?</a></li><li><a href="../ferramentas/margem-leite.html" data-u="ferramentas/margem-leite.html">Margem do leite</a></li><li><a href="../ferramentas/calagem.html" data-u="ferramentas/calagem.html">Calagem por saturação por bases</a></li><li><a href="../ferramentas/comparador-atividades.html" data-u="ferramentas/comparador-atividades.html">Comparador de atividades</a></li><li><a href="../ferramentas/conversor.html" data-u="ferramentas/conversor.html">Conversor de unidades</a></li><li><a href="../ferramentas/barter.html" data-u="ferramentas/barter.html">Taxa implícita do barter</a></li><li><a href="../ferramentas/financiamento.html" data-u="ferramentas/financiamento.html">Taxa efetiva do financiamento</a></li><li><a href="../ferramentas/simulador-tributario.html" data-u="ferramentas/simulador-tributario.html">Simulador tributário</a></li></ul>
+  
+  <p class="menu-parte">Consulta</p>
+  <ul><li><a href="../painel.html" data-u="painel.html">Painel de dados</a></li><li><a href="../glossario.html" data-u="glossario.html">Glossário</a></li><li><a href="../sobre.html" data-u="sobre.html">Sobre esta edição</a></li></ul>
+  
+  <div id="meus-favoritos"></div>
+</nav>
+<main id="conteudo">
+  <article data-titulo="Casos práticos 1: mercado e comercialização">
+    
+    <nav class="trilha" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="../aprendizado/index.html">Aprendizado</a></nav>
+    
+    <h1>Casos práticos 1: mercado e comercialização</h1>
+    <p class="meta">Dados conferidos em 21/12/2026. 10 min de leitura.</p>
+    
+    <div class="acoes">
+      
+      <button type="button" id="favoritar" aria-pressed="false">Salvar nos favoritos</button>
+      <button type="button" id="lido" aria-pressed="false">Marcar como lido</button>
+    </div>
+    <details class="sumario"><summary>Nesta página</summary><ol><li class="n2"><a href="#caso-1-a-base-da-soja-na-sua-praca">Caso 1: A base da soja na sua praça</a></li><li class="n2"><a href="#caso-2-a-oferta-de-marco-esta-baixa">Caso 2: A oferta de março está baixa?</a></li><li class="n2"><a href="#caso-3-guardar-o-milho-vale-a-pena">Caso 3: Guardar o milho vale a pena?</a></li><li class="n2"><a href="#caso-4-hedge-parcial-de-1-600-arrobas">Caso 4: Hedge parcial de 1.600 arrobas</a></li><li class="n2"><a href="#caso-5-a-vista-ou-a-prazo">Caso 5: À vista ou a prazo?</a></li><li class="n2"><a href="#caso-6-plano-de-venda-em-quatro-parcelas">Caso 6: Plano de venda em quatro parcelas</a></li><li class="n2"><a href="#caso-7-o-que-a-quebra-faz-com-o-preco-de-equilibrio">Caso 7: O que a quebra faz com o preço de equilíbrio</a></li><li class="n2"><a href="#caso-8-vendeu-mais-do-que-colheu">Caso 8: Vendeu mais do que colheu</a></li><li class="n2"><a href="#caso-9-o-desconto-em-cascata-do-armazem">Caso 9: O desconto em cascata do armazém</a></li><li class="n2"><a href="#caso-10-jejum-e-peso-na-venda-por-peso-vivo">Caso 10: Jejum e peso na venda por peso vivo</a></li><li class="n2"><a href="#fontes">Fontes desta página</a></li><li class="n2"><a href="#anotacoes">Suas anotações</a></li></ol></details>
+    
+    <div class="resumo">
+<p>Dez casos de decisão com contas feitas passo a passo. <strong>Todos os números de situação são hipotéticos</strong>, escolhidos para treinar; os dados com fonte (cotações, parâmetros) aparecem com o dia a que se referem nas páginas de origem. Resolva antes de abrir a resolução, e refaça com os números do dia, nas calculadoras do manual.</p>
+</div>
+<h2 id="caso-1-a-base-da-soja-na-sua-praca" tabindex="-1">Caso 1: A base da soja na sua praça</h2>
+<p><strong>Nível:</strong> básico.</p>
+<p><strong>Situação (hipotética).</strong> Em uma tarde de dezembro, a soja do contrato de março de Chicago está a US$ 12,34 por bushel e o dólar a R$ 5,77. O comprador da sua cidade oferece R$ 128,00 por saca.</p>
+<p><strong>Pergunta.</strong> Qual é a base da sua praça e ela está normal?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Converta o futuro: 12,34 × 2,2046 bushels por saca × 5,77 = <strong>R$ 156,97</strong> por saca.</li>
+<li>Base = físico − futuro convertido = 128,00 − 156,97 = <strong>−R$ 28,97</strong> por saca.</li>
+<li>Leitura: base negativa é típica de região longe do porto. Para comparar, o manual registra a média de Mato Grosso em −R$ 20,33 (contra janeiro, em 15/12/2026) <sup class="ref"><a href="#fonte-1" title="Imea: indicadores da soja (paridade, fretes, preço comercializado)">1</a></sup><sup class="ref"><a href="#fonte-2" title="Folha Agrícola: fechamento da soja em Chicago em 16/12">2</a></sup>. Sua base está mais fraca que essa referência.</li>
+<li>O que fazer: anote a base semanal por um ano. Uma base muito pior que a de costume sinaliza oferta local ruim ou comprador apertando.</li>
+</ol>
+<p>Veja também: <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a></p>
+</details>
+<h2 id="caso-2-a-oferta-de-marco-esta-baixa" tabindex="-1">Caso 2: A oferta de março está baixa?</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> Você está em Sorriso e recebe oferta de R$ 108,00 por saca para março. Chicago março a US$ 12,34, prêmio de porto de −US$ 0,30, dólar a R$ 5,77 e frete de R$ 600 por tonelada até o porto (frete hipotético). Despesas de porto ficam de fora da conta.</p>
+<p><strong>Pergunta.</strong> Qual é a paridade simples de Sorriso e quanto a oferta está abaixo dela?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Preço no porto em dólar: (12,34 − 0,30) × 2,2046 = US$ 26,54 por saca.</li>
+<li>Em reais: × 5,77 = <strong>R$ 153,16</strong> por saca.</li>
+<li>Frete por saca: R$ 600 × 0,060 t = R$ 36,00.</li>
+<li>Paridade em Sorriso = 153,16 − 36,00 = <strong>R$ 117,16</strong> por saca.</li>
+<li>A oferta de R$ 108,00 fica R$ 9,16 abaixo da paridade simples (7,8%). Parte dessa diferença são despesas de porto, que a conta deixou de fora; o resto é margem do comprador.</li>
+<li>Peça a composição da oferta: prêmio, câmbio (e qual data), frete e despesas usados. Quando a diferença é maior que as despesas de porto, há margem para negociar. Método e exemplo do manual em <sup class="ref"><a href="#fonte-1" title="Imea: indicadores da soja (paridade, fretes, preço comercializado)">1</a></sup>.</li>
+</ol>
+<p>Veja também: <a href="../mercados/formacao-de-preco.html">formação de preço</a> e <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a></p>
+</details>
+<h2 id="caso-3-guardar-o-milho-vale-a-pena" tabindex="-1">Caso 3: Guardar o milho vale a pena?</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> Você tem 20.000 sacas de milho. O indicador de Campinas está a R$ 64,00 e o contrato de março da B3 a R$ 70,00. Seu dinheiro custa 1,8% ao mês e a armazenagem R$ 0,45 por saca ao mês. Faltam três meses.</p>
+<p><strong>Pergunta.</strong> O carrego paga a espera? E se você não travar o preço?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Carrego oferecido = 70,00 − 64,00 = <strong>R$ 6,00</strong> por saca (9,4% em três meses).</li>
+<li>Custo de esperar por mês = 64,00 × 1,8% + 0,45 = R$ 1,602; em três meses, <strong>R$ 4,81</strong> por saca.</li>
+<li>Saldo = 6,00 − 4,81 = <strong>R$ 1,19</strong> por saca, ou R$ 23.880 nas 20.000 sacas.</li>
+<li>O saldo só é garantido se o preço for travado (futuro vendido ou termo). Sem travar, é apostar que o físico subirá mais que R$ 4,81.</li>
+<li>Cuidados: a base entre a sua praça e Campinas pode piorar; o ajuste diário exige caixa; a margem de ganho é pequena perto do risco.</li>
+</ol>
+<p>Veja também: <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a> e <a href="../mercados/hedge.html">hedge</a></p>
+</details>
+<h2 id="caso-4-hedge-parcial-de-1-600-arrobas" tabindex="-1">Caso 4: Hedge parcial de 1.600 arrobas</h2>
+<p><strong>Nível:</strong> avançado.</p>
+<p><strong>Situação (hipotética).</strong> Você vai terminar 1.600 arrobas e tem custo total de R$ 520.000. Vendeu 3 contratos de boi gordo na B3 (990 arrobas, 330 por contrato) a R$ 380,00. Sua base é de −R$ 18,00 por arroba.</p>
+<p><strong>Pergunta.</strong> Qual é o resultado se o preço no vencimento for R$ 304, R$ 380 ou R$ 456, com e sem o hedge?</p>
+<details>
+<summary>Ver a resolução</summary>
+<p>Venda do boi = 1.600 × (preço + base). Ajuste do futuro = 990 × (380 − preço).</p>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table class="ordenavel">
+<thead>
+<tr>
+<th>Preço no vencimento</th>
+<th>Venda do boi</th>
+<th>Ajuste do futuro</th>
+<th>Resultado com hedge</th>
+<th>Resultado sem hedge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R$ 304</td>
+<td>R$ 457.600</td>
+<td>R$ 75.240</td>
+<td>R$ 12.840</td>
+<td>−R$ 62.400</td>
+</tr>
+<tr>
+<td>R$ 380</td>
+<td>R$ 579.200</td>
+<td>R$ 0</td>
+<td>R$ 59.200</td>
+<td>R$ 59.200</td>
+</tr>
+<tr>
+<td>R$ 456</td>
+<td>R$ 700.800</td>
+<td>−R$ 75.240</td>
+<td>R$ 105.560</td>
+<td>R$ 180.800</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leitura: o hedge parcial reduz a variação do resultado, mas não a elimina. Na queda de 20%, o prejuízo de R$ 62.400 sem proteção vira lucro de R$ 12.840 com ela; na alta de 20%, o ganho cai de R$ 180.800 para R$ 105.560. O ajuste de R$ 75.240 que sai do caixa na alta é a razão de reservar dinheiro antes de abrir futuro. Valores hipotéticos; margem e corretagem não incluídas. Método em <sup class="ref"><a href="#fonte-3" title="B3: ficha do futuro de boi gordo">3</a></sup>.</p>
+<p>Veja também: <a href="../mercados/hedge.html">hedge</a></p>
+</details>
+<h2 id="caso-5-a-vista-ou-a-prazo" tabindex="-1">Caso 5: À vista ou a prazo?</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> Duas ofertas para 3.000 sacas: A paga R$ 130,00 à vista na colheita; B paga R$ 136,00 em 120 dias. Seu dinheiro custa 1,8% ao mês.</p>
+<p><strong>Pergunta.</strong> Qual vale mais hoje e qual a diferença no total?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Valor presente de B = 136,00 ÷ 1,018⁴ = <strong>R$ 126,63</strong> por saca.</li>
+<li>Compare: A = R$ 130,00; B = R$ 126,63. A é melhor em R$ 3,37 por saca.</li>
+<li>No total (3.000 sacas): diferença de R$ 10.100 em valor de hoje. Na soma nominal, B parece R$ 18.000 melhor.</li>
+<li>Antes de decidir, some o risco de não receber em 120 dias e o fato de o prazo parecer mais barato do que é. Prazo também pode ser negociado: peça o preço à vista e o a prazo por escrito. Referência de custo e preço de equilíbrio do manual: <sup class="ref"><a href="#fonte-4" title="Canal Rural MT: custo e margem da soja e do milho 26/27 (dados CPA-MT, Imea/Senar-MT, julho)">4</a></sup>.</li>
+</ol>
+<p>Veja também: <a href="../mercados/formas-de-venda.html">formas de venda</a></p>
+</details>
+<h2 id="caso-6-plano-de-venda-em-quatro-parcelas" tabindex="-1">Caso 6: Plano de venda em quatro parcelas</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> Você espera colher 8.000 sacas e tem custo de equilíbrio de R$ 108,00. Planejou vender 30% antes do plantio (R$ 118), 30% na lavoura estabelecida (R$ 112), 20% na colheita (R$ 126) e 20% na entressafra (R$ 134). Guardar até a entressafra custa R$ 1,60 por saca ao mês por 5 meses.</p>
+<p><strong>Pergunta.</strong> Qual é a média simples, a média líquida e a margem sobre o custo?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Média ponderada = 0,30 × 118 + 0,30 × 112 + 0,20 × 126 + 0,20 × 134 = <strong>R$ 121,00</strong>.</li>
+<li>Custo de guardar a última parcela = 1,60 × 5 = R$ 8,00; preço líquido dela = 134 − 8 = R$ 126,00.</li>
+<li>Média líquida = <strong>R$ 119,40</strong>.</li>
+<li>Margem sobre o equilíbrio = 119,40 − 108,00 = R$ 11,40 por saca (10,6%), ou R$ 91.200 em 8.000 sacas.</li>
+<li>O plano não promete o maior preço; reduz a chance do pior. Regra: o volume vendido antes da colheita não passa do que você colhe no ano ruim.</li>
+</ol>
+<p>Veja também: <a href="../mercados/comercializacao-escalonada.html">comercialização escalonada</a></p>
+</details>
+<h2 id="caso-7-o-que-a-quebra-faz-com-o-preco-de-equilibrio" tabindex="-1">Caso 7: O que a quebra faz com o preço de equilíbrio</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> Seu custo é de R$ 6.700 por hectare de soja (hipotético) e a produtividade esperada é de 62 sacas por hectare. Uma seca pode derrubá-la para 55 ou 48 sacas.</p>
+<p><strong>Pergunta.</strong> Qual é o preço de equilíbrio em cada produtividade e a margem por hectare se o preço de venda for R$ 120?</p>
+<details>
+<summary>Ver a resolução</summary>
+<p>Preço de equilíbrio = custo por hectare ÷ produtividade.</p>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table class="ordenavel">
+<thead>
+<tr>
+<th>Produtividade</th>
+<th>Preço de equilíbrio</th>
+<th>Resultado por hectare a R$ 120</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62 sacas</td>
+<td>R$ 108,06</td>
+<td>R$ 740</td>
+</tr>
+<tr>
+<td>55 sacas</td>
+<td>R$ 121,82</td>
+<td>−R$ 100</td>
+</tr>
+<tr>
+<td>48 sacas</td>
+<td>R$ 139,58</td>
+<td>−R$ 940</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leitura: com a produtividade a 48 sacas, o equilíbrio vai a R$ 139,58, bem acima de R$ 120, e a venda antecipada a R$ 120 vira prejuízo de R$ 940 por hectare. Por isso a regra de travar abaixo do que se colhe no ano ruim. Para o custo do Imea em Mato Grosso (R$ 107,02 por saca a 62,44 sacas por hectare; R$ 125,91 a 53,07 sacas), veja <sup class="ref"><a href="#fonte-4" title="Canal Rural MT: custo e margem da soja e do milho 26/27 (dados CPA-MT, Imea/Senar-MT, julho)">4</a></sup>.</p>
+<p>Veja também: <a href="../mercados/formas-de-venda.html">formas de venda</a></p>
+</details>
+<h2 id="caso-8-vendeu-mais-do-que-colheu" tabindex="-1">Caso 8: Vendeu mais do que colheu</h2>
+<p><strong>Nível:</strong> avançado.</p>
+<p><strong>Situação (hipotética).</strong> Você vendeu a termo 12.000 sacas de soja a R$ 118,00 e colheu só 9.000. O mercado está a R$ 146,00 na data da entrega.</p>
+<p><strong>Pergunta.</strong> Quanto custa cumprir o contrato e o que deveria ter limitado a venda?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Faltam 3.000 sacas. Para entregá-las, você compra a R$ 146,00 e entrega a R$ 118,00.</li>
+<li>Perda = 3.000 × (146 − 118) = <strong>R$ 84.000</strong>.</li>
+<li>Além disso, a soja entregue (9.000 sacas) foi vendida a R$ 118,00, e não a R$ 146,00: a oportunidade perdida é de R$ 252.000, que não aparece em caixa.</li>
+<li>Limite de venda antecipada: o que se colhe no ano ruim. Se o ano ruim é de 7.000 sacas, vender 12.000 já ultrapassa o limite em 5.000.</li>
+<li>Leia o contrato: se há cláusula de washout, a conta pode ser a diferença de preços na data, e não a entrega. Veja o washout e o termo na página de grãos no contrato.</li>
+</ol>
+<p>Veja também: <a href="../malicias/graos-no-contrato.html">soja no contrato</a> e <a href="../mercados/formas-de-venda.html">formas de venda</a></p>
+</details>
+<h2 id="caso-9-o-desconto-em-cascata-do-armazem" tabindex="-1">Caso 9: O desconto em cascata do armazém</h2>
+<p><strong>Nível:</strong> avançado.</p>
+<p><strong>Situação (hipotética).</strong> Carga de 35.000 kg de soja com 18% de umidade e 2,5% de impureza. Limites: 14% de umidade e 1% de impureza. A tabela do armazém desconta 1,5% por ponto de umidade (hipotético). Soja a R$ 130,00 por saca.</p>
+<p><strong>Pergunta.</strong> Qual é o peso que sobra pelo cálculo físico e pela tabela do armazém, e quanto vale a diferença?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Impureza: (2,5 − 1,0) pontos sobre 35.000 kg = <strong>525 kg</strong>. Sobram 34.475 kg.</li>
+<li>Umidade, cálculo físico: (18 − 14) ÷ (100 − 14) × 34.475 = <strong>1.603 kg</strong>.</li>
+<li>Umidade, tabela de 1,5% por ponto: 4 pontos × 1,5% × 34.475 = <strong>2.068 kg</strong>.</li>
+<li>Peso que sobra: físico 32.872 kg; tabela 32.406 kg.</li>
+<li>Diferença = 465 kg = 7,75 sacas = <strong>R$ 1.008</strong> na carga. Em 50 cargas, R$ 50.376.</li>
+<li>Parte da diferença pode pagar secagem, que é um serviço real. Exija o fator escrito no contrato, amostra lacrada e contraprova.</li>
+</ol>
+<p>Veja também: <a href="../malicias/desconto-em-cascata.html">desconto em cascata</a> e <a href="../malicias/graos-na-entrega.html">grãos na entrega</a></p>
+</details>
+<h2 id="caso-10-jejum-e-peso-na-venda-por-peso-vivo" tabindex="-1">Caso 10: Jejum e peso na venda por peso vivo</h2>
+<p><strong>Nível:</strong> intermediário.</p>
+<p><strong>Situação (hipotética).</strong> 80 bois de 520 kg, vendidos por peso vivo a R$ 12,00 por quilo. O comprador quer pesar depois de longo jejum e estima perda de 5%. Você propõe jejum curto e estima 2%.</p>
+<p><strong>Pergunta.</strong> Qual é a diferença em quilos, em reais e em arrobas de carcaça (rendimento de 50%)?</p>
+<details>
+<summary>Ver a resolução</summary>
+<ol>
+<li>Peso do lote = 80 × 520 = 41.600 kg.</li>
+<li>Perda de 2% = 832 kg = R$ 9.984; perda de 5% = 2.080 kg = R$ 24.960.</li>
+<li>Diferença = 1.248 kg = <strong>R$ 14.976</strong>.</li>
+<li>Em arrobas de carcaça: 1.248 × 0,50 ÷ 15 = 41,6 arrobas.</li>
+<li>O conteúdo do rúmen pode chegar a 15% do peso vivo <sup class="ref"><a href="#fonte-5" title="CompreRural: jejum antes do abate">5</a></sup>; a perda por hora do seu gado e pasto: <span class="nd">dado não localizado</span>, meça na sua balança. Combine hora de pesagem, jejum e balança aferida no contrato.</li>
+</ol>
+<p>Veja também: <a href="../malicias/jejum-e-pesagem.html">jejum e pesagem</a></p>
+</details>
+<section class="fontes"><h2 id="fontes">Fontes desta página</h2><ol><li id="fonte-1"><a href="https://www.imea.com.br/imea-site/indicador-soja" rel="noopener">Imea: indicadores da soja (paridade, fretes, preço comercializado)</a> <span class="fonte-meta">instituto de pesquisa, consultado em 17/12/2026</span><span class="url-impressa">https://www.imea.com.br/imea-site/indicador-soja</span></li>
+<li id="fonte-2"><a href="https://folhaagricola.com.br/2026/12/16/preco-da-soja-para-janeiro-sobe-mas-demais-vencimentos-cairam-na-bolsa-de-chicago/" rel="noopener">Folha Agrícola: fechamento da soja em Chicago em 16/12</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://folhaagricola.com.br/2026/12/16/preco-da-soja-para-janeiro-sobe-mas-demais-vencimentos-cairam-na-bolsa-de-chicago/</span></li>
+<li id="fonte-3"><a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CD95C8AFE30196115C00A725D2.htm" rel="noopener">B3: ficha do futuro de boi gordo</a> <span class="fonte-meta">bolsa</span><span class="url-impressa">https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CD95C8AFE30196115C00A725D2.htm</span></li>
+<li id="fonte-4"><a href="https://matogrosso.canalrural.com.br/agricultura/soja-mantem-margem-sobre-custos-em-mato-grosso-enquanto-milho-opera-abaixo-do-cot" rel="noopener">Canal Rural MT: custo e margem da soja e do milho 26/27 (dados CPA-MT, Imea/Senar-MT, julho)</a> <span class="fonte-meta">imprensa especializada, dados de julho/2026</span><span class="url-impressa">https://matogrosso.canalrural.com.br/agricultura/soja-mantem-margem-sobre-custos-em-mato-grosso-enquanto-milho-opera-abaixo-do-cot</span></li>
+<li id="fonte-5"><a href="https://www.comprerural.com/jejum-pre-abate-estrategia-fundamental-para-melhor-rendimento-de-carcaca/" rel="noopener">CompreRural: jejum antes do abate</a> <span class="fonte-meta">imprensa especializada</span><span class="url-impressa">https://www.comprerural.com/jejum-pre-abate-estrategia-fundamental-para-melhor-rendimento-de-carcaca/</span></li></ol></section>
+
+    <!--FONTES-->
+    
+    <section class="notas"><h2 id="anotacoes">Suas anotações</h2><label for="nota">Ficam salvas só neste navegador.</label><textarea id="nota" rows="4"></textarea><button type="button" id="copiar-notas">Copiar todas as anotações</button><span id="aviso-copia" role="status"></span></section>
+    
+    
+    <nav class="passos" aria-label="Página anterior e próxima">
+      <a class="ant" href="../aprendizado/casos-praticos.html">Anterior: Casos práticos de decisão</a>
+      <a class="prox" href="../aprendizado/casos-praticos-2.html">Próxima: Casos práticos 2: dinheiro, crédito e terra</a>
+    </nav>
+    
+  </article>
+</main>
+<dialog id="busca" aria-label="Busca"><form method="dialog"><label for="q">Buscar no manual</label><button value="fechar">Fechar</button></form><input id="q" type="search" autocomplete="off" placeholder="ex.: ferrugem, umidade, funrural"><ol id="resultados"></ol></dialog>
+<div id="dica" role="status" hidden></div>
+<div id="definicao" role="dialog" aria-live="polite" hidden><p id="def-titulo"></p><p id="def-texto"></p><button type="button" id="def-fechar">Fechar</button></div>
+<script src="../assets/js/glossario.js"></script>
+<script src="../assets/js/minisearch.js"></script>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/calc.js"></script>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

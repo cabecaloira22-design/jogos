@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de questões 3: mercados · Manual do Agro</title>
+<meta name="claude:search" content="Manual em português sobre agropecuária brasileira: soja, bovinos de corte, Mato Grosso, golpes e armadilhas do campo, glossário, painel de preços e calculadoras de custo, preço e venda. Visual de caderno técnico com fontes numeradas.">
+<meta name="description" content="Questões com gabarito comentado sobre base, prêmio, paridade, hedge, formas de venda, formação de preço, comércio exterior e logística, em três níveis.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem("ma:tema");if(t)document.documentElement.dataset.theme=t;var n=localStorage.getItem("ma:nivel");if(n)document.documentElement.dataset.nivel=n}catch(e){}</script>
+</head>
+<body data-raiz="../" data-pagina="aprendizado/banco-de-questoes-3.html">
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<header class="topo">
+  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="marca" href="../index.html">Manual do Agro</a>
+  <button type="button" id="abrir-busca">Buscar</button>
+  <button type="button" id="tema" aria-label="Alternar entre tema claro e escuro">Tema</button>
+</header>
+<nav id="menu" class="menu" aria-label="Partes do manual">
+  
+  <p class="menu-parte">Fundamentos</p>
+  <ul><li><a href="../fundamentos/index.html" data-u="fundamentos/index.html">Fundamentos</a></li><li><a href="../fundamentos/o-agro-em-uma-hora.html" data-u="fundamentos/o-agro-em-uma-hora.html">O agro em uma hora</a></li><li><a href="../fundamentos/historia-ciclos-e-conquistas.html" data-u="fundamentos/historia-ciclos-e-conquistas.html">História: ciclos e conquistas</a></li><li><a href="../fundamentos/historia-crises-e-licoes.html" data-u="fundamentos/historia-crises-e-licoes.html">História: crises e lições</a></li><li><a href="../fundamentos/unidades-e-conversoes.html" data-u="fundamentos/unidades-e-conversoes.html">Unidades e conversões</a></li><li><a href="../fundamentos/solo-clima-e-planta-1.html" data-u="fundamentos/solo-clima-e-planta-1.html">Solo, clima e planta (1)</a></li><li><a href="../fundamentos/solo-clima-e-planta-2.html" data-u="fundamentos/solo-clima-e-planta-2.html">Solo, clima e planta (2)</a></li><li><a href="../fundamentos/animal-1.html" data-u="fundamentos/animal-1.html">Animal (1)</a></li><li><a href="../fundamentos/animal-2.html" data-u="fundamentos/animal-2.html">Animal (2)</a></li></ul>
+  
+  <p class="menu-parte">Culturas</p>
+  <ul><li><a href="../culturas/index.html" data-u="culturas/index.html">Índice de culturas</a></li><li><a href="../culturas/soja.html" data-u="culturas/soja.html">Soja</a></li><li><a href="../culturas/milho.html" data-u="culturas/milho.html">Milho (grão)</a></li><li><a href="../culturas/milho-silagem-pipoca.html" data-u="culturas/milho-silagem-pipoca.html">Milho silagem e pipoca</a></li><li><a href="../culturas/sorgo.html" data-u="culturas/sorgo.html">Sorgo</a></li><li><a href="../culturas/trigo.html" data-u="culturas/trigo.html">Trigo</a></li><li><a href="../culturas/arroz.html" data-u="culturas/arroz.html">Arroz</a></li><li><a href="../culturas/feijao.html" data-u="culturas/feijao.html">Feijão</a></li><li><a href="../culturas/algodao.html" data-u="culturas/algodao.html">Algodão</a></li><li><a href="../culturas/cana.html" data-u="culturas/cana.html">Cana-de-açúcar</a></li><li><a href="../culturas/cafe-arabica.html" data-u="culturas/cafe-arabica.html">Café arábica</a></li><li><a href="../culturas/cafe-conilon.html" data-u="culturas/cafe-conilon.html">Café conilon</a></li><li><a href="../culturas/laranja-citros.html" data-u="culturas/laranja-citros.html">Laranja e citros</a></li><li><a href="../culturas/cacau.html" data-u="culturas/cacau.html">Cacau</a></li><li><a href="../culturas/eucalipto.html" data-u="culturas/eucalipto.html">Eucalipto</a></li><li><a href="../culturas/pinus.html" data-u="culturas/pinus.html">Pinus</a></li><li><a href="../culturas/seringueira.html" data-u="culturas/seringueira.html">Seringueira</a></li><li><a href="../culturas/mandioca.html" data-u="culturas/mandioca.html">Mandioca</a></li><li><a href="../culturas/batata.html" data-u="culturas/batata.html">Batata</a></li><li><a href="../culturas/tomate.html" data-u="culturas/tomate.html">Tomate</a></li><li><a href="../culturas/cebola.html" data-u="culturas/cebola.html">Cebola</a></li><li><a href="../culturas/alho.html" data-u="culturas/alho.html">Alho</a></li><li><a href="../culturas/cenoura.html" data-u="culturas/cenoura.html">Cenoura</a></li><li><a href="../culturas/folhosas.html" data-u="culturas/folhosas.html">Folhosas</a></li><li><a href="../culturas/banana.html" data-u="culturas/banana.html">Banana</a></li><li><a href="../culturas/manga.html" data-u="culturas/manga.html">Manga</a></li><li><a href="../culturas/uva.html" data-u="culturas/uva.html">Uva</a></li><li><a href="../culturas/maca.html" data-u="culturas/maca.html">Maçã</a></li><li><a href="../culturas/mamao.html" data-u="culturas/mamao.html">Mamão</a></li><li><a href="../culturas/melao.html" data-u="culturas/melao.html">Melão</a></li><li><a href="../culturas/melancia.html" data-u="culturas/melancia.html">Melancia</a></li><li><a href="../culturas/abacaxi.html" data-u="culturas/abacaxi.html">Abacaxi</a></li><li><a href="../culturas/abacate.html" data-u="culturas/abacate.html">Abacate</a></li><li><a href="../culturas/acai.html" data-u="culturas/acai.html">Açaí</a></li><li><a href="../culturas/coco.html" data-u="culturas/coco.html">Coco</a></li><li><a href="../culturas/maracuja.html" data-u="culturas/maracuja.html">Maracujá</a></li><li><a href="../culturas/limao.html" data-u="culturas/limao.html">Limão</a></li><li><a href="../culturas/goiaba.html" data-u="culturas/goiaba.html">Goiaba</a></li><li><a href="../culturas/morango.html" data-u="culturas/morango.html">Morango</a></li><li><a href="../culturas/amendoim.html" data-u="culturas/amendoim.html">Amendoim</a></li><li><a href="../culturas/gergelim.html" data-u="culturas/gergelim.html">Gergelim</a></li><li><a href="../culturas/girassol.html" data-u="culturas/girassol.html">Girassol</a></li><li><a href="../culturas/canola.html" data-u="culturas/canola.html">Canola</a></li><li><a href="../culturas/cevada.html" data-u="culturas/cevada.html">Cevada</a></li><li><a href="../culturas/erva-mate.html" data-u="culturas/erva-mate.html">Erva-mate</a></li><li><a href="../culturas/fumo.html" data-u="culturas/fumo.html">Fumo</a></li><li><a href="../culturas/pimenta-do-reino.html" data-u="culturas/pimenta-do-reino.html">Pimenta-do-reino</a></li><li><a href="../culturas/dende.html" data-u="culturas/dende.html">Dendê</a></li><li><a href="../culturas/macauba.html" data-u="culturas/macauba.html">Macaúba</a></li><li><a href="../culturas/castanhas.html" data-u="culturas/castanhas.html">Castanhas</a></li><li><a href="../culturas/flores.html" data-u="culturas/flores.html">Flores</a></li><li><a href="../culturas/cogumelos.html" data-u="culturas/cogumelos.html">Cogumelos</a></li><li><a href="../culturas/forrageiras.html" data-u="culturas/forrageiras.html">Forrageiras</a></li><li><a href="../culturas/sementes-de-pasto.html" data-u="culturas/sementes-de-pasto.html">Sementes de pasto</a></li></ul>
+  
+  <p class="menu-parte">Pecuária</p>
+  <ul><li><a href="../pecuaria/index.html" data-u="pecuaria/index.html">Índice de criações</a></li><li><a href="../pecuaria/bovinos-de-corte.html" data-u="pecuaria/bovinos-de-corte.html">Bovinos de corte</a></li><li><a href="../pecuaria/leite.html" data-u="pecuaria/leite.html">Bovinos de leite</a></li><li><a href="../pecuaria/suinos.html" data-u="pecuaria/suinos.html">Suínos</a></li><li><a href="../pecuaria/frango-de-corte.html" data-u="pecuaria/frango-de-corte.html">Frango de corte</a></li><li><a href="../pecuaria/postura.html" data-u="pecuaria/postura.html">Postura</a></li><li><a href="../pecuaria/peru.html" data-u="pecuaria/peru.html">Peru</a></li><li><a href="../pecuaria/codorna.html" data-u="pecuaria/codorna.html">Codorna</a></li><li><a href="../pecuaria/ovinos.html" data-u="pecuaria/ovinos.html">Ovinos</a></li><li><a href="../pecuaria/caprinos.html" data-u="pecuaria/caprinos.html">Caprinos</a></li><li><a href="../pecuaria/bufalos.html" data-u="pecuaria/bufalos.html">Búfalos</a></li><li><a href="../pecuaria/equinos.html" data-u="pecuaria/equinos.html">Equinos e muares</a></li><li><a href="../pecuaria/tilapia.html" data-u="pecuaria/tilapia.html">Tilápia</a></li><li><a href="../pecuaria/peixes-nativos.html" data-u="pecuaria/peixes-nativos.html">Tambaqui e pintado</a></li><li><a href="../pecuaria/camarao.html" data-u="pecuaria/camarao.html">Camarão</a></li><li><a href="../pecuaria/ostras-mexilhoes.html" data-u="pecuaria/ostras-mexilhoes.html">Ostras e mexilhões</a></li><li><a href="../pecuaria/abelhas.html" data-u="pecuaria/abelhas.html">Apicultura</a></li><li><a href="../pecuaria/meliponicultura.html" data-u="pecuaria/meliponicultura.html">Abelhas sem ferrão</a></li><li><a href="../pecuaria/seda.html" data-u="pecuaria/seda.html">Bicho-da-seda</a></li><li><a href="../pecuaria/nicho.html" data-u="pecuaria/nicho.html">Criações de nicho</a></li></ul>
+  
+  <p class="menu-parte">Regiões</p>
+  <ul><li><a href="../regioes/index.html" data-u="regioes/index.html">Índice de regiões</a></li><li><a href="../regioes/polos.html" data-u="regioes/polos.html">Polos agrícolas</a></li><li><a href="../regioes/comparador.html" data-u="regioes/comparador.html">Comparador de regiões</a></li><li><a href="../regioes/mato-grosso.html" data-u="regioes/mato-grosso.html">Mato Grosso</a></li><li><a href="../regioes/rondonia.html" data-u="regioes/rondonia.html">Rondônia</a></li><li><a href="../regioes/acre.html" data-u="regioes/acre.html">Acre</a></li><li><a href="../regioes/amazonas.html" data-u="regioes/amazonas.html">Amazonas</a></li><li><a href="../regioes/roraima.html" data-u="regioes/roraima.html">Roraima</a></li><li><a href="../regioes/para.html" data-u="regioes/para.html">Pará</a></li><li><a href="../regioes/amapa.html" data-u="regioes/amapa.html">Amapá</a></li><li><a href="../regioes/tocantins.html" data-u="regioes/tocantins.html">Tocantins</a></li><li><a href="../regioes/maranhao.html" data-u="regioes/maranhao.html">Maranhão</a></li><li><a href="../regioes/piaui.html" data-u="regioes/piaui.html">Piauí</a></li><li><a href="../regioes/ceara.html" data-u="regioes/ceara.html">Ceará</a></li><li><a href="../regioes/rio-grande-do-norte.html" data-u="regioes/rio-grande-do-norte.html">Rio Grande do Norte</a></li><li><a href="../regioes/paraiba.html" data-u="regioes/paraiba.html">Paraíba</a></li><li><a href="../regioes/pernambuco.html" data-u="regioes/pernambuco.html">Pernambuco</a></li><li><a href="../regioes/alagoas.html" data-u="regioes/alagoas.html">Alagoas</a></li><li><a href="../regioes/sergipe.html" data-u="regioes/sergipe.html">Sergipe</a></li><li><a href="../regioes/bahia.html" data-u="regioes/bahia.html">Bahia</a></li><li><a href="../regioes/goias.html" data-u="regioes/goias.html">Goiás</a></li><li><a href="../regioes/mato-grosso-do-sul.html" data-u="regioes/mato-grosso-do-sul.html">Mato Grosso do Sul</a></li><li><a href="../regioes/distrito-federal.html" data-u="regioes/distrito-federal.html">Distrito Federal</a></li><li><a href="../regioes/sao-paulo.html" data-u="regioes/sao-paulo.html">São Paulo</a></li><li><a href="../regioes/minas-gerais.html" data-u="regioes/minas-gerais.html">Minas Gerais</a></li><li><a href="../regioes/espirito-santo.html" data-u="regioes/espirito-santo.html">Espírito Santo</a></li><li><a href="../regioes/rio-de-janeiro.html" data-u="regioes/rio-de-janeiro.html">Rio de Janeiro</a></li><li><a href="../regioes/parana.html" data-u="regioes/parana.html">Paraná</a></li><li><a href="../regioes/santa-catarina.html" data-u="regioes/santa-catarina.html">Santa Catarina</a></li><li><a href="../regioes/rio-grande-do-sul.html" data-u="regioes/rio-grande-do-sul.html">Rio Grande do Sul</a></li></ul>
+  
+  <p class="menu-parte">Mercados</p>
+  <ul><li><a href="../mercados/index.html" data-u="mercados/index.html">Como ler o mercado</a></li><li><a href="../mercados/formacao-de-preco.html" data-u="mercados/formacao-de-preco.html">Formação do preço</a></li><li><a href="../mercados/base-premio-e-paridade.html" data-u="mercados/base-premio-e-paridade.html">Base, prêmio e paridade</a></li><li><a href="../mercados/sazonalidade-e-calendario.html" data-u="mercados/sazonalidade-e-calendario.html">Sazonalidade e calendário</a></li><li><a href="../mercados/formas-de-venda.html" data-u="mercados/formas-de-venda.html">Formas de venda</a></li><li><a href="../mercados/hedge.html" data-u="mercados/hedge.html">Hedge</a></li><li><a href="../mercados/comercializacao-escalonada.html" data-u="mercados/comercializacao-escalonada.html">Comercialização escalonada</a></li><li><a href="../mercados/quem-manda.html" data-u="mercados/quem-manda.html">Quem manda no mercado</a></li><li><a href="../mercados/logistica.html" data-u="mercados/logistica.html">Logística e armazenagem</a></li><li><a href="../mercados/comercio-exterior.html" data-u="mercados/comercio-exterior.html">Comércio exterior</a></li></ul>
+  
+  <p class="menu-parte">Dinheiro e tributo</p>
+  <ul><li><a href="../dinheiro/index.html" data-u="dinheiro/index.html">Visão geral</a></li><li><a href="../dinheiro/plano-safra.html" data-u="dinheiro/plano-safra.html">Plano Safra 2026/27 por dentro</a></li><li><a href="../dinheiro/pronaf.html" data-u="dinheiro/pronaf.html">Pronaf</a></li><li><a href="../dinheiro/fontes-de-recursos-e-equalizacao.html" data-u="dinheiro/fontes-de-recursos-e-equalizacao.html">Fontes de recursos e equalização</a></li><li><a href="../dinheiro/como-obter-credito.html" data-u="dinheiro/como-obter-credito.html">Como obter crédito rural</a></li><li><a href="../dinheiro/credito-privado.html" data-u="dinheiro/credito-privado.html">CPR, LCA, CRA, CDCA e Fiagro</a></li><li><a href="../dinheiro/cooperativas-de-credito.html" data-u="dinheiro/cooperativas-de-credito.html">Cooperativas de crédito</a></li><li><a href="../dinheiro/taxa-efetiva.html" data-u="dinheiro/taxa-efetiva.html">Taxa efetiva real</a></li><li><a href="../dinheiro/garantias.html" data-u="dinheiro/garantias.html">Garantias do crédito rural</a></li><li><a href="../dinheiro/seguro-rural.html" data-u="dinheiro/seguro-rural.html">Seguro rural, PSR e paramétrico</a></li><li><a href="../dinheiro/proagro.html" data-u="dinheiro/proagro.html">Proagro</a></li><li><a href="../dinheiro/endividamento.html" data-u="dinheiro/endividamento.html">Dívida rural: prorrogação e renegociação</a></li><li><a href="../dinheiro/recuperacao-judicial.html" data-u="dinheiro/recuperacao-judicial.html">Recuperação judicial do produtor</a></li><li><a href="../dinheiro/ir-atividade-rural.html" data-u="dinheiro/ir-atividade-rural.html">Imposto de renda da atividade rural</a></li><li><a href="../dinheiro/funrural.html" data-u="dinheiro/funrural.html">Funrural: venda ou folha</a></li><li><a href="../dinheiro/itr.html" data-u="dinheiro/itr.html">ITR</a></li><li><a href="../dinheiro/icms-exportacao.html" data-u="dinheiro/icms-exportacao.html">ICMS, diferimento e exportação</a></li><li><a href="../dinheiro/reforma-tributaria.html" data-u="dinheiro/reforma-tributaria.html">CBS, IBS e crédito presumido em 2027</a></li><li><a href="../dinheiro/pf-pj-holding.html" data-u="dinheiro/pf-pj-holding.html">Pessoa física, empresa e holding</a></li><li><a href="../dinheiro/sucessao-itcmd.html" data-u="dinheiro/sucessao-itcmd.html">ITCMD e doação em vida</a></li><li><a href="../dinheiro/sucessao-fazenda.html" data-u="dinheiro/sucessao-fazenda.html">Sucessão da fazenda</a></li><li><a href="../dinheiro/custos-e-centro-de-custo.html" data-u="dinheiro/custos-e-centro-de-custo.html">Custo de produção e centro de custo</a></li><li><a href="../dinheiro/dre-e-fluxo-de-caixa.html" data-u="dinheiro/dre-e-fluxo-de-caixa.html">DRE e fluxo de caixa</a></li><li><a href="../dinheiro/depreciacao-e-reposicao.html" data-u="dinheiro/depreciacao-e-reposicao.html">Depreciação e reposição</a></li><li><a href="../dinheiro/lucro-economico.html" data-u="dinheiro/lucro-economico.html">Lucro econômico</a></li><li><a href="../dinheiro/analise-de-investimento.html" data-u="dinheiro/analise-de-investimento.html">VPL, TIR e payback</a></li><li><a href="../dinheiro/comprar-ou-arrendar.html" data-u="dinheiro/comprar-ou-arrendar.html">Comprar ou arrendar terra</a></li></ul>
+  
+  <p class="menu-parte">Terra, lei e trabalho</p>
+  <ul><li><a href="../terra/index.html" data-u="terra/index.html">Visão geral</a></li><li><a href="../terra/comprar-fazenda.html" data-u="terra/comprar-fazenda.html">Comprar fazenda</a></li><li><a href="../terra/posse-propriedade-grilagem.html" data-u="terra/posse-propriedade-grilagem.html">Posse, propriedade e grilagem</a></li><li><a href="../terra/arrendamento-e-parceria.html" data-u="terra/arrendamento-e-parceria.html">Arrendamento e parceria</a></li><li><a href="../terra/codigo-florestal.html" data-u="terra/codigo-florestal.html">Código Florestal</a></li><li><a href="../terra/embargo-licenca-agua-e-fogo.html" data-u="terra/embargo-licenca-agua-e-fogo.html">Embargo, licença, água e fogo</a></li><li><a href="../terra/contratar-trabalhador-rural.html" data-u="terra/contratar-trabalhador-rural.html">Contratar trabalhador rural</a></li><li><a href="../terra/nr-31-seguranca-e-alojamento.html" data-u="terra/nr-31-seguranca-e-alojamento.html">NR-31, água e alojamento</a></li><li><a href="../terra/trabalho-escravo-e-lista-suja.html" data-u="terra/trabalho-escravo-e-lista-suja.html">Trabalho escravo e lista suja</a></li><li><a href="../terra/defensivos-registro-e-classificacao.html" data-u="terra/defensivos-registro-e-classificacao.html">Defensivos: registro e classificação</a></li><li><a href="../terra/receituario-e-embalagem-vazia.html" data-u="terra/receituario-e-embalagem-vazia.html">Receituário e embalagem vazia</a></li><li><a href="../terra/bioinsumos-e-producao-on-farm.html" data-u="terra/bioinsumos-e-producao-on-farm.html">Bioinsumos e produção on farm</a></li><li><a href="../terra/sementes-cultivares-e-royalties.html" data-u="terra/sementes-cultivares-e-royalties.html">Sementes, cultivares e royalties</a></li><li><a href="../terra/inspecao-sif-sie-sim-e-sisbi.html" data-u="terra/inspecao-sif-sie-sim-e-sisbi.html">Inspeção: SIM, SIE, SIF e SISBI</a></li><li><a href="../terra/gta-e-transito-animal.html" data-u="terra/gta-e-transito-animal.html">GTA e trânsito animal</a></li><li><a href="../terra/autocontrole-multas-e-recursos.html" data-u="terra/autocontrole-multas-e-recursos.html">Autocontrole, multas e recursos</a></li><li><a href="../terra/controversia-desmatamento.html" data-u="terra/controversia-desmatamento.html">Controvérsia: desmatamento e Código Florestal</a></li><li><a href="../terra/controversia-agrotoxicos.html" data-u="terra/controversia-agrotoxicos.html">Controvérsia: agrotóxicos</a></li><li><a href="../terra/controversia-emissoes-e-metano.html" data-u="terra/controversia-emissoes-e-metano.html">Controvérsia: emissões e metano</a></li><li><a href="../terra/controversia-marco-temporal.html" data-u="terra/controversia-marco-temporal.html">Controvérsia: marco temporal e terras indígenas</a></li><li><a href="../terra/controversia-reforma-agraria-e-mst.html" data-u="terra/controversia-reforma-agraria-e-mst.html">Controvérsia: reforma agrária, MST e ocupações</a></li><li><a href="../terra/controversia-agua-e-irrigacao.html" data-u="terra/controversia-agua-e-irrigacao.html">Controvérsia: água, irrigação e outorga</a></li><li><a href="../terra/controversia-subsidio.html" data-u="terra/controversia-subsidio.html">Controvérsia: o agro é subsidiado?</a></li><li><a href="../terra/controversia-concentracao-de-mercado.html" data-u="terra/controversia-concentracao-de-mercado.html">Controvérsia: concentração de mercado e Cade</a></li><li><a href="../terra/controversia-exportacao-e-preco-dos-alimentos.html" data-u="terra/controversia-exportacao-e-preco-dos-alimentos.html">Controvérsia: exportação e preço dos alimentos</a></li><li><a href="../terra/controversia-antimicrobianos.html" data-u="terra/controversia-antimicrobianos.html">Controvérsia: antimicrobianos e o veto europeu</a></li></ul>
+  
+  <p class="menu-parte">Tecnologia e futuro</p>
+  <ul><li><a href="../tecnologia/index.html" data-u="tecnologia/index.html">Tecnologia e futuro</a></li><li><a href="../tecnologia/agricultura-de-precisao.html" data-u="tecnologia/agricultura-de-precisao.html">Agricultura de precisão</a></li><li><a href="../tecnologia/drones-e-satelite.html" data-u="tecnologia/drones-e-satelite.html">Drones e satélite</a></li><li><a href="../tecnologia/conectividade-ia-e-robotica.html" data-u="tecnologia/conectividade-ia-e-robotica.html">Conectividade, IA e robôs</a></li><li><a href="../tecnologia/biologicos-e-edicao-genica.html" data-u="tecnologia/biologicos-e-edicao-genica.html">Biológicos e edição gênica</a></li><li><a href="../tecnologia/irrigacao.html" data-u="tecnologia/irrigacao.html">Irrigação</a></li><li><a href="../tecnologia/credito-de-carbono.html" data-u="tecnologia/credito-de-carbono.html">Crédito de carbono</a></li><li><a href="../tecnologia/biocombustiveis.html" data-u="tecnologia/biocombustiveis.html">Biocombustíveis</a></li><li><a href="../tecnologia/regenerativa-proteina-alternativa-e-agtechs.html" data-u="tecnologia/regenerativa-proteina-alternativa-e-agtechs.html">Regenerativa, proteína alternativa e agtechs</a></li></ul>
+  
+  <p class="menu-parte">Negócios e estratégia</p>
+  <ul><li><a href="../negocios/index.html" data-u="negocios/index.html">Visão geral</a></li><li><a href="../negocios/mapa-por-capital.html" data-u="negocios/mapa-por-capital.html">Mapa por capital</a></li><li><a href="../negocios/capital-ate-50-mil.html" data-u="negocios/capital-ate-50-mil.html">Capital até R$ 50 mil</a></li><li><a href="../negocios/capital-ate-300-mil.html" data-u="negocios/capital-ate-300-mil.html">Capital até R$ 300 mil</a></li><li><a href="../negocios/capital-ate-1-milhao.html" data-u="negocios/capital-ate-1-milhao.html">Capital até R$ 1 milhão</a></li><li><a href="../negocios/capital-ate-10-milhoes.html" data-u="negocios/capital-ate-10-milhoes.html">Capital até R$ 10 milhões</a></li><li><a href="../negocios/capital-acima-de-10-milhoes.html" data-u="negocios/capital-acima-de-10-milhoes.html">Capital acima de R$ 10 milhões</a></li><li><a href="../negocios/carreiras-e-salarios.html" data-u="negocios/carreiras-e-salarios.html">Carreiras e salários</a></li><li><a href="../negocios/carreiras-nivel-superior.html" data-u="negocios/carreiras-nivel-superior.html">Carreiras de nível superior</a></li><li><a href="../negocios/carreiras-tecnicas-e-de-campo.html" data-u="negocios/carreiras-tecnicas-e-de-campo.html">Carreiras técnicas e de campo</a></li><li><a href="../negocios/casos-de-estudo.html" data-u="negocios/casos-de-estudo.html">Doze casos reais: visão geral</a></li><li><a href="../negocios/casos-que-cresceram-1.html" data-u="negocios/casos-que-cresceram-1.html">Casos que cresceram, parte 1</a></li><li><a href="../negocios/casos-que-cresceram-2.html" data-u="negocios/casos-que-cresceram-2.html">Casos que cresceram, parte 2</a></li><li><a href="../negocios/casos-que-quebraram-1.html" data-u="negocios/casos-que-quebraram-1.html">Casos que quebraram, parte 1</a></li><li><a href="../negocios/casos-que-quebraram-2.html" data-u="negocios/casos-que-quebraram-2.html">Casos que quebraram, parte 2</a></li><li><a href="../negocios/roteiro-comum-para-abrir.html" data-u="negocios/roteiro-comum-para-abrir.html">Roteiro comum para abrir</a></li><li><a href="../negocios/drone-pulverizacao.html" data-u="negocios/drone-pulverizacao.html">Serviço de drone agrícola</a></li><li><a href="../negocios/iatf-servico.html" data-u="negocios/iatf-servico.html">Serviço de IATF</a></li><li><a href="../negocios/turismo-rural.html" data-u="negocios/turismo-rural.html">Turismo rural</a></li><li><a href="../negocios/queijaria-artesanal.html" data-u="negocios/queijaria-artesanal.html">Queijaria artesanal</a></li><li><a href="../negocios/torrefacao.html" data-u="negocios/torrefacao.html">Torrefação pequena</a></li><li><a href="../negocios/polpa-de-frutas.html" data-u="negocios/polpa-de-frutas.html">Polpa de frutas</a></li><li><a href="../negocios/frigorifico-pequeno.html" data-u="negocios/frigorifico-pequeno.html">Frigorífico pequeno</a></li><li><a href="../negocios/revenda-de-insumos.html" data-u="negocios/revenda-de-insumos.html">Revenda de insumos</a></li><li><a href="../negocios/servico-de-colheita.html" data-u="negocios/servico-de-colheita.html">Serviço de colheita</a></li><li><a href="../negocios/agtech.html" data-u="negocios/agtech.html">Agtech</a></li><li><a href="../negocios/trading-pequena.html" data-u="negocios/trading-pequena.html">Trading pequena</a></li><li><a href="../negocios/abrir-fazenda.html" data-u="negocios/abrir-fazenda.html">Abrir uma fazenda</a></li></ul>
+  
+  <p class="menu-parte">Malícias e golpes</p>
+  <ul><li><a href="../malicias/index.html" data-u="malicias/index.html">Todas as fichas</a></li><li><a href="../malicias/lista-de-verificacao.html" data-u="malicias/lista-de-verificacao.html">Lista de verificação</a></li><li><a href="../malicias/gado-peso-e-abate.html" data-u="malicias/gado-peso-e-abate.html">Gado: peso, abate e pagamento</a></li><li><a href="../malicias/gado-lote-e-origem.html" data-u="malicias/gado-lote-e-origem.html">Gado: lote, origem e leilão</a></li><li><a href="../malicias/graos-na-entrega.html" data-u="malicias/graos-na-entrega.html">Grãos: classificação e armazém</a></li><li><a href="../malicias/graos-no-contrato.html" data-u="malicias/graos-no-contrato.html">Grãos: comprador, corretor e contrato</a></li><li><a href="../malicias/cafe-leite-e-hortifruti.html" data-u="malicias/cafe-leite-e-hortifruti.html">Café, leite e hortifruti</a></li><li><a href="../malicias/insumos.html" data-u="malicias/insumos.html">Insumos</a></li><li><a href="../malicias/maquinas.html" data-u="malicias/maquinas.html">Máquinas</a></li><li><a href="../malicias/terra.html" data-u="malicias/terra.html">Terra</a></li><li><a href="../malicias/credito-e-seguro.html" data-u="malicias/credito-e-seguro.html">Crédito e seguro</a></li><li><a href="../malicias/contratos.html" data-u="malicias/contratos.html">Contratos</a></li><li><a href="../malicias/investidor-urbano.html" data-u="malicias/investidor-urbano.html">Investidor urbano</a></li><li><a href="../malicias/poder-e-politica.html" data-u="malicias/poder-e-politica.html">Poder e política</a></li><li><a href="../malicias/50-perguntas.html" data-u="malicias/50-perguntas.html">50 perguntas</a></li><li><a href="../malicias/glossario-de-malandragem.html" data-u="malicias/glossario-de-malandragem.html">Glossário de malandragem</a></li><li><a href="../malicias/desconto-em-cascata.html" data-u="malicias/desconto-em-cascata.html">Desconto em cascata no armazém</a></li><li><a href="../malicias/jejum-e-pesagem.html" data-u="malicias/jejum-e-pesagem.html">Jejum e horário de pesagem</a></li><li><a href="../malicias/soja-a-fixar.html" data-u="malicias/soja-a-fixar.html">Soja a fixar que some</a></li><li><a href="../malicias/taxa-antecipada.html" data-u="malicias/taxa-antecipada.html">Taxa para liberar crédito</a></li><li><a href="../malicias/piramide-boi-gordo.html" data-u="malicias/piramide-boi-gordo.html">Gado de papel: Boi Gordo</a></li></ul>
+  
+  <p class="menu-parte">Aprendizado</p>
+  <ul><li><a href="../aprendizado/index.html" data-u="aprendizado/index.html">Aprendizado</a></li><li><a href="../aprendizado/trilha-7-dias.html" data-u="aprendizado/trilha-7-dias.html">Trilha de 7 dias: conversar bem sobre agro</a></li><li><a href="../aprendizado/trilha-30-dias.html" data-u="aprendizado/trilha-30-dias.html">Trilha de 30 dias: analisar um negócio rural</a></li><li><a href="../aprendizado/trilha-90-dias.html" data-u="aprendizado/trilha-90-dias.html">Trilha de 90 dias: nível avançado</a></li><li><a href="../aprendizado/calendario-anual.html" data-u="aprendizado/calendario-anual.html">Calendário anual do agro, mês a mês</a></li><li><a href="../aprendizado/mitos-e-verdades.html" data-u="aprendizado/mitos-e-verdades.html">Mitos e verdades do agro</a></li><li><a href="../aprendizado/mitos-e-verdades-1.html" data-u="aprendizado/mitos-e-verdades-1.html">Mitos e verdades 1: conceitos, números e história</a></li><li><a href="../aprendizado/mitos-e-verdades-2.html" data-u="aprendizado/mitos-e-verdades-2.html">Mitos e verdades 2: lavoura, pecuária e mercado</a></li><li><a href="../aprendizado/mitos-e-verdades-3.html" data-u="aprendizado/mitos-e-verdades-3.html">Mitos e verdades 3: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/mitos-e-verdades-4.html" data-u="aprendizado/mitos-e-verdades-4.html">Mitos e verdades 4: terra, lei, trabalho, tecnologia e golpes</a></li><li><a href="../aprendizado/roteiros-de-visita.html" data-u="aprendizado/roteiros-de-visita.html">Roteiros de visita</a></li><li><a href="../aprendizado/banco-de-questoes.html" data-u="aprendizado/banco-de-questoes.html">Banco de questões</a></li><li><a href="../aprendizado/banco-de-questoes-1.html" data-u="aprendizado/banco-de-questoes-1.html">Banco de questões 1: fundamentos</a></li><li><a href="../aprendizado/banco-de-questoes-2.html" data-u="aprendizado/banco-de-questoes-2.html">Banco de questões 2: culturas e pecuária</a></li><li><a href="../aprendizado/banco-de-questoes-3.html" data-u="aprendizado/banco-de-questoes-3.html" aria-current="page">Banco de questões 3: mercados</a></li><li><a href="../aprendizado/banco-de-questoes-4.html" data-u="aprendizado/banco-de-questoes-4.html">Banco de questões 4: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/banco-de-questoes-5.html" data-u="aprendizado/banco-de-questoes-5.html">Banco de questões 5: terra, lei e trabalho</a></li><li><a href="../aprendizado/banco-de-questoes-6.html" data-u="aprendizado/banco-de-questoes-6.html">Banco de questões 6: tecnologia, negócios e malícias</a></li><li><a href="../aprendizado/banco-de-questoes-7.html" data-u="aprendizado/banco-de-questoes-7.html">Banco de questões 7: casos reais e revisão</a></li><li><a href="../aprendizado/casos-praticos.html" data-u="aprendizado/casos-praticos.html">Casos práticos de decisão</a></li><li><a href="../aprendizado/casos-praticos-1.html" data-u="aprendizado/casos-praticos-1.html">Casos práticos 1: mercado e comercialização</a></li><li><a href="../aprendizado/casos-praticos-2.html" data-u="aprendizado/casos-praticos-2.html">Casos práticos 2: dinheiro, crédito e terra</a></li><li><a href="../aprendizado/casos-praticos-3.html" data-u="aprendizado/casos-praticos-3.html">Casos práticos 3: tecnologia, negócios e golpes</a></li><li><a href="../aprendizado/biblioteca.html" data-u="aprendizado/biblioteca.html">Biblioteca do agro</a></li></ul>
+  
+  <p class="menu-parte">Ferramentas</p>
+  <ul><li><a href="../ferramentas/index.html" data-u="ferramentas/index.html">Todas as calculadoras</a></li><li><a href="../ferramentas/custo.html" data-u="ferramentas/custo.html">Custo e ponto de equilíbrio</a></li><li><a href="../ferramentas/preco-soja.html" data-u="ferramentas/preco-soja.html">Preço da soja na fazenda</a></li><li><a href="../ferramentas/preco-milho.html" data-u="ferramentas/preco-milho.html">Preço do milho na fazenda</a></li><li><a href="../ferramentas/hedge.html" data-u="ferramentas/hedge.html">Hedge em cinco cenários</a></li><li><a href="../ferramentas/boi.html" data-u="ferramentas/boi.html">Venda do boi</a></li><li><a href="../ferramentas/classificacao.html" data-u="ferramentas/classificacao.html">Descontos na classificação</a></li><li><a href="../ferramentas/lotacao.html" data-u="ferramentas/lotacao.html">Lotação de pasto</a></li><li><a href="../ferramentas/comprar-arrendar.html" data-u="ferramentas/comprar-arrendar.html">Comprar ou arrendar</a></li><li><a href="../ferramentas/investimento.html" data-u="ferramentas/investimento.html">Análise de investimento</a></li><li><a href="../ferramentas/confinamento.html" data-u="ferramentas/confinamento.html">Confinamento: vale a pena fechar este lote?</a></li><li><a href="../ferramentas/margem-leite.html" data-u="ferramentas/margem-leite.html">Margem do leite</a></li><li><a href="../ferramentas/calagem.html" data-u="ferramentas/calagem.html">Calagem por saturação por bases</a></li><li><a href="../ferramentas/comparador-atividades.html" data-u="ferramentas/comparador-atividades.html">Comparador de atividades</a></li><li><a href="../ferramentas/conversor.html" data-u="ferramentas/conversor.html">Conversor de unidades</a></li><li><a href="../ferramentas/barter.html" data-u="ferramentas/barter.html">Taxa implícita do barter</a></li><li><a href="../ferramentas/financiamento.html" data-u="ferramentas/financiamento.html">Taxa efetiva do financiamento</a></li><li><a href="../ferramentas/simulador-tributario.html" data-u="ferramentas/simulador-tributario.html">Simulador tributário</a></li></ul>
+  
+  <p class="menu-parte">Consulta</p>
+  <ul><li><a href="../painel.html" data-u="painel.html">Painel de dados</a></li><li><a href="../glossario.html" data-u="glossario.html">Glossário</a></li><li><a href="../sobre.html" data-u="sobre.html">Sobre esta edição</a></li></ul>
+  
+  <div id="meus-favoritos"></div>
+</nav>
+<main id="conteudo">
+  <article data-titulo="Banco de questões 3: mercados">
+    
+    <nav class="trilha" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="../aprendizado/index.html">Aprendizado</a></nav>
+    
+    <h1>Banco de questões 3: mercados</h1>
+    <p class="meta">Dados conferidos em 21/12/2026. 24 min de leitura.</p>
+    
+    <div class="acoes">
+      
+      <button type="button" id="favoritar" aria-pressed="false">Salvar nos favoritos</button>
+      <button type="button" id="lido" aria-pressed="false">Marcar como lido</button>
+    </div>
+    <details class="sumario"><summary>Nesta página</summary><ol><li class="n2"><a href="#base-premio-carrego-e-paridade">Base, prêmio, carrego e paridade</a></li><li class="n2"><a href="#hedge-e-derivativos">Hedge e derivativos</a></li><li class="n2"><a href="#formas-de-venda-e-comercializacao">Formas de venda e comercialização</a></li><li class="n2"><a href="#formacao-de-preco-soja-milho-e-boi">Formação de preço: soja, milho e boi</a></li><li class="n2"><a href="#comercio-exterior-logistica-e-mercado">Comércio exterior, logística e mercado</a></li><li class="n2"><a href="#fontes">Fontes desta página</a></li><li class="n2"><a href="#anotacoes">Suas anotações</a></li></ol></details>
+    
+    <div class="resumo">
+<p>Questões de múltipla escolha com gabarito comentado e fonte sobre <strong>mercados</strong>: base, prêmio, paridade, hedge, formas de venda, formação de preço, comércio exterior e logística. As contas usam números das páginas do manual; os marcados como exemplo ou hipotético servem só para treinar. Preços e regras de comércio mudam; a situação aqui é a de dezembro de 2026.</p>
+</div>
+<h2 id="base-premio-carrego-e-paridade" tabindex="-1">Base, prêmio, carrego e paridade</h2>
+<p><strong>96. (básico)</strong> Como se define a base?</p>
+<ul>
+<li>A) Preço futuro menos o custo de produção</li>
+<li>B) Preço físico na sua praça menos o preço futuro convertido para a mesma unidade</li>
+<li>C) Prêmio de porto mais frete</li>
+<li>D) Preço do dólar menos o preço da saca</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) Preço físico na sua praça menos o preço futuro convertido para a mesma unidade</strong></p>
+<p>Base negativa é típica de região longe do porto e do consumo; pode ficar positiva no porto ou na entressafra. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>97. (intermediário)</strong> Futuro de soja janeiro/2027 em US$ 12,42 por bushel, dólar a R$ 5,77 e físico médio de Mato Grosso de R$ 137,66 por saca. Qual é a base?</p>
+<ul>
+<li>A) Cerca de −R$ 20,33 por saca</li>
+<li>B) Cerca de +R$ 20,33 por saca</li>
+<li>C) Cerca de −R$ 157,99 por saca</li>
+<li>D) Cerca de zero</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Cerca de −R$ 20,33 por saca</strong></p>
+<p>O futuro convertido é 12,42 × 2,2046 × 5,77 = R$ 157,99 por saca <sup class="ref"><a href="#fonte-1" title="Folha Agrícola: fechamento da soja em Chicago em 16/12">1</a></sup><sup class="ref"><a href="#fonte-2" title="NX1: soja no Brasil em 16/12 (preços Imea e frete Agrinvest)">2</a></sup>; 137,66 − 157,99 = −20,33 <sup class="ref"><a href="#fonte-3" title="Imea: indicadores da soja (paridade, fretes, preço comercializado)">3</a></sup>. Em Paranaguá o físico era R$ 166,45, e a base, +R$ 8,46 <sup class="ref"><a href="#fonte-4" title="Brasil 61: indicador Cepea da soja em Paranaguá">4</a></sup>. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>98. (intermediário)</strong> O que é o prêmio de porto?</p>
+<ul>
+<li>A) A comissão do corretor</li>
+<li>B) O ágio do boi China</li>
+<li>C) O imposto de exportação</li>
+<li>D) Quanto o comprador paga acima ou abaixo de Chicago no porto</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Quanto o comprador paga acima ou abaixo de Chicago no porto</strong></p>
+<p>Sobe quando há disputa pelo grão brasileiro e cai na boca da safra. Em 16/12/2026, Paranaguá indicava +US$ 0,70 para janeiro <sup class="ref"><a href="#fonte-5" title="Notícias Agrícolas: prêmios em Paranaguá e dólar em 16/12">5</a></sup>. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>99. (avançado)</strong> Com Chicago a US$ 12,42, prêmio de +US$ 0,70, dólar a R$ 5,77 e 2,2046 bushels por saca, qual é o preço de soja no porto, por saca?</p>
+<ul>
+<li>A) Cerca de R$ 157,99</li>
+<li>B) Cerca de R$ 12,72</li>
+<li>C) Cerca de R$ 166,90</li>
+<li>D) Cerca de R$ 28,92</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) Cerca de R$ 166,90</strong></p>
+<p>(12,42 + 0,70) × 2,2046 × 5,77 = R$ 166,90, contra R$ 166,45 do indicador de Paranaguá no dia <sup class="ref"><a href="#fonte-4" title="Brasil 61: indicador Cepea da soja em Paranaguá">4</a></sup>. Cada US$ 1,00 de prêmio vale R$ 12,72 por saca. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>100. (intermediário)</strong> Milho: indicador de Campinas a R$ 65,92 e B3 março/2027 a R$ 71,55. Qual é o carrego oferecido pelo mercado?</p>
+<ul>
+<li>A) R$ 71,55 por saca</li>
+<li>B) R$ 5,63 por saca, cerca de 8,5% em três meses</li>
+<li>C) R$ 65,92 por saca</li>
+<li>D) R$ 1,39 por saca</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) R$ 5,63 por saca, cerca de 8,5% em três meses</strong></p>
+<p>71,55 − 65,92 = 5,63; 5,63 ÷ 65,92 = 8,5% <sup class="ref"><a href="#fonte-6" title="Notícias Agrícolas: cotações do milho (Cepea, B3 e Chicago)">6</a></sup>. Dá cerca de 2,8% ao mês. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>101. (avançado)</strong> No mesmo exemplo, o custo de esperar é dinheiro a 1,5% ao mês (R$ 0,99 por saca) mais armazenagem de R$ 0,40 por mês. O carrego paga a espera em três meses?</p>
+<ul>
+<li>A) Sim, desde que o preço seja travado: o custo é de R$ 4,17 em três meses, contra R$ 5,63 de carrego</li>
+<li>B) Não, o custo é de R$ 14 em três meses</li>
+<li>C) Sim, mesmo sem travar, pois o carrego é garantido</li>
+<li>D) Não, porque armazenagem não entra na conta</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Sim, desde que o preço seja travado: o custo é de R$ 4,17 em três meses, contra R$ 5,63 de carrego</strong></p>
+<p>(0,99 + 0,40) × 3 = R$ 4,17. Guardar sem travar é apostar que o preço subirá mais que R$ 4,17 (números de exemplo). Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>102. (intermediário)</strong> O que significa um mercado invertido no spread entre vencimentos?</p>
+<ul>
+<li>A) O contrato mais distante vale mais que o próximo</li>
+<li>B) O dólar está abaixo do real</li>
+<li>C) Não há negócios no mercado futuro</li>
+<li>D) O contrato mais distante vale menos que o mais próximo, o que costuma sinalizar oferta maior adiante e desestimular a guarda</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) O contrato mais distante vale menos que o mais próximo, o que costuma sinalizar oferta maior adiante e desestimular a guarda</strong></p>
+<p>Exemplo: soja janeiro a 12,42 e março a 12,34 em 16/12/2026 <sup class="ref"><a href="#fonte-1" title="Folha Agrícola: fechamento da soja em Chicago em 16/12">1</a></sup>. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>103. (intermediário)</strong> O que é a paridade de exportação?</p>
+<ul>
+<li>A) O preço mínimo garantido pelo governo</li>
+<li>B) O preço do insumo na entrega</li>
+<li>C) O que o produto vale lá fora, menos tudo para chegar lá; é o teto do que alguém pode pagar na sua região</li>
+<li>D) A média de preços dos últimos 10 anos</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) O que o produto vale lá fora, menos tudo para chegar lá; é o teto do que alguém pode pagar na sua região</strong></p>
+<p>Quando o físico interno fica acima da paridade, vender no mercado interno é melhor que exportar. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>104. (avançado)</strong> Exemplo hipotético de paridade de importação: US$ 277 por tonelada na origem com frete e seguro, dólar a R$ 5,77, tarifa de 10% e R$ 200 de porto e frete interno. Quanto custa a tonelada posta no comprador?</p>
+<ul>
+<li>A) R$ 1.598,29</li>
+<li>B) R$ 1.958,12</li>
+<li>C) R$ 1.758,12</li>
+<li>D) R$ 277,00</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) R$ 1.958,12</strong></p>
+<p>277 × 5,77 = R$ 1.598,29; com tarifa de 10%, R$ 1.758,12; mais R$ 200, R$ 1.958,12. Se o produto nacional for oferecido acima disso, o comprador importa. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<p><strong>105. (avançado)</strong> Margem de esmagamento (crush) em exemplo: farelo a US$ 310 por tonelada curta, óleo a 55 centavos por libra e soja a US$ 12,34 por bushel. Qual é a margem?</p>
+<ul>
+<li>A) US$ 0,53 por bushel</li>
+<li>B) US$ 6,82 por bushel</li>
+<li>C) US$ 12,34 por bushel</li>
+<li>D) Negativa em US$ 0,53</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) US$ 0,53 por bushel</strong></p>
+<p>310 × 0,022 = 6,82; 55 × 0,11 = 6,05; 6,82 + 6,05 − 12,34 = 0,53. É exemplo, e não cotação. Margem alta faz a indústria disputar soja. Veja <a href="../mercados/base-premio-e-paridade.html">base, prêmio e paridade</a>.</p>
+</details>
+<h2 id="hedge-e-derivativos" tabindex="-1">Hedge e derivativos</h2>
+<p><strong>106. (básico)</strong> Qual é o tamanho do contrato de boi gordo da B3 e o de milho?</p>
+<ul>
+<li>A) Boi: 15 arrobas; milho: 60 sacas</li>
+<li>B) Boi: 3.300 arrobas; milho: 4.500 sacas</li>
+<li>C) Boi: 100 cabeças; milho: 100 toneladas</li>
+<li>D) Boi: 330 arrobas líquidas; milho: 450 sacas, ou 27 toneladas</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Boi: 330 arrobas líquidas; milho: 450 sacas, ou 27 toneladas</strong></p>
+<p><sup class="ref"><a href="#fonte-7" title="B3: ficha do futuro de boi gordo">7</a></sup><sup class="ref"><a href="#fonte-8" title="B3: ficha das opções sobre futuro de milho">8</a></sup>. A liquidação do boi é em dinheiro pelo Indicador Datagro desde fevereiro de 2025 <sup class="ref"><a href="#fonte-9" title="B3: ofício sobre o índice de liquidação do boi gordo (Datagro)">9</a></sup>; ninguém entrega boi ou milho. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>107. (intermediário)</strong> O que significa liquidação em dinheiro (financeira) em um contrato futuro?</p>
+<ul>
+<li>A) O produtor deve entregar o produto na bolsa</li>
+<li>B) O comprador deve levar o produto até o produtor</li>
+<li>C) Acerta-se a diferença, e o produtor vende o produto físico ao seu comprador de sempre</li>
+<li>D) O contrato só vale para dólar</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) Acerta-se a diferença, e o produtor vende o produto físico ao seu comprador de sempre</strong></p>
+<p>Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>108. (avançado)</strong> Exemplo do manual: 2.000 arrobas, 1.320 travadas a R$ 390, base de −R$ 20 e custo de R$ 600.000. Se o preço no vencimento for R$ 312, qual é o resultado com o hedge?</p>
+<ul>
+<li>A) −R$ 16.000</li>
+<li>B) R$ 86.960</li>
+<li>C) R$ 140.000</li>
+<li>D) R$ 193.040</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) R$ 86.960</strong></p>
+<p>Venda: 2.000 × (312 − 20) = R$ 584.000; ajuste: 1.320 × (390 − 312) = R$ 102.960; menos custo de R$ 600.000 = R$ 86.960. Sem proteção, o resultado seria −R$ 16.000 (valores de exemplo). Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>109. (intermediário)</strong> Por que a margem de garantia e o ajuste diário pesam no caixa de quem faz hedge?</p>
+<ul>
+<li>A) Porque a bolsa cobra ou paga a variação todo dia, enquanto a receita maior do produto só entra no fim</li>
+<li>B) Porque a bolsa cobra imposto de renda diário</li>
+<li>C) Porque a margem é devolvida em dobro</li>
+<li>D) Porque o ajuste só vale para opções</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Porque a bolsa cobra ou paga a variação todo dia, enquanto a receita maior do produto só entra no fim</strong></p>
+<p>Na alta de 20% do exemplo, R$ 102.960 saem do caixa ao longo do período. Reserve caixa para a alta antes de abrir futuro. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>110. (intermediário)</strong> Qual é a diferença básica entre vender futuro e comprar uma opção de venda (put)?</p>
+<ul>
+<li>A) O futuro é seguro; a put tem perda ilimitada</li>
+<li>B) Os dois são idênticos</li>
+<li>C) A put só vale para dólar</li>
+<li>D) O futuro obriga ao ajuste diário; a put dá o direito de vender e o custo máximo é o prêmio, sem depósito de margem</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) O futuro obriga ao ajuste diário; a put dá o direito de vender e o custo máximo é o prêmio, sem depósito de margem</strong></p>
+<p>Quem compra opção não deposita margem <sup class="ref"><a href="#fonte-10" title="B3: opções de boi gordo e margem do titular">10</a></sup>. No exemplo, put com exercício de R$ 380 e prêmio de R$ 8 custa 1.320 × 8 = R$ 10.560. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>111. (avançado)</strong> Qual é o risco de vender uma call (opção de compra) em um fence sem ter o produto?</p>
+<ul>
+<li>A) Nenhum risco, pois a call dá renda fixa</li>
+<li>B) Perda limitada ao prêmio recebido</li>
+<li>C) Perda sem limite se o preço disparar, além de exigir margem</li>
+<li>D) Só o risco de o prêmio ser devolvido</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) Perda sem limite se o preço disparar, além de exigir margem</strong></p>
+<p>No fence, a call vendida paga parte da put e cria um teto. No exemplo, call de R$ 420 a R$ 6 reduz o custo líquido a R$ 2 por arroba. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>112. (intermediário)</strong> Exemplo de NDF: US$ 200.000 vendidos a R$ 5,90. No vencimento o dólar está a R$ 5,50. O que acontece?</p>
+<ul>
+<li>A) O produtor paga R$ 80.000</li>
+<li>B) O produtor recebe R$ 80.000 pela diferença</li>
+<li>C) O produtor recebe R$ 60.000</li>
+<li>D) Nada, pois o NDF só vale se o dólar subir</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) O produtor recebe R$ 80.000 pela diferença</strong></p>
+<p>(5,90 − 5,50) × 200.000 = R$ 80.000. Se estivesse a R$ 6,20, pagaria R$ 60.000. Antes de fazer, some as dívidas e os insumos em dólar. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>113. (intermediário)</strong> Se a base piorar de −R$ 20 para −R$ 30 por arroba em um lote de 2.000 arrobas, quanto custa isso, com ou sem futuro?</p>
+<ul>
+<li>A) R$ 20.000</li>
+<li>B) R$ 2.000</li>
+<li>C) R$ 10.000</li>
+<li>D) R$ 200.000</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) R$ 20.000</strong></p>
+<p>2.000 × 10 = R$ 20.000. O futuro protege o preço de referência, mas não a base. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>114. (avançado)</strong> Um produtor vendeu 8.000 sacas a R$ 120 e colheu 6.000. Com o preço a R$ 150, quanto perde para cumprir o contrato?</p>
+<ul>
+<li>A) R$ 30.000</li>
+<li>B) R$ 240.000</li>
+<li>C) Nada</li>
+<li>D) R$ 60.000</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) R$ 60.000</strong></p>
+<p>Compra 2.000 sacas a R$ 150 para entregar a R$ 120: 2.000 × 30 = R$ 60.000. É o erro de travar mais do que se colhe. Veja <a href="../mercados/hedge.html">hedge</a> e <a href="../malicias/graos-no-contrato.html">soja no contrato</a>.</p>
+</details>
+<p><strong>115. (avançado)</strong> Dez contratos de milho (4.500 sacas) e uma alta de R$ 10 por saca. Quanto o ajuste exige do caixa?</p>
+<ul>
+<li>A) R$ 4.500</li>
+<li>B) R$ 450.000</li>
+<li>C) R$ 45.000</li>
+<li>D) R$ 10</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) R$ 45.000</strong></p>
+<p>4.500 × 10 = R$ 45.000. Sem caixa, a posição é fechada no prejuízo e o preço pode cair depois. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<p><strong>116. (avançado)</strong> Que caso documentado o manual usa para mostrar o risco de derivativos mal usados?</p>
+<ul>
+<li>A) O fim da Cooxupé em 2008</li>
+<li>B) A Sadia em 2008: prejuízo de R$ 2,48 bilhões, o primeiro em 64 anos</li>
+<li>C) A quebra da Bolsa de Chicago em 2008</li>
+<li>D) Um produtor de soja de Sorriso em 2020</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) A Sadia em 2008: prejuízo de R$ 2,48 bilhões, o primeiro em 64 anos</strong></p>
+<p><sup class="ref"><a href="#fonte-11" title="InfoMoney: Sadia registra prejuízo de R$ 2,48 bilhões em 2008">11</a></sup>. A CVM multou administradores e inabilitou o então diretor financeiro <sup class="ref"><a href="#fonte-12" title="Capital Aberto: julgamento da CVM sobre o caso Sadia">12</a></sup>. Caso de produtor quebrado por hedge com fonte pública confiável: <span class="nd">dado não localizado</span>. Veja <a href="../mercados/hedge.html">hedge</a>.</p>
+</details>
+<h2 id="formas-de-venda-e-comercializacao" tabindex="-1">Formas de venda e comercialização</h2>
+<p><strong>117. (intermediário)</strong> Qual é a característica da venda a termo?</p>
+<ul>
+<li>A) Preço fechado agora, entrega futura</li>
+<li>B) Entrega agora, preço depois</li>
+<li>C) Insumo agora, pagamento em produto</li>
+<li>D) Venda em leilão</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Preço fechado agora, entrega futura</strong></p>
+<p>No termo, o risco de preço no volume vendido é zero, mas o risco é não ter o produto. Veja <a href="../mercados/formas-de-venda.html">formas de venda</a>.</p>
+</details>
+<p><strong>118. (intermediário)</strong> Por que a venda &quot;a fixar&quot; é arriscada, segundo o manual?</p>
+<ul>
+<li>A) Porque o preço é sempre fixado no mínimo</li>
+<li>B) Porque exige hedge na bolsa</li>
+<li>C) Porque é ilegal</li>
+<li>D) Porque é emprestar o produto ao comprador e continuar com o risco de preço, sem o produto na mão</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Porque é emprestar o produto ao comprador e continuar com o risco de preço, sem o produto na mão</strong></p>
+<p>Antes de aceitar, exija prazo de fixação, fórmula, garantia e documento que diga se é depósito ou venda. Veja <a href="../mercados/formas-de-venda.html">formas de venda</a> e <a href="../malicias/soja-a-fixar.html">soja a fixar que some</a>.</p>
+</details>
+<p><strong>119. (avançado)</strong> Duas ofertas para 5.000 sacas: A, R$ 128 à vista; B, R$ 133 com pagamento em 90 dias. Com dinheiro a 1,5% ao mês, qual vale mais hoje?</p>
+<ul>
+<li>A) B: vale R$ 25.000 a mais no total</li>
+<li>B) As duas valem igual</li>
+<li>C) A: B vale cerca de R$ 127,19 hoje, ou R$ 4.000 menos no total</li>
+<li>D) B: vale R$ 133 hoje</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) A: B vale cerca de R$ 127,19 hoje, ou R$ 4.000 menos no total</strong></p>
+<p>133 ÷ 1,015³ = R$ 127,19. Na soma nominal B parece R$ 25.000 melhor, e na verdade é cerca de R$ 4.050 pior, antes de contar o risco de não receber. Veja <a href="../mercados/formas-de-venda.html">formas de venda</a>.</p>
+</details>
+<p><strong>120. (avançado)</strong> No custo total operacional do Imea para Mato Grosso, o preço de equilíbrio a 62,44 sacas por hectare é R$ 107,02. Com produtividade 15% menor, 53,07 sacas, qual é o preço de equilíbrio?</p>
+<ul>
+<li>A) R$ 107,02</li>
+<li>B) R$ 125,91</li>
+<li>C) R$ 91,00</li>
+<li>D) R$ 150,00</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) R$ 125,91</strong></p>
+<p>O custo por hectare é o mesmo: 107,02 × 62,44 = R$ 6.682; dividido por 53,07 dá R$ 125,91 <sup class="ref"><a href="#fonte-13" title="Canal Rural MT: custo e margem da soja e do milho 26/27 (dados CPA-MT, Imea/Senar-MT, julho)">13</a></sup>. A quebra sobe o preço de que você precisa. Veja <a href="../mercados/formas-de-venda.html">formas de venda</a>.</p>
+</details>
+<p><strong>121. (intermediário)</strong> Em um plano de comercialização escalonada de 10.000 sacas com parcelas a R$ 122, R$ 115, R$ 130 e R$ 138, qual é a média simples?</p>
+<ul>
+<li>A) R$ 126,25</li>
+<li>B) R$ 130,00</li>
+<li>C) R$ 115,00</li>
+<li>D) R$ 138,00</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) R$ 126,25</strong></p>
+<p>(122 + 115 + 130 + 138) ÷ 4 = 126,25. Com o custo de guardar a última parcela (R$ 9 por saca), a média líquida cai para R$ 124,00. O plano reduz a chance do pior preço; não promete o maior. Veja <a href="../mercados/comercializacao-escalonada.html">comercialização escalonada</a>.</p>
+</details>
+<p><strong>122. (intermediário)</strong> Qual regra o manual dá para o volume vendido antes da colheita?</p>
+<ul>
+<li>A) Vender o dobro da expectativa</li>
+<li>B) Vender 100% antes do plantio</li>
+<li>C) Não vender nada antes da colheita</li>
+<li>D) Não passar do que se colhe no ano ruim</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Não passar do que se colhe no ano ruim</strong></p>
+<p>Parcela sem gatilho de data vira especulação sem fim; &quot;vou esperar voltar ao preço de antes&quot; não é gatilho. Veja <a href="../mercados/comercializacao-escalonada.html">comercialização escalonada</a>.</p>
+</details>
+<h2 id="formacao-de-preco-soja-milho-e-boi" tabindex="-1">Formação de preço: soja, milho e boi</h2>
+<p><strong>123. (avançado)</strong> Soja: março/2027 a US$ 12,34, prêmio de −US$ 0,30, dólar a R$ 5,77, frete Sorriso–Santos de R$ 536,60 por tonelada. Qual é o preço em Sorriso antes das despesas de porto?</p>
+<ul>
+<li>A) Cerca de R$ 153,16 por saca</li>
+<li>B) Cerca de R$ 32,20 por saca</li>
+<li>C) Cerca de R$ 120,96 por saca</li>
+<li>D) Cerca de R$ 200,00 por saca</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) Cerca de R$ 120,96 por saca</strong></p>
+<p>(12,34 − 0,30) × 2,2046 = US$ 26,54; × 5,77 = R$ 153,16; menos 536,60 × 0,060 = R$ 32,20 = R$ 120,96. A paridade do Imea era R$ 122,81 em 15/12 <sup class="ref"><a href="#fonte-3" title="Imea: indicadores da soja (paridade, fretes, preço comercializado)">3</a></sup>. Veja <a href="../mercados/formacao-de-preco.html">formação de preço</a>.</p>
+</details>
+<p><strong>124. (avançado)</strong> Por que o frete pesa mais no milho que na soja?</p>
+<ul>
+<li>A) Porque o milho pesa mais por saca</li>
+<li>B) Porque o frete é o mesmo em reais sobre um produto que vale muito menos: leva cerca de 46% do preço no porto do milho, contra 21% na soja</li>
+<li>C) Porque o frete do milho é taxado</li>
+<li>D) Porque o milho vai por avião</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) Porque o frete é o mesmo em reais sobre um produto que vale muito menos: leva cerca de 46% do preço no porto do milho, contra 21% na soja</strong></p>
+<p>Frete de R$ 32,20 por saca sobre R$ 70,57 no milho e sobre R$ 153,16 na soja. Por isso o milho de Mato Grosso depende de consumo perto da lavoura. Veja <a href="../mercados/formacao-de-preco.html">formação de preço</a>.</p>
+</details>
+<p><strong>125. (intermediário)</strong> A arroba em São Paulo era R$ 394,50 e em Sorriso, R$ 365,00 a R$ 375,00 (15/12/2026). Qual é a diferença percentual para São Paulo?</p>
+<ul>
+<li>A) De −7,5% a −4,9%</li>
+<li>B) De +7,5% a +4,9%</li>
+<li>C) De −75% a −49%</li>
+<li>D) Zero</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) De −7,5% a −4,9%</strong></p>
+<p>394,50 − 365 = 29,50 (7,5%); 394,50 − 375 = 19,50 (4,9%) <sup class="ref"><a href="#fonte-14" title="Midiamax: boi gordo e bezerro em 2026, segundo o Cepea">14</a></sup><sup class="ref"><a href="#fonte-15" title="Folha Agrícola: arroba nas regiões monitoradas em 15/12">15</a></sup>. Veja <a href="../mercados/formacao-de-preco.html">formação de preço</a>.</p>
+</details>
+<p><strong>126. (intermediário)</strong> Qual é a cota chinesa para a carne bovina brasileira em 2027?</p>
+<ul>
+<li>A) 11,28 milhões de toneladas, sem tarifa</li>
+<li>B) 112,8 mil toneladas, sem tarifa</li>
+<li>C) Sem cota</li>
+<li>D) 1,128 milhão de toneladas; fora da cota, a tarifa chega a 67%</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) 1,128 milhão de toneladas; fora da cota, a tarifa chega a 67%</strong></p>
+<p><sup class="ref"><a href="#fonte-16" title="Agência Brasil: carne brasileira pagará tarifa de 67% fora da cota na China">16</a></sup>. Habilitação de plantas não cria espaço de venda: a cota continua a mesma, com mais plantas dividindo <sup class="ref"><a href="#fonte-17" title="A Crítica: Brasil soma 72 frigoríficos de bovinos habilitados à China">17</a></sup>. Veja <a href="../mercados/comercio-exterior.html">comércio exterior</a>.</p>
+</details>
+<h2 id="comercio-exterior-logistica-e-mercado" tabindex="-1">Comércio exterior, logística e mercado</h2>
+<p><strong>127. (intermediário)</strong> Quanto o agro exportou de janeiro a novembro de 2026, e que fatia foi para a China?</p>
+<ul>
+<li>A) US$ 16,5 bilhões; 3,1% para a China</li>
+<li>B) US$ 600 bilhões; 90% para a China</li>
+<li>C) US$ 164,6 bilhões, 6% a mais que em 2025; 31,2% para a China</li>
+<li>D) US$ 164,6 milhões; 31,2% para os EUA</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) US$ 164,6 bilhões, 6% a mais que em 2025; 31,2% para a China</strong></p>
+<p><sup class="ref"><a href="#fonte-18" title="LegisWeb: exportações do agronegócio até novembro de 2026">18</a></sup><sup class="ref"><a href="#fonte-19" title="Agência Gov: China habilita mais sete estabelecimentos">19</a></sup>. Veja <a href="../mercados/comercio-exterior.html">comércio exterior</a>.</p>
+</details>
+<p><strong>128. (intermediário)</strong> O que a União Europeia decidiu em 3 de setembro de 2026, segundo o manual?</p>
+<ul>
+<li>A) Zerou todas as tarifas da carne brasileira</li>
+<li>B) Suspendeu a entrada de carnes bovina, suína e de frango, pescado, mel e ovos do Brasil, alegando falta de garantias sobre antimicrobianos</li>
+<li>C) Aprovou a lei antidesmatamento só para o Brasil</li>
+<li>D) Comprou toda a safra de soja</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) Suspendeu a entrada de carnes bovina, suína e de frango, pescado, mel e ovos do Brasil, alegando falta de garantias sobre antimicrobianos</strong></p>
+<p><sup class="ref"><a href="#fonte-20" title="Brasil de Fato: União Europeia suspende carnes e produtos do Brasil">20</a></sup>. Em 9 de dezembro, a decisão sobre frango e mel foi adiada de novo <sup class="ref"><a href="#fonte-21" title="Forbes Agro: União Europeia adia decisão sobre o frango">21</a></sup>. Acordo de tarifa não derruba barreira sanitária. Veja <a href="../mercados/comercio-exterior.html">comércio exterior</a>.</p>
+</details>
+<p><strong>129. (intermediário)</strong> O acordo Mercosul–União Europeia garante que a carne brasileira volte a entrar na UE em 2027?</p>
+<ul>
+<li>A) Não: tarifa não derruba barreira sanitária, e a data de início efetivo por produto não foi localizada</li>
+<li>B) Sim, automaticamente em janeiro de 2027</li>
+<li>C) Sim, mas só carne de frango</li>
+<li>D) Sim, sem nenhuma exigência sanitária</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Não: tarifa não derruba barreira sanitária, e a data de início efetivo por produto não foi localizada</strong></p>
+<p>O acordo foi assinado em janeiro de 2026 <sup class="ref"><a href="#fonte-22" title="The Journal: acordo Mercosul-UE assinado em janeiro de 2026">22</a></sup>, com acordo provisório para a parte comercial. Veja <a href="../mercados/comercio-exterior.html">comércio exterior</a>.</p>
+</details>
+<p><strong>130. (intermediário)</strong> A lei antidesmatamento da UE (EUDR) exige o quê do exportador, segundo o manual?</p>
+<ul>
+<li>A) Pagamento de imposto de 50%</li>
+<li>B) Venda só por cooperativas</li>
+<li>C) Certificação de halal</li>
+<li>D) Localização da área de produção; aplicação prevista a partir de 30/12/2026 para médias e grandes empresas</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Localização da área de produção; aplicação prevista a partir de 30/12/2026 para médias e grandes empresas</strong></p>
+<p><sup class="ref"><a href="#fonte-23" title="Barbieri Advogados: regulamento europeu antidesmatamento">23</a></sup>. Veja <a href="../mercados/comercio-exterior.html">comércio exterior</a>.</p>
+</details>
+<p><strong>131. (intermediário)</strong> Qual foi a participação do Arco Norte na soja exportada em 2025?</p>
+<ul>
+<li>A) 3,6%</li>
+<li>B) 62%</li>
+<li>C) 36,2%</li>
+<li>D) 100%</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) 36,2%</strong></p>
+<p>Contando soja e milho, as rotas acima do paralelo 16° Sul chegaram a 39,5% em 2025 <sup class="ref"><a href="#fonte-24" title="Conab: Anuário Agrologístico 2026">24</a></sup>. De janeiro a julho de 2026, o Arco Norte levou 39,03% da soja e 46,12% do milho <sup class="ref"><a href="#fonte-25" title="Itatiaia: Arco Norte de janeiro a julho (Boletim Logístico da Conab)">25</a></sup>. Veja <a href="../mercados/logistica.html">logística</a>.</p>
+</details>
+<p><strong>132. (avançado)</strong> Saindo de Sorriso, o frete era R$ 536,60 por tonelada para Santos e R$ 310,00 para Miritituba (11/12). Quanto dá a diferença por saca de 60 kg?</p>
+<ul>
+<li>A) Cerca de R$ 226,60</li>
+<li>B) Cerca de R$ 13,60</li>
+<li>C) Cerca de R$ 1,36</li>
+<li>D) Cerca de R$ 136,00</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) Cerca de R$ 13,60</strong></p>
+<p>226,60 × 0,060 = R$ 13,60. Mas o melhor corredor é o de maior preço líquido: preço no porto menos frete, transbordo e perdas; Miritituba ainda exige barcaça. Veja <a href="../mercados/logistica.html">logística</a>.</p>
+</details>
+<p><strong>133. (intermediário)</strong> O que a Lei 15.485, de 5 de agosto de 2026, mudou no piso mínimo do frete?</p>
+<ul>
+<li>A) Tornou o piso vinculante e prevê indenização ao transportador de até duas vezes o piso quando descumprido</li>
+<li>B) Extinguiu o piso do frete</li>
+<li>C) Fixou o frete em R$ 1,00 por km</li>
+<li>D) Aplicou o piso só ao transporte aéreo</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) Tornou o piso vinculante e prevê indenização ao transportador de até duas vezes o piso quando descumprido</strong></p>
+<p>A política nasceu na Lei 13.703/2018 <sup class="ref"><a href="#fonte-26" title="Lei 15.485/2026, piso mínimo do frete">26</a></sup>. A constitucionalidade segue sem julgamento de mérito no STF. Veja <a href="../mercados/logistica.html">logística</a>.</p>
+</details>
+<p><strong>134. (avançado)</strong> Por que os números de déficit de armazenagem tendem a exagerar o problema, segundo o manual?</p>
+<ul>
+<li>A) Porque ignoram o milho</li>
+<li>B) Porque contam silos que não existem</li>
+<li>C) Porque usam toneladas curtas</li>
+<li>D) Porque subtraem a capacidade estática da produção do ano inteiro, e o mesmo silo gira mais de uma vez entre soja e milho</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) Porque subtraem a capacidade estática da produção do ano inteiro, e o mesmo silo gira mais de uma vez entre soja e milho</strong></p>
+<p>HN Agro: capacidade de 221,8 milhões de t e déficit de 131,6 milhões <sup class="ref"><a href="#fonte-27" title="Canal Rural: capacidade de armazenagem e déficit (HN Agro, dados da Conab)">27</a></sup>; IBGE: 233,8 milhões de t e déficit de cerca de 135 milhões <sup class="ref"><a href="#fonte-28" title="Money Times: capacidade de armazenagem segundo o IBGE e investimento estimado">28</a></sup>. Só 16,5% da capacidade está nas fazendas. Veja <a href="../mercados/logistica.html">logística</a>.</p>
+</details>
+<p><strong>135. (avançado)</strong> R$ 148 bilhões para cobrir cerca de 135 milhões de toneladas de armazenagem dá quanto por tonelada?</p>
+<ul>
+<li>A) Perto de R$ 11</li>
+<li>B) Perto de R$ 110.000</li>
+<li>C) Perto de R$ 1.100 (cerca de R$ 1.096)</li>
+<li>D) Perto de R$ 148</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) Perto de R$ 1.100 (cerca de R$ 1.096)</strong></p>
+<p>148.000 ÷ 135 = R$ 1.096 por tonelada. Para 3.000 t, R$ 3.288.000 de investimento (média derivada; o orçamento real pode ficar bem longe) <sup class="ref"><a href="#fonte-28" title="Money Times: capacidade de armazenagem segundo o IBGE e investimento estimado">28</a></sup>. Veja <a href="../mercados/logistica.html">logística</a>.</p>
+</details>
+<p><strong>136. (intermediário)</strong> O que é o WASDE e quando sai em janeiro de 2027?</p>
+<ul>
+<li>A) Um indicador de preço do boi; em 1º de janeiro</li>
+<li>B) Balanço mensal de oferta e demanda do USDA; em 12 de janeiro de 2027</li>
+<li>C) Um relatório do IBGE; em 31 de janeiro</li>
+<li>D) Um imposto federal; em 10 de janeiro</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: B) Balanço mensal de oferta e demanda do USDA; em 12 de janeiro de 2027</strong></p>
+<p>O relatório sai às 12h do horário do leste dos EUA <sup class="ref"><a href="#fonte-29" title="USDA: datas de divulgação do WASDE">29</a></sup>. Veja <a href="../mercados/sazonalidade-e-calendario.html">sazonalidade e calendário</a>.</p>
+</details>
+<p><strong>137. (intermediário)</strong> O que o manual diz da sazonalidade de preços do agro?</p>
+<ul>
+<li>A) É tendência, e não promessa; serve para evitar vender quando todo mundo vende</li>
+<li>B) É uma regra garantida</li>
+<li>C) Só existe no leite</li>
+<li>D) Foi abolida pelo mercado futuro</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: A) É tendência, e não promessa; serve para evitar vender quando todo mundo vende</strong></p>
+<p>Soja tende a ter oferta maior de janeiro a abril; milho de segunda safra, de junho a agosto; boi, no fim das águas. O manual avisa que uma série mensal que comprove o efeito não foi montada nesta edição. Veja <a href="../mercados/sazonalidade-e-calendario.html">sazonalidade e calendário</a>.</p>
+</details>
+<p><strong>138. (intermediário)</strong> Qual é a maior empresa do agro por receita na lista Forbes Agro100 de 2026, e a soma das cem?</p>
+<ul>
+<li>A) Cargill, com R$ 115,29 bilhões; as cem somaram R$ 1 bilhão</li>
+<li>B) Bunge, com R$ 76,01 bilhões; as cem somaram R$ 100 bilhões</li>
+<li>C) Amaggi, com R$ 1 trilhão; as cem somaram R$ 10 trilhões</li>
+<li>D) JBS, com R$ 480,58 bilhões; as cem somaram R$ 2,1 trilhões</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: D) JBS, com R$ 480,58 bilhões; as cem somaram R$ 2,1 trilhões</strong></p>
+<p><sup class="ref"><a href="#fonte-30" title="Compre Rural: dez maiores empresas do agro em 2025 (lista Forbes Agro100)">30</a></sup>. Faturamento total não é participação de mercado. Veja <a href="../mercados/quem-manda.html">quem manda no mercado</a>.</p>
+</details>
+<p><strong>139. (intermediário)</strong> O que o manual diz sobre o produtor no elo da cadeia?</p>
+<ul>
+<li>A) É o elo mais concentrado</li>
+<li>B) Compra de mil fornecedores e vende para mil compradores</li>
+<li>C) É o elo mais pulverizado: compra de poucos grupos e vende para poucos compradores</li>
+<li>D) Não participa da cadeia</li>
+</ul>
+<details>
+<summary>Ver resposta e explicação</summary>
+<p><strong>Resposta: C) É o elo mais pulverizado: compra de poucos grupos e vende para poucos compradores</strong></p>
+<p>Saber quem é quem evita achar que há três concorrentes quando são um. Veja <a href="../mercados/quem-manda.html">quem manda no mercado</a>.</p>
+</details>
+<section class="fontes"><h2 id="fontes">Fontes desta página</h2><ol><li id="fonte-1"><a href="https://folhaagricola.com.br/2026/12/16/preco-da-soja-para-janeiro-sobe-mas-demais-vencimentos-cairam-na-bolsa-de-chicago/" rel="noopener">Folha Agrícola: fechamento da soja em Chicago em 16/12</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://folhaagricola.com.br/2026/12/16/preco-da-soja-para-janeiro-sobe-mas-demais-vencimentos-cairam-na-bolsa-de-chicago/</span></li>
+<li id="fonte-2"><a href="https://nx1.com.br/2026/12/16/soja-cai-ate-r-3-por-saca-no-brasil-e-busca-estabilidade-em-chicago/" rel="noopener">NX1: soja no Brasil em 16/12 (preços Imea e frete Agrinvest)</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://nx1.com.br/2026/12/16/soja-cai-ate-r-3-por-saca-no-brasil-e-busca-estabilidade-em-chicago/</span></li>
+<li id="fonte-3"><a href="https://www.imea.com.br/imea-site/indicador-soja" rel="noopener">Imea: indicadores da soja (paridade, fretes, preço comercializado)</a> <span class="fonte-meta">instituto de pesquisa, consultado em 17/12/2026</span><span class="url-impressa">https://www.imea.com.br/imea-site/indicador-soja</span></li>
+<li id="fonte-4"><a href="https://brasil61.com/n/soja-sobe-a-r-166-45-em-paranagua-e-trigo-avanca-no-sul-pagr266718" rel="noopener">Brasil 61: indicador Cepea da soja em Paranaguá</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://brasil61.com/n/soja-sobe-a-r-166-45-em-paranagua-e-trigo-avanca-no-sul-pagr266718</span></li>
+<li id="fonte-5"><a href="https://www.noticiasagricolas.com.br/noticias/soja/433151-soja-amplia-ganhos-em-chicago-nesta-4-feira-com-petroleo-subindo-quase-3-e-recuperacao-do-oleo.html" rel="noopener">Notícias Agrícolas: prêmios em Paranaguá e dólar em 16/12</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://www.noticiasagricolas.com.br/noticias/soja/433151-soja-amplia-ganhos-em-chicago-nesta-4-feira-com-petroleo-subindo-quase-3-e-recuperacao-do-oleo.html</span></li>
+<li id="fonte-6"><a href="https://www.noticiasagricolas.com.br/cotacoes/milho" rel="noopener">Notícias Agrícolas: cotações do milho (Cepea, B3 e Chicago)</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://www.noticiasagricolas.com.br/cotacoes/milho</span></li>
+<li id="fonte-7"><a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CD95C8AFE30196115C00A725D2.htm" rel="noopener">B3: ficha do futuro de boi gordo</a> <span class="fonte-meta">bolsa</span><span class="url-impressa">https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CD95C8AFE30196115C00A725D2.htm</span></li>
+<li id="fonte-8"><a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CC95C8AC560196116132DF7F74.htm" rel="noopener">B3: ficha das opções sobre futuro de milho</a> <span class="fonte-meta">bolsa</span><span class="url-impressa">https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AA8D0CC95C8AC560196116132DF7F74.htm</span></li>
+<li id="fonte-9"><a href="https://b3.com.br/data/files/F2/30/96/A0/72E629106EEC8429AC094EA8/OC%20135-2024%20PRE%20Alteracao%20do%20Indice%20de%20Liquidacao%20do%20contrato%20futuro%20de%20Boi%20Gordo%20(PT).pdf" rel="noopener">B3: ofício sobre o índice de liquidação do boi gordo (Datagro)</a> <span class="fonte-meta">bolsa, 08/10/2024</span><span class="url-impressa">https://b3.com.br/data/files/F2/30/96/A0/72E629106EEC8429AC094EA8/OC%20135-2024%20PRE%20Alteracao%20do%20Indice%20de%20Liquidacao%20do%20contrato%20futuro%20de%20Boi%20Gordo%20(PT).pdf</span></li>
+<li id="fonte-10"><a href="https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AE490C995C8A43A01961170D471654A.htm" rel="noopener">B3: opções de boi gordo e margem do titular</a> <span class="fonte-meta">bolsa</span><span class="url-impressa">https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/commodities/ficha-do-produto-8AE490C995C8A43A01961170D471654A.htm</span></li>
+<li id="fonte-11"><a href="https://www.infomoney.com.br/?p=357219" rel="noopener">InfoMoney: Sadia registra prejuízo de R$ 2,48 bilhões em 2008</a> <span class="fonte-meta">imprensa, 27/03/2009</span><span class="url-impressa">https://www.infomoney.com.br/?p=357219</span></li>
+<li id="fonte-12"><a href="https://capitalaberto.com.br/empresas/2011/01/sob-fogo-cruzado" rel="noopener">Capital Aberto: julgamento da CVM sobre o caso Sadia</a> <span class="fonte-meta">imprensa, 01/2011</span><span class="url-impressa">https://capitalaberto.com.br/empresas/2011/01/sob-fogo-cruzado</span></li>
+<li id="fonte-13"><a href="https://matogrosso.canalrural.com.br/agricultura/soja-mantem-margem-sobre-custos-em-mato-grosso-enquanto-milho-opera-abaixo-do-cot" rel="noopener">Canal Rural MT: custo e margem da soja e do milho 26/27 (dados CPA-MT, Imea/Senar-MT, julho)</a> <span class="fonte-meta">imprensa especializada, dados de julho/2026</span><span class="url-impressa">https://matogrosso.canalrural.com.br/agricultura/soja-mantem-margem-sobre-custos-em-mato-grosso-enquanto-milho-opera-abaixo-do-cot</span></li>
+<li id="fonte-14"><a href="https://midiamax.com.br/cotidiano/agronegocio/2026/boi-gordo-bezerro-acumulam-valorizacao-2026-aponta-cepea/" rel="noopener">Midiamax: boi gordo e bezerro em 2026, segundo o Cepea</a> <span class="fonte-meta">imprensa especializada, dezembro/2026</span><span class="url-impressa">https://midiamax.com.br/cotidiano/agronegocio/2026/boi-gordo-bezerro-acumulam-valorizacao-2026-aponta-cepea/</span></li>
+<li id="fonte-15"><a href="https://folhaagricola.com.br/2026/12/16/arroba-do-boi-gordo-recua-em-17-das-28-regioes-monitoradas-pelo-cepea/" rel="noopener">Folha Agrícola: arroba nas regiões monitoradas em 15/12</a> <span class="fonte-meta">imprensa especializada, 16/12/2026</span><span class="url-impressa">https://folhaagricola.com.br/2026/12/16/arroba-do-boi-gordo-recua-em-17-das-28-regioes-monitoradas-pelo-cepea/</span></li>
+<li id="fonte-16"><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/carne-brasileira-vai-pagar-tarifa-de-67-para-entrar-na-china" rel="noopener">Agência Brasil: carne brasileira pagará tarifa de 67% fora da cota na China</a> <span class="fonte-meta">órgão oficial, outubro/2026</span><span class="url-impressa">https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/carne-brasileira-vai-pagar-tarifa-de-67-para-entrar-na-china</span></li>
+<li id="fonte-17"><a href="https://acritica.net/economia/china-habilita-tres-frigorificos-brasil-carne-bovina-dezembro-2026/" rel="noopener">A Crítica: Brasil soma 72 frigoríficos de bovinos habilitados à China</a> <span class="fonte-meta">imprensa, 11/12/2026</span><span class="url-impressa">https://acritica.net/economia/china-habilita-tres-frigorificos-brasil-carne-bovina-dezembro-2026/</span></li>
+<li id="fonte-18"><a href="https://www.legisweb.com.br/noticia/?id=35231" rel="noopener">LegisWeb: exportações do agronegócio até novembro de 2026</a> <span class="fonte-meta">imprensa, 15/12/2026</span><span class="url-impressa">https://www.legisweb.com.br/noticia/?id=35231</span></li>
+<li id="fonte-19"><a href="https://agenciagov.ebc.com.br/noticias/202612/china-habilita-mais-sete-estabelecimentos-brasileiros-para-exportacao-de-carnes" rel="noopener">Agência Gov: China habilita mais sete estabelecimentos</a> <span class="fonte-meta">órgão oficial, 12/12/2026</span><span class="url-impressa">https://agenciagov.ebc.com.br/noticias/202612/china-habilita-mais-sete-estabelecimentos-brasileiros-para-exportacao-de-carnes</span></li>
+<li id="fonte-20"><a href="https://www.brasildefato.com.br/2026/09/04/uniao-europeia-suspende-importacao-de-carnes-e-produtos-do-brasil-e-ameaca-us-2-bi-em-exportacoes/" rel="noopener">Brasil de Fato: União Europeia suspende carnes e produtos do Brasil</a> <span class="fonte-meta">imprensa, 04/09/2026</span><span class="url-impressa">https://www.brasildefato.com.br/2026/09/04/uniao-europeia-suspende-importacao-de-carnes-e-produtos-do-brasil-e-ameaca-us-2-bi-em-exportacoes/</span></li>
+<li id="fonte-21"><a href="https://forbes.com.br/forbes-agro/2026/12/uniao-europeia-adia-novamente-decisao-sobre-retomada-de-compras-de-frango-do-brasil/" rel="noopener">Forbes Agro: União Europeia adia decisão sobre o frango</a> <span class="fonte-meta">imprensa, dez/2026</span><span class="url-impressa">https://forbes.com.br/forbes-agro/2026/12/uniao-europeia-adia-novamente-decisao-sobre-retomada-de-compras-de-frango-do-brasil/</span></li>
+<li id="fonte-22"><a href="https://thejournal.ie/eu-to-suspend-brazilian-meat-imports-compliance-concerns-7148239-Sep2026/" rel="noopener">The Journal: acordo Mercosul-UE assinado em janeiro de 2026</a> <span class="fonte-meta">imprensa, set/2026</span><span class="url-impressa">https://thejournal.ie/eu-to-suspend-brazilian-meat-imports-compliance-concerns-7148239-Sep2026/</span></li>
+<li id="fonte-23"><a href="https://www.barbieriadvogados.com/atualizacoes-na-regulacao-europeia-anti-desmatamento-o-que-exportadores-brasileiros-precisam-saber/" rel="noopener">Barbieri Advogados: regulamento europeu antidesmatamento</a> <span class="fonte-meta">fornecedor ou material comercial, 2026</span><span class="url-impressa">https://www.barbieriadvogados.com/atualizacoes-na-regulacao-europeia-anti-desmatamento-o-que-exportadores-brasileiros-precisam-saber/</span></li>
+<li id="fonte-24"><a href="https://www.gov.br/conab/pt-br/atuacao/logistica/anuario-agrologistico/anuario-agrologisitico-2026" rel="noopener">Conab: Anuário Agrologístico 2026</a> <span class="fonte-meta">órgão oficial, mai/2026</span><span class="url-impressa">https://www.gov.br/conab/pt-br/atuacao/logistica/anuario-agrologistico/anuario-agrologisitico-2026</span></li>
+<li id="fonte-25"><a href="https://www.itatiaia.com.br/agro/exportacoes-de-graos-crescem-e-precos-de-fretes-oscilam-no-brasil/" rel="noopener">Itatiaia: Arco Norte de janeiro a julho (Boletim Logístico da Conab)</a> <span class="fonte-meta">imprensa, ago/2026</span><span class="url-impressa">https://www.itatiaia.com.br/agro/exportacoes-de-graos-crescem-e-precos-de-fretes-oscilam-no-brasil/</span></li>
+<li id="fonte-26"><a href="https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15485.htm" rel="noopener">Lei 15.485/2026, piso mínimo do frete</a> <span class="fonte-meta">lei, 05/08/2026</span><span class="url-impressa">https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15485.htm</span></li>
+<li id="fonte-27"><a href="https://www.canalrural.com.br/agricultura/agronegocio/deficit-de-armazenagem-de-graos-supera-130-milhoes-de-toneladas-no-brasil/" rel="noopener">Canal Rural: capacidade de armazenagem e déficit (HN Agro, dados da Conab)</a> <span class="fonte-meta">imprensa especializada, 2026</span><span class="url-impressa">https://www.canalrural.com.br/agricultura/agronegocio/deficit-de-armazenagem-de-graos-supera-130-milhoes-de-toneladas-no-brasil/</span></li>
+<li id="fonte-28"><a href="https://www.moneytimes.com.br/capacidade-de-armazenagem-cresce-mas-brasil-ainda-precisa-investir-r-148-bilhoes-para-eliminar-deficit-pads/" rel="noopener">Money Times: capacidade de armazenagem segundo o IBGE e investimento estimado</a> <span class="fonte-meta">imprensa, 17/06/2026</span><span class="url-impressa">https://www.moneytimes.com.br/capacidade-de-armazenagem-cresce-mas-brasil-ainda-precisa-investir-r-148-bilhoes-para-eliminar-deficit-pads/</span></li>
+<li id="fonte-29"><a href="https://usda.gov/wasde" rel="noopener">USDA: datas de divulgação do WASDE</a> <span class="fonte-meta">órgão oficial, 2027</span><span class="url-impressa">https://usda.gov/wasde</span></li>
+<li id="fonte-30"><a href="https://comprerural.com/as-10-maiores-empresas-do-agro-brasileiro-faturaram-r-124-trilhao-veja-o-ranking-de-2026/" rel="noopener">Compre Rural: dez maiores empresas do agro em 2025 (lista Forbes Agro100)</a> <span class="fonte-meta">imprensa especializada, 2026</span><span class="url-impressa">https://comprerural.com/as-10-maiores-empresas-do-agro-brasileiro-faturaram-r-124-trilhao-veja-o-ranking-de-2026/</span></li></ol></section>
+
+    <!--FONTES-->
+    
+    <section class="notas"><h2 id="anotacoes">Suas anotações</h2><label for="nota">Ficam salvas só neste navegador.</label><textarea id="nota" rows="4"></textarea><button type="button" id="copiar-notas">Copiar todas as anotações</button><span id="aviso-copia" role="status"></span></section>
+    
+    
+    <nav class="passos" aria-label="Página anterior e próxima">
+      <a class="ant" href="../aprendizado/banco-de-questoes-2.html">Anterior: Banco de questões 2: culturas e pecuária</a>
+      <a class="prox" href="../aprendizado/banco-de-questoes-4.html">Próxima: Banco de questões 4: dinheiro, crédito e tributo</a>
+    </nav>
+    
+  </article>
+</main>
+<dialog id="busca" aria-label="Busca"><form method="dialog"><label for="q">Buscar no manual</label><button value="fechar">Fechar</button></form><input id="q" type="search" autocomplete="off" placeholder="ex.: ferrugem, umidade, funrural"><ol id="resultados"></ol></dialog>
+<div id="dica" role="status" hidden></div>
+<div id="definicao" role="dialog" aria-live="polite" hidden><p id="def-titulo"></p><p id="def-texto"></p><button type="button" id="def-fechar">Fechar</button></div>
+<script src="../assets/js/glossario.js"></script>
+<script src="../assets/js/minisearch.js"></script>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/calc.js"></script>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

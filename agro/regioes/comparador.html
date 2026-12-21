@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de regiões · Manual do Agro</title>
+<meta name="claude:search" content="Manual em português sobre agropecuária brasileira: soja, bovinos de corte, Mato Grosso, golpes e armadilhas do campo, glossário, painel de preços e calculadoras de custo, preço e venda. Visual de caderno técnico com fontes numeradas.">
+<meta name="description" content="Os 27 estados lado a lado: valor das lavouras, soja, rebanho bovino, terra e maior cultura, com ordenação e comparação de dois estados.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem("ma:tema");if(t)document.documentElement.dataset.theme=t;var n=localStorage.getItem("ma:nivel");if(n)document.documentElement.dataset.nivel=n}catch(e){}</script>
+</head>
+<body data-raiz="../" data-pagina="regioes/comparador.html">
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<header class="topo">
+  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="marca" href="../index.html">Manual do Agro</a>
+  <button type="button" id="abrir-busca">Buscar</button>
+  <button type="button" id="tema" aria-label="Alternar entre tema claro e escuro">Tema</button>
+</header>
+<nav id="menu" class="menu" aria-label="Partes do manual">
+  
+  <p class="menu-parte">Fundamentos</p>
+  <ul><li><a href="../fundamentos/index.html" data-u="fundamentos/index.html">Fundamentos</a></li><li><a href="../fundamentos/o-agro-em-uma-hora.html" data-u="fundamentos/o-agro-em-uma-hora.html">O agro em uma hora</a></li><li><a href="../fundamentos/historia-ciclos-e-conquistas.html" data-u="fundamentos/historia-ciclos-e-conquistas.html">História: ciclos e conquistas</a></li><li><a href="../fundamentos/historia-crises-e-licoes.html" data-u="fundamentos/historia-crises-e-licoes.html">História: crises e lições</a></li><li><a href="../fundamentos/unidades-e-conversoes.html" data-u="fundamentos/unidades-e-conversoes.html">Unidades e conversões</a></li><li><a href="../fundamentos/solo-clima-e-planta-1.html" data-u="fundamentos/solo-clima-e-planta-1.html">Solo, clima e planta (1)</a></li><li><a href="../fundamentos/solo-clima-e-planta-2.html" data-u="fundamentos/solo-clima-e-planta-2.html">Solo, clima e planta (2)</a></li><li><a href="../fundamentos/animal-1.html" data-u="fundamentos/animal-1.html">Animal (1)</a></li><li><a href="../fundamentos/animal-2.html" data-u="fundamentos/animal-2.html">Animal (2)</a></li></ul>
+  
+  <p class="menu-parte">Culturas</p>
+  <ul><li><a href="../culturas/index.html" data-u="culturas/index.html">Índice de culturas</a></li><li><a href="../culturas/soja.html" data-u="culturas/soja.html">Soja</a></li><li><a href="../culturas/milho.html" data-u="culturas/milho.html">Milho (grão)</a></li><li><a href="../culturas/milho-silagem-pipoca.html" data-u="culturas/milho-silagem-pipoca.html">Milho silagem e pipoca</a></li><li><a href="../culturas/sorgo.html" data-u="culturas/sorgo.html">Sorgo</a></li><li><a href="../culturas/trigo.html" data-u="culturas/trigo.html">Trigo</a></li><li><a href="../culturas/arroz.html" data-u="culturas/arroz.html">Arroz</a></li><li><a href="../culturas/feijao.html" data-u="culturas/feijao.html">Feijão</a></li><li><a href="../culturas/algodao.html" data-u="culturas/algodao.html">Algodão</a></li><li><a href="../culturas/cana.html" data-u="culturas/cana.html">Cana-de-açúcar</a></li><li><a href="../culturas/cafe-arabica.html" data-u="culturas/cafe-arabica.html">Café arábica</a></li><li><a href="../culturas/cafe-conilon.html" data-u="culturas/cafe-conilon.html">Café conilon</a></li><li><a href="../culturas/laranja-citros.html" data-u="culturas/laranja-citros.html">Laranja e citros</a></li><li><a href="../culturas/cacau.html" data-u="culturas/cacau.html">Cacau</a></li><li><a href="../culturas/eucalipto.html" data-u="culturas/eucalipto.html">Eucalipto</a></li><li><a href="../culturas/pinus.html" data-u="culturas/pinus.html">Pinus</a></li><li><a href="../culturas/seringueira.html" data-u="culturas/seringueira.html">Seringueira</a></li><li><a href="../culturas/mandioca.html" data-u="culturas/mandioca.html">Mandioca</a></li><li><a href="../culturas/batata.html" data-u="culturas/batata.html">Batata</a></li><li><a href="../culturas/tomate.html" data-u="culturas/tomate.html">Tomate</a></li><li><a href="../culturas/cebola.html" data-u="culturas/cebola.html">Cebola</a></li><li><a href="../culturas/alho.html" data-u="culturas/alho.html">Alho</a></li><li><a href="../culturas/cenoura.html" data-u="culturas/cenoura.html">Cenoura</a></li><li><a href="../culturas/folhosas.html" data-u="culturas/folhosas.html">Folhosas</a></li><li><a href="../culturas/banana.html" data-u="culturas/banana.html">Banana</a></li><li><a href="../culturas/manga.html" data-u="culturas/manga.html">Manga</a></li><li><a href="../culturas/uva.html" data-u="culturas/uva.html">Uva</a></li><li><a href="../culturas/maca.html" data-u="culturas/maca.html">Maçã</a></li><li><a href="../culturas/mamao.html" data-u="culturas/mamao.html">Mamão</a></li><li><a href="../culturas/melao.html" data-u="culturas/melao.html">Melão</a></li><li><a href="../culturas/melancia.html" data-u="culturas/melancia.html">Melancia</a></li><li><a href="../culturas/abacaxi.html" data-u="culturas/abacaxi.html">Abacaxi</a></li><li><a href="../culturas/abacate.html" data-u="culturas/abacate.html">Abacate</a></li><li><a href="../culturas/acai.html" data-u="culturas/acai.html">Açaí</a></li><li><a href="../culturas/coco.html" data-u="culturas/coco.html">Coco</a></li><li><a href="../culturas/maracuja.html" data-u="culturas/maracuja.html">Maracujá</a></li><li><a href="../culturas/limao.html" data-u="culturas/limao.html">Limão</a></li><li><a href="../culturas/goiaba.html" data-u="culturas/goiaba.html">Goiaba</a></li><li><a href="../culturas/morango.html" data-u="culturas/morango.html">Morango</a></li><li><a href="../culturas/amendoim.html" data-u="culturas/amendoim.html">Amendoim</a></li><li><a href="../culturas/gergelim.html" data-u="culturas/gergelim.html">Gergelim</a></li><li><a href="../culturas/girassol.html" data-u="culturas/girassol.html">Girassol</a></li><li><a href="../culturas/canola.html" data-u="culturas/canola.html">Canola</a></li><li><a href="../culturas/cevada.html" data-u="culturas/cevada.html">Cevada</a></li><li><a href="../culturas/erva-mate.html" data-u="culturas/erva-mate.html">Erva-mate</a></li><li><a href="../culturas/fumo.html" data-u="culturas/fumo.html">Fumo</a></li><li><a href="../culturas/pimenta-do-reino.html" data-u="culturas/pimenta-do-reino.html">Pimenta-do-reino</a></li><li><a href="../culturas/dende.html" data-u="culturas/dende.html">Dendê</a></li><li><a href="../culturas/macauba.html" data-u="culturas/macauba.html">Macaúba</a></li><li><a href="../culturas/castanhas.html" data-u="culturas/castanhas.html">Castanhas</a></li><li><a href="../culturas/flores.html" data-u="culturas/flores.html">Flores</a></li><li><a href="../culturas/cogumelos.html" data-u="culturas/cogumelos.html">Cogumelos</a></li><li><a href="../culturas/forrageiras.html" data-u="culturas/forrageiras.html">Forrageiras</a></li><li><a href="../culturas/sementes-de-pasto.html" data-u="culturas/sementes-de-pasto.html">Sementes de pasto</a></li></ul>
+  
+  <p class="menu-parte">Pecuária</p>
+  <ul><li><a href="../pecuaria/index.html" data-u="pecuaria/index.html">Índice de criações</a></li><li><a href="../pecuaria/bovinos-de-corte.html" data-u="pecuaria/bovinos-de-corte.html">Bovinos de corte</a></li><li><a href="../pecuaria/leite.html" data-u="pecuaria/leite.html">Bovinos de leite</a></li><li><a href="../pecuaria/suinos.html" data-u="pecuaria/suinos.html">Suínos</a></li><li><a href="../pecuaria/frango-de-corte.html" data-u="pecuaria/frango-de-corte.html">Frango de corte</a></li><li><a href="../pecuaria/postura.html" data-u="pecuaria/postura.html">Postura</a></li><li><a href="../pecuaria/peru.html" data-u="pecuaria/peru.html">Peru</a></li><li><a href="../pecuaria/codorna.html" data-u="pecuaria/codorna.html">Codorna</a></li><li><a href="../pecuaria/ovinos.html" data-u="pecuaria/ovinos.html">Ovinos</a></li><li><a href="../pecuaria/caprinos.html" data-u="pecuaria/caprinos.html">Caprinos</a></li><li><a href="../pecuaria/bufalos.html" data-u="pecuaria/bufalos.html">Búfalos</a></li><li><a href="../pecuaria/equinos.html" data-u="pecuaria/equinos.html">Equinos e muares</a></li><li><a href="../pecuaria/tilapia.html" data-u="pecuaria/tilapia.html">Tilápia</a></li><li><a href="../pecuaria/peixes-nativos.html" data-u="pecuaria/peixes-nativos.html">Tambaqui e pintado</a></li><li><a href="../pecuaria/camarao.html" data-u="pecuaria/camarao.html">Camarão</a></li><li><a href="../pecuaria/ostras-mexilhoes.html" data-u="pecuaria/ostras-mexilhoes.html">Ostras e mexilhões</a></li><li><a href="../pecuaria/abelhas.html" data-u="pecuaria/abelhas.html">Apicultura</a></li><li><a href="../pecuaria/meliponicultura.html" data-u="pecuaria/meliponicultura.html">Abelhas sem ferrão</a></li><li><a href="../pecuaria/seda.html" data-u="pecuaria/seda.html">Bicho-da-seda</a></li><li><a href="../pecuaria/nicho.html" data-u="pecuaria/nicho.html">Criações de nicho</a></li></ul>
+  
+  <p class="menu-parte">Regiões</p>
+  <ul><li><a href="../regioes/index.html" data-u="regioes/index.html">Índice de regiões</a></li><li><a href="../regioes/polos.html" data-u="regioes/polos.html">Polos agrícolas</a></li><li><a href="../regioes/comparador.html" data-u="regioes/comparador.html" aria-current="page">Comparador de regiões</a></li><li><a href="../regioes/mato-grosso.html" data-u="regioes/mato-grosso.html">Mato Grosso</a></li><li><a href="../regioes/rondonia.html" data-u="regioes/rondonia.html">Rondônia</a></li><li><a href="../regioes/acre.html" data-u="regioes/acre.html">Acre</a></li><li><a href="../regioes/amazonas.html" data-u="regioes/amazonas.html">Amazonas</a></li><li><a href="../regioes/roraima.html" data-u="regioes/roraima.html">Roraima</a></li><li><a href="../regioes/para.html" data-u="regioes/para.html">Pará</a></li><li><a href="../regioes/amapa.html" data-u="regioes/amapa.html">Amapá</a></li><li><a href="../regioes/tocantins.html" data-u="regioes/tocantins.html">Tocantins</a></li><li><a href="../regioes/maranhao.html" data-u="regioes/maranhao.html">Maranhão</a></li><li><a href="../regioes/piaui.html" data-u="regioes/piaui.html">Piauí</a></li><li><a href="../regioes/ceara.html" data-u="regioes/ceara.html">Ceará</a></li><li><a href="../regioes/rio-grande-do-norte.html" data-u="regioes/rio-grande-do-norte.html">Rio Grande do Norte</a></li><li><a href="../regioes/paraiba.html" data-u="regioes/paraiba.html">Paraíba</a></li><li><a href="../regioes/pernambuco.html" data-u="regioes/pernambuco.html">Pernambuco</a></li><li><a href="../regioes/alagoas.html" data-u="regioes/alagoas.html">Alagoas</a></li><li><a href="../regioes/sergipe.html" data-u="regioes/sergipe.html">Sergipe</a></li><li><a href="../regioes/bahia.html" data-u="regioes/bahia.html">Bahia</a></li><li><a href="../regioes/goias.html" data-u="regioes/goias.html">Goiás</a></li><li><a href="../regioes/mato-grosso-do-sul.html" data-u="regioes/mato-grosso-do-sul.html">Mato Grosso do Sul</a></li><li><a href="../regioes/distrito-federal.html" data-u="regioes/distrito-federal.html">Distrito Federal</a></li><li><a href="../regioes/sao-paulo.html" data-u="regioes/sao-paulo.html">São Paulo</a></li><li><a href="../regioes/minas-gerais.html" data-u="regioes/minas-gerais.html">Minas Gerais</a></li><li><a href="../regioes/espirito-santo.html" data-u="regioes/espirito-santo.html">Espírito Santo</a></li><li><a href="../regioes/rio-de-janeiro.html" data-u="regioes/rio-de-janeiro.html">Rio de Janeiro</a></li><li><a href="../regioes/parana.html" data-u="regioes/parana.html">Paraná</a></li><li><a href="../regioes/santa-catarina.html" data-u="regioes/santa-catarina.html">Santa Catarina</a></li><li><a href="../regioes/rio-grande-do-sul.html" data-u="regioes/rio-grande-do-sul.html">Rio Grande do Sul</a></li></ul>
+  
+  <p class="menu-parte">Mercados</p>
+  <ul><li><a href="../mercados/index.html" data-u="mercados/index.html">Como ler o mercado</a></li><li><a href="../mercados/formacao-de-preco.html" data-u="mercados/formacao-de-preco.html">Formação do preço</a></li><li><a href="../mercados/base-premio-e-paridade.html" data-u="mercados/base-premio-e-paridade.html">Base, prêmio e paridade</a></li><li><a href="../mercados/sazonalidade-e-calendario.html" data-u="mercados/sazonalidade-e-calendario.html">Sazonalidade e calendário</a></li><li><a href="../mercados/formas-de-venda.html" data-u="mercados/formas-de-venda.html">Formas de venda</a></li><li><a href="../mercados/hedge.html" data-u="mercados/hedge.html">Hedge</a></li><li><a href="../mercados/comercializacao-escalonada.html" data-u="mercados/comercializacao-escalonada.html">Comercialização escalonada</a></li><li><a href="../mercados/quem-manda.html" data-u="mercados/quem-manda.html">Quem manda no mercado</a></li><li><a href="../mercados/logistica.html" data-u="mercados/logistica.html">Logística e armazenagem</a></li><li><a href="../mercados/comercio-exterior.html" data-u="mercados/comercio-exterior.html">Comércio exterior</a></li></ul>
+  
+  <p class="menu-parte">Dinheiro e tributo</p>
+  <ul><li><a href="../dinheiro/index.html" data-u="dinheiro/index.html">Visão geral</a></li><li><a href="../dinheiro/plano-safra.html" data-u="dinheiro/plano-safra.html">Plano Safra 2026/27 por dentro</a></li><li><a href="../dinheiro/pronaf.html" data-u="dinheiro/pronaf.html">Pronaf</a></li><li><a href="../dinheiro/fontes-de-recursos-e-equalizacao.html" data-u="dinheiro/fontes-de-recursos-e-equalizacao.html">Fontes de recursos e equalização</a></li><li><a href="../dinheiro/como-obter-credito.html" data-u="dinheiro/como-obter-credito.html">Como obter crédito rural</a></li><li><a href="../dinheiro/credito-privado.html" data-u="dinheiro/credito-privado.html">CPR, LCA, CRA, CDCA e Fiagro</a></li><li><a href="../dinheiro/cooperativas-de-credito.html" data-u="dinheiro/cooperativas-de-credito.html">Cooperativas de crédito</a></li><li><a href="../dinheiro/taxa-efetiva.html" data-u="dinheiro/taxa-efetiva.html">Taxa efetiva real</a></li><li><a href="../dinheiro/garantias.html" data-u="dinheiro/garantias.html">Garantias do crédito rural</a></li><li><a href="../dinheiro/seguro-rural.html" data-u="dinheiro/seguro-rural.html">Seguro rural, PSR e paramétrico</a></li><li><a href="../dinheiro/proagro.html" data-u="dinheiro/proagro.html">Proagro</a></li><li><a href="../dinheiro/endividamento.html" data-u="dinheiro/endividamento.html">Dívida rural: prorrogação e renegociação</a></li><li><a href="../dinheiro/recuperacao-judicial.html" data-u="dinheiro/recuperacao-judicial.html">Recuperação judicial do produtor</a></li><li><a href="../dinheiro/ir-atividade-rural.html" data-u="dinheiro/ir-atividade-rural.html">Imposto de renda da atividade rural</a></li><li><a href="../dinheiro/funrural.html" data-u="dinheiro/funrural.html">Funrural: venda ou folha</a></li><li><a href="../dinheiro/itr.html" data-u="dinheiro/itr.html">ITR</a></li><li><a href="../dinheiro/icms-exportacao.html" data-u="dinheiro/icms-exportacao.html">ICMS, diferimento e exportação</a></li><li><a href="../dinheiro/reforma-tributaria.html" data-u="dinheiro/reforma-tributaria.html">CBS, IBS e crédito presumido em 2027</a></li><li><a href="../dinheiro/pf-pj-holding.html" data-u="dinheiro/pf-pj-holding.html">Pessoa física, empresa e holding</a></li><li><a href="../dinheiro/sucessao-itcmd.html" data-u="dinheiro/sucessao-itcmd.html">ITCMD e doação em vida</a></li><li><a href="../dinheiro/sucessao-fazenda.html" data-u="dinheiro/sucessao-fazenda.html">Sucessão da fazenda</a></li><li><a href="../dinheiro/custos-e-centro-de-custo.html" data-u="dinheiro/custos-e-centro-de-custo.html">Custo de produção e centro de custo</a></li><li><a href="../dinheiro/dre-e-fluxo-de-caixa.html" data-u="dinheiro/dre-e-fluxo-de-caixa.html">DRE e fluxo de caixa</a></li><li><a href="../dinheiro/depreciacao-e-reposicao.html" data-u="dinheiro/depreciacao-e-reposicao.html">Depreciação e reposição</a></li><li><a href="../dinheiro/lucro-economico.html" data-u="dinheiro/lucro-economico.html">Lucro econômico</a></li><li><a href="../dinheiro/analise-de-investimento.html" data-u="dinheiro/analise-de-investimento.html">VPL, TIR e payback</a></li><li><a href="../dinheiro/comprar-ou-arrendar.html" data-u="dinheiro/comprar-ou-arrendar.html">Comprar ou arrendar terra</a></li></ul>
+  
+  <p class="menu-parte">Terra, lei e trabalho</p>
+  <ul><li><a href="../terra/index.html" data-u="terra/index.html">Visão geral</a></li><li><a href="../terra/comprar-fazenda.html" data-u="terra/comprar-fazenda.html">Comprar fazenda</a></li><li><a href="../terra/posse-propriedade-grilagem.html" data-u="terra/posse-propriedade-grilagem.html">Posse, propriedade e grilagem</a></li><li><a href="../terra/arrendamento-e-parceria.html" data-u="terra/arrendamento-e-parceria.html">Arrendamento e parceria</a></li><li><a href="../terra/codigo-florestal.html" data-u="terra/codigo-florestal.html">Código Florestal</a></li><li><a href="../terra/embargo-licenca-agua-e-fogo.html" data-u="terra/embargo-licenca-agua-e-fogo.html">Embargo, licença, água e fogo</a></li><li><a href="../terra/contratar-trabalhador-rural.html" data-u="terra/contratar-trabalhador-rural.html">Contratar trabalhador rural</a></li><li><a href="../terra/nr-31-seguranca-e-alojamento.html" data-u="terra/nr-31-seguranca-e-alojamento.html">NR-31, água e alojamento</a></li><li><a href="../terra/trabalho-escravo-e-lista-suja.html" data-u="terra/trabalho-escravo-e-lista-suja.html">Trabalho escravo e lista suja</a></li><li><a href="../terra/defensivos-registro-e-classificacao.html" data-u="terra/defensivos-registro-e-classificacao.html">Defensivos: registro e classificação</a></li><li><a href="../terra/receituario-e-embalagem-vazia.html" data-u="terra/receituario-e-embalagem-vazia.html">Receituário e embalagem vazia</a></li><li><a href="../terra/bioinsumos-e-producao-on-farm.html" data-u="terra/bioinsumos-e-producao-on-farm.html">Bioinsumos e produção on farm</a></li><li><a href="../terra/sementes-cultivares-e-royalties.html" data-u="terra/sementes-cultivares-e-royalties.html">Sementes, cultivares e royalties</a></li><li><a href="../terra/inspecao-sif-sie-sim-e-sisbi.html" data-u="terra/inspecao-sif-sie-sim-e-sisbi.html">Inspeção: SIM, SIE, SIF e SISBI</a></li><li><a href="../terra/gta-e-transito-animal.html" data-u="terra/gta-e-transito-animal.html">GTA e trânsito animal</a></li><li><a href="../terra/autocontrole-multas-e-recursos.html" data-u="terra/autocontrole-multas-e-recursos.html">Autocontrole, multas e recursos</a></li><li><a href="../terra/controversia-desmatamento.html" data-u="terra/controversia-desmatamento.html">Controvérsia: desmatamento e Código Florestal</a></li><li><a href="../terra/controversia-agrotoxicos.html" data-u="terra/controversia-agrotoxicos.html">Controvérsia: agrotóxicos</a></li><li><a href="../terra/controversia-emissoes-e-metano.html" data-u="terra/controversia-emissoes-e-metano.html">Controvérsia: emissões e metano</a></li><li><a href="../terra/controversia-marco-temporal.html" data-u="terra/controversia-marco-temporal.html">Controvérsia: marco temporal e terras indígenas</a></li><li><a href="../terra/controversia-reforma-agraria-e-mst.html" data-u="terra/controversia-reforma-agraria-e-mst.html">Controvérsia: reforma agrária, MST e ocupações</a></li><li><a href="../terra/controversia-agua-e-irrigacao.html" data-u="terra/controversia-agua-e-irrigacao.html">Controvérsia: água, irrigação e outorga</a></li><li><a href="../terra/controversia-subsidio.html" data-u="terra/controversia-subsidio.html">Controvérsia: o agro é subsidiado?</a></li><li><a href="../terra/controversia-concentracao-de-mercado.html" data-u="terra/controversia-concentracao-de-mercado.html">Controvérsia: concentração de mercado e Cade</a></li><li><a href="../terra/controversia-exportacao-e-preco-dos-alimentos.html" data-u="terra/controversia-exportacao-e-preco-dos-alimentos.html">Controvérsia: exportação e preço dos alimentos</a></li><li><a href="../terra/controversia-antimicrobianos.html" data-u="terra/controversia-antimicrobianos.html">Controvérsia: antimicrobianos e o veto europeu</a></li></ul>
+  
+  <p class="menu-parte">Tecnologia e futuro</p>
+  <ul><li><a href="../tecnologia/index.html" data-u="tecnologia/index.html">Tecnologia e futuro</a></li><li><a href="../tecnologia/agricultura-de-precisao.html" data-u="tecnologia/agricultura-de-precisao.html">Agricultura de precisão</a></li><li><a href="../tecnologia/drones-e-satelite.html" data-u="tecnologia/drones-e-satelite.html">Drones e satélite</a></li><li><a href="../tecnologia/conectividade-ia-e-robotica.html" data-u="tecnologia/conectividade-ia-e-robotica.html">Conectividade, IA e robôs</a></li><li><a href="../tecnologia/biologicos-e-edicao-genica.html" data-u="tecnologia/biologicos-e-edicao-genica.html">Biológicos e edição gênica</a></li><li><a href="../tecnologia/irrigacao.html" data-u="tecnologia/irrigacao.html">Irrigação</a></li><li><a href="../tecnologia/credito-de-carbono.html" data-u="tecnologia/credito-de-carbono.html">Crédito de carbono</a></li><li><a href="../tecnologia/biocombustiveis.html" data-u="tecnologia/biocombustiveis.html">Biocombustíveis</a></li><li><a href="../tecnologia/regenerativa-proteina-alternativa-e-agtechs.html" data-u="tecnologia/regenerativa-proteina-alternativa-e-agtechs.html">Regenerativa, proteína alternativa e agtechs</a></li></ul>
+  
+  <p class="menu-parte">Negócios e estratégia</p>
+  <ul><li><a href="../negocios/index.html" data-u="negocios/index.html">Visão geral</a></li><li><a href="../negocios/mapa-por-capital.html" data-u="negocios/mapa-por-capital.html">Mapa por capital</a></li><li><a href="../negocios/capital-ate-50-mil.html" data-u="negocios/capital-ate-50-mil.html">Capital até R$ 50 mil</a></li><li><a href="../negocios/capital-ate-300-mil.html" data-u="negocios/capital-ate-300-mil.html">Capital até R$ 300 mil</a></li><li><a href="../negocios/capital-ate-1-milhao.html" data-u="negocios/capital-ate-1-milhao.html">Capital até R$ 1 milhão</a></li><li><a href="../negocios/capital-ate-10-milhoes.html" data-u="negocios/capital-ate-10-milhoes.html">Capital até R$ 10 milhões</a></li><li><a href="../negocios/capital-acima-de-10-milhoes.html" data-u="negocios/capital-acima-de-10-milhoes.html">Capital acima de R$ 10 milhões</a></li><li><a href="../negocios/carreiras-e-salarios.html" data-u="negocios/carreiras-e-salarios.html">Carreiras e salários</a></li><li><a href="../negocios/carreiras-nivel-superior.html" data-u="negocios/carreiras-nivel-superior.html">Carreiras de nível superior</a></li><li><a href="../negocios/carreiras-tecnicas-e-de-campo.html" data-u="negocios/carreiras-tecnicas-e-de-campo.html">Carreiras técnicas e de campo</a></li><li><a href="../negocios/casos-de-estudo.html" data-u="negocios/casos-de-estudo.html">Doze casos reais: visão geral</a></li><li><a href="../negocios/casos-que-cresceram-1.html" data-u="negocios/casos-que-cresceram-1.html">Casos que cresceram, parte 1</a></li><li><a href="../negocios/casos-que-cresceram-2.html" data-u="negocios/casos-que-cresceram-2.html">Casos que cresceram, parte 2</a></li><li><a href="../negocios/casos-que-quebraram-1.html" data-u="negocios/casos-que-quebraram-1.html">Casos que quebraram, parte 1</a></li><li><a href="../negocios/casos-que-quebraram-2.html" data-u="negocios/casos-que-quebraram-2.html">Casos que quebraram, parte 2</a></li><li><a href="../negocios/roteiro-comum-para-abrir.html" data-u="negocios/roteiro-comum-para-abrir.html">Roteiro comum para abrir</a></li><li><a href="../negocios/drone-pulverizacao.html" data-u="negocios/drone-pulverizacao.html">Serviço de drone agrícola</a></li><li><a href="../negocios/iatf-servico.html" data-u="negocios/iatf-servico.html">Serviço de IATF</a></li><li><a href="../negocios/turismo-rural.html" data-u="negocios/turismo-rural.html">Turismo rural</a></li><li><a href="../negocios/queijaria-artesanal.html" data-u="negocios/queijaria-artesanal.html">Queijaria artesanal</a></li><li><a href="../negocios/torrefacao.html" data-u="negocios/torrefacao.html">Torrefação pequena</a></li><li><a href="../negocios/polpa-de-frutas.html" data-u="negocios/polpa-de-frutas.html">Polpa de frutas</a></li><li><a href="../negocios/frigorifico-pequeno.html" data-u="negocios/frigorifico-pequeno.html">Frigorífico pequeno</a></li><li><a href="../negocios/revenda-de-insumos.html" data-u="negocios/revenda-de-insumos.html">Revenda de insumos</a></li><li><a href="../negocios/servico-de-colheita.html" data-u="negocios/servico-de-colheita.html">Serviço de colheita</a></li><li><a href="../negocios/agtech.html" data-u="negocios/agtech.html">Agtech</a></li><li><a href="../negocios/trading-pequena.html" data-u="negocios/trading-pequena.html">Trading pequena</a></li><li><a href="../negocios/abrir-fazenda.html" data-u="negocios/abrir-fazenda.html">Abrir uma fazenda</a></li></ul>
+  
+  <p class="menu-parte">Malícias e golpes</p>
+  <ul><li><a href="../malicias/index.html" data-u="malicias/index.html">Todas as fichas</a></li><li><a href="../malicias/lista-de-verificacao.html" data-u="malicias/lista-de-verificacao.html">Lista de verificação</a></li><li><a href="../malicias/gado-peso-e-abate.html" data-u="malicias/gado-peso-e-abate.html">Gado: peso, abate e pagamento</a></li><li><a href="../malicias/gado-lote-e-origem.html" data-u="malicias/gado-lote-e-origem.html">Gado: lote, origem e leilão</a></li><li><a href="../malicias/graos-na-entrega.html" data-u="malicias/graos-na-entrega.html">Grãos: classificação e armazém</a></li><li><a href="../malicias/graos-no-contrato.html" data-u="malicias/graos-no-contrato.html">Grãos: comprador, corretor e contrato</a></li><li><a href="../malicias/cafe-leite-e-hortifruti.html" data-u="malicias/cafe-leite-e-hortifruti.html">Café, leite e hortifruti</a></li><li><a href="../malicias/insumos.html" data-u="malicias/insumos.html">Insumos</a></li><li><a href="../malicias/maquinas.html" data-u="malicias/maquinas.html">Máquinas</a></li><li><a href="../malicias/terra.html" data-u="malicias/terra.html">Terra</a></li><li><a href="../malicias/credito-e-seguro.html" data-u="malicias/credito-e-seguro.html">Crédito e seguro</a></li><li><a href="../malicias/contratos.html" data-u="malicias/contratos.html">Contratos</a></li><li><a href="../malicias/investidor-urbano.html" data-u="malicias/investidor-urbano.html">Investidor urbano</a></li><li><a href="../malicias/poder-e-politica.html" data-u="malicias/poder-e-politica.html">Poder e política</a></li><li><a href="../malicias/50-perguntas.html" data-u="malicias/50-perguntas.html">50 perguntas</a></li><li><a href="../malicias/glossario-de-malandragem.html" data-u="malicias/glossario-de-malandragem.html">Glossário de malandragem</a></li><li><a href="../malicias/desconto-em-cascata.html" data-u="malicias/desconto-em-cascata.html">Desconto em cascata no armazém</a></li><li><a href="../malicias/jejum-e-pesagem.html" data-u="malicias/jejum-e-pesagem.html">Jejum e horário de pesagem</a></li><li><a href="../malicias/soja-a-fixar.html" data-u="malicias/soja-a-fixar.html">Soja a fixar que some</a></li><li><a href="../malicias/taxa-antecipada.html" data-u="malicias/taxa-antecipada.html">Taxa para liberar crédito</a></li><li><a href="../malicias/piramide-boi-gordo.html" data-u="malicias/piramide-boi-gordo.html">Gado de papel: Boi Gordo</a></li></ul>
+  
+  <p class="menu-parte">Aprendizado</p>
+  <ul><li><a href="../aprendizado/index.html" data-u="aprendizado/index.html">Aprendizado</a></li><li><a href="../aprendizado/trilha-7-dias.html" data-u="aprendizado/trilha-7-dias.html">Trilha de 7 dias: conversar bem sobre agro</a></li><li><a href="../aprendizado/trilha-30-dias.html" data-u="aprendizado/trilha-30-dias.html">Trilha de 30 dias: analisar um negócio rural</a></li><li><a href="../aprendizado/trilha-90-dias.html" data-u="aprendizado/trilha-90-dias.html">Trilha de 90 dias: nível avançado</a></li><li><a href="../aprendizado/calendario-anual.html" data-u="aprendizado/calendario-anual.html">Calendário anual do agro, mês a mês</a></li><li><a href="../aprendizado/mitos-e-verdades.html" data-u="aprendizado/mitos-e-verdades.html">Mitos e verdades do agro</a></li><li><a href="../aprendizado/mitos-e-verdades-1.html" data-u="aprendizado/mitos-e-verdades-1.html">Mitos e verdades 1: conceitos, números e história</a></li><li><a href="../aprendizado/mitos-e-verdades-2.html" data-u="aprendizado/mitos-e-verdades-2.html">Mitos e verdades 2: lavoura, pecuária e mercado</a></li><li><a href="../aprendizado/mitos-e-verdades-3.html" data-u="aprendizado/mitos-e-verdades-3.html">Mitos e verdades 3: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/mitos-e-verdades-4.html" data-u="aprendizado/mitos-e-verdades-4.html">Mitos e verdades 4: terra, lei, trabalho, tecnologia e golpes</a></li><li><a href="../aprendizado/roteiros-de-visita.html" data-u="aprendizado/roteiros-de-visita.html">Roteiros de visita</a></li><li><a href="../aprendizado/banco-de-questoes.html" data-u="aprendizado/banco-de-questoes.html">Banco de questões</a></li><li><a href="../aprendizado/banco-de-questoes-1.html" data-u="aprendizado/banco-de-questoes-1.html">Banco de questões 1: fundamentos</a></li><li><a href="../aprendizado/banco-de-questoes-2.html" data-u="aprendizado/banco-de-questoes-2.html">Banco de questões 2: culturas e pecuária</a></li><li><a href="../aprendizado/banco-de-questoes-3.html" data-u="aprendizado/banco-de-questoes-3.html">Banco de questões 3: mercados</a></li><li><a href="../aprendizado/banco-de-questoes-4.html" data-u="aprendizado/banco-de-questoes-4.html">Banco de questões 4: dinheiro, crédito e tributo</a></li><li><a href="../aprendizado/banco-de-questoes-5.html" data-u="aprendizado/banco-de-questoes-5.html">Banco de questões 5: terra, lei e trabalho</a></li><li><a href="../aprendizado/banco-de-questoes-6.html" data-u="aprendizado/banco-de-questoes-6.html">Banco de questões 6: tecnologia, negócios e malícias</a></li><li><a href="../aprendizado/banco-de-questoes-7.html" data-u="aprendizado/banco-de-questoes-7.html">Banco de questões 7: casos reais e revisão</a></li><li><a href="../aprendizado/casos-praticos.html" data-u="aprendizado/casos-praticos.html">Casos práticos de decisão</a></li><li><a href="../aprendizado/casos-praticos-1.html" data-u="aprendizado/casos-praticos-1.html">Casos práticos 1: mercado e comercialização</a></li><li><a href="../aprendizado/casos-praticos-2.html" data-u="aprendizado/casos-praticos-2.html">Casos práticos 2: dinheiro, crédito e terra</a></li><li><a href="../aprendizado/casos-praticos-3.html" data-u="aprendizado/casos-praticos-3.html">Casos práticos 3: tecnologia, negócios e golpes</a></li><li><a href="../aprendizado/biblioteca.html" data-u="aprendizado/biblioteca.html">Biblioteca do agro</a></li></ul>
+  
+  <p class="menu-parte">Ferramentas</p>
+  <ul><li><a href="../ferramentas/index.html" data-u="ferramentas/index.html">Todas as calculadoras</a></li><li><a href="../ferramentas/custo.html" data-u="ferramentas/custo.html">Custo e ponto de equilíbrio</a></li><li><a href="../ferramentas/preco-soja.html" data-u="ferramentas/preco-soja.html">Preço da soja na fazenda</a></li><li><a href="../ferramentas/preco-milho.html" data-u="ferramentas/preco-milho.html">Preço do milho na fazenda</a></li><li><a href="../ferramentas/hedge.html" data-u="ferramentas/hedge.html">Hedge em cinco cenários</a></li><li><a href="../ferramentas/boi.html" data-u="ferramentas/boi.html">Venda do boi</a></li><li><a href="../ferramentas/classificacao.html" data-u="ferramentas/classificacao.html">Descontos na classificação</a></li><li><a href="../ferramentas/lotacao.html" data-u="ferramentas/lotacao.html">Lotação de pasto</a></li><li><a href="../ferramentas/comprar-arrendar.html" data-u="ferramentas/comprar-arrendar.html">Comprar ou arrendar</a></li><li><a href="../ferramentas/investimento.html" data-u="ferramentas/investimento.html">Análise de investimento</a></li><li><a href="../ferramentas/confinamento.html" data-u="ferramentas/confinamento.html">Confinamento: vale a pena fechar este lote?</a></li><li><a href="../ferramentas/margem-leite.html" data-u="ferramentas/margem-leite.html">Margem do leite</a></li><li><a href="../ferramentas/calagem.html" data-u="ferramentas/calagem.html">Calagem por saturação por bases</a></li><li><a href="../ferramentas/comparador-atividades.html" data-u="ferramentas/comparador-atividades.html">Comparador de atividades</a></li><li><a href="../ferramentas/conversor.html" data-u="ferramentas/conversor.html">Conversor de unidades</a></li><li><a href="../ferramentas/barter.html" data-u="ferramentas/barter.html">Taxa implícita do barter</a></li><li><a href="../ferramentas/financiamento.html" data-u="ferramentas/financiamento.html">Taxa efetiva do financiamento</a></li><li><a href="../ferramentas/simulador-tributario.html" data-u="ferramentas/simulador-tributario.html">Simulador tributário</a></li></ul>
+  
+  <p class="menu-parte">Consulta</p>
+  <ul><li><a href="../painel.html" data-u="painel.html">Painel de dados</a></li><li><a href="../glossario.html" data-u="glossario.html">Glossário</a></li><li><a href="../sobre.html" data-u="sobre.html">Sobre esta edição</a></li></ul>
+  
+  <div id="meus-favoritos"></div>
+</nav>
+<main id="conteudo">
+  <article data-titulo="Comparador de regiões">
+    
+    <nav class="trilha" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="../regioes/index.html">Regiões</a></nav>
+    
+    <h1>Comparador de regiões</h1>
+    <p class="meta">Dados conferidos em 18/12/2026. 9 min de leitura.</p>
+    
+    <div class="resumo">
+<p>Escolha dois estados abaixo para ver as medidas lado a lado, ou ordene a tabela completa clicando no título de cada coluna. Todos os números vêm do IBGE (valor da produção agrícola e rebanho de 2025) e do Incra (mediana de terra nua, referência de dezembro de 2024); as colunas de percentual e de razão são contas deste manual.</p>
+</div>
+<div class="calc" data-calc="comparador" data-ufs="[{&quot;uf&quot;:&quot;RO&quot;,&quot;nome&quot;:&quot;Rondônia&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:12935673,&quot;soja&quot;:4897602,&quot;boi&quot;:17089633,&quot;incra&quot;:16806,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:4897602},{&quot;nome&quot;:&quot;Café canephora&quot;,&quot;v&quot;:3202100},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:2659679}]},{&quot;uf&quot;:&quot;AC&quot;,&quot;nome&quot;:&quot;Acre&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:984547,&quot;soja&quot;:112245,&quot;boi&quot;:5191559,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Mandioca&quot;,&quot;v&quot;:358521},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:171910},{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:128028}]},{&quot;uf&quot;:&quot;AM&quot;,&quot;nome&quot;:&quot;Amazonas&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:3840945,&quot;soja&quot;:67238,&quot;boi&quot;:2686769,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Mandioca&quot;,&quot;v&quot;:1311311},{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:657005},{&quot;nome&quot;:&quot;Abacaxi&quot;,&quot;v&quot;:391247}]},{&quot;uf&quot;:&quot;RR&quot;,&quot;nome&quot;:&quot;Roraima&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:1953466,&quot;soja&quot;:890381,&quot;boi&quot;:1231062,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:890381},{&quot;nome&quot;:&quot;Arroz&quot;,&quot;v&quot;:267428},{&quot;nome&quot;:&quot;Mandioca&quot;,&quot;v&quot;:187120}]},{&quot;uf&quot;:&quot;PA&quot;,&quot;nome&quot;:&quot;Pará&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:38377457,&quot;soja&quot;:8381745,&quot;boi&quot;:25559452,&quot;incra&quot;:9419,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:8381745},{&quot;nome&quot;:&quot;Açaí&quot;,&quot;v&quot;:8334100},{&quot;nome&quot;:&quot;Cacau&quot;,&quot;v&quot;:6159873}]},{&quot;uf&quot;:&quot;AP&quot;,&quot;nome&quot;:&quot;Amapá&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:251004,&quot;soja&quot;:34341,&quot;boi&quot;:61413,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Açaí&quot;,&quot;v&quot;:92479},{&quot;nome&quot;:&quot;Mandioca&quot;,&quot;v&quot;:58884},{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:34341}]},{&quot;uf&quot;:&quot;TO&quot;,&quot;nome&quot;:&quot;Tocantins&quot;,&quot;regiao&quot;:&quot;Norte&quot;,&quot;lav&quot;:15076038,&quot;soja&quot;:9649483,&quot;boi&quot;:11532757,&quot;incra&quot;:9970,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:9649483},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:2303868},{&quot;nome&quot;:&quot;Arroz&quot;,&quot;v&quot;:928017}]},{&quot;uf&quot;:&quot;MA&quot;,&quot;nome&quot;:&quot;Maranhão&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:13936879,&quot;soja&quot;:8921025,&quot;boi&quot;:10323144,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:8921025},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:2975809},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:778886}]},{&quot;uf&quot;:&quot;PI&quot;,&quot;nome&quot;:&quot;Piauí&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:10626517,&quot;soja&quot;:6897672,&quot;boi&quot;:1363083,&quot;incra&quot;:1184,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:6897672},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:2138175},{&quot;nome&quot;:&quot;Algodão&quot;,&quot;v&quot;:264732}]},{&quot;uf&quot;:&quot;CE&quot;,&quot;nome&quot;:&quot;Ceará&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:6644069,&quot;soja&quot;:32043,&quot;boi&quot;:2989015,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:856967},{&quot;nome&quot;:&quot;Maracujá&quot;,&quot;v&quot;:742809},{&quot;nome&quot;:&quot;Tomate&quot;,&quot;v&quot;:722480}]},{&quot;uf&quot;:&quot;RN&quot;,&quot;nome&quot;:&quot;Rio Grande do Norte&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:3929403,&quot;soja&quot;:480,&quot;boi&quot;:1495747,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:760718},{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:731822},{&quot;nome&quot;:&quot;Melão&quot;,&quot;v&quot;:727466}]},{&quot;uf&quot;:&quot;PB&quot;,&quot;nome&quot;:&quot;Paraíba&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:3592538,&quot;soja&quot;:0,&quot;boi&quot;:1559195,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:1065909},{&quot;nome&quot;:&quot;Abacaxi&quot;,&quot;v&quot;:1004846},{&quot;nome&quot;:&quot;Inhame&quot;,&quot;v&quot;:283036}]},{&quot;uf&quot;:&quot;PE&quot;,&quot;nome&quot;:&quot;Pernambuco&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:11634452,&quot;soja&quot;:0,&quot;boi&quot;:2779499,&quot;incra&quot;:10881,&quot;top&quot;:[{&quot;nome&quot;:&quot;Uva&quot;,&quot;v&quot;:4205265},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:2207425},{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:1119358}]},{&quot;uf&quot;:&quot;AL&quot;,&quot;nome&quot;:&quot;Alagoas&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:4711376,&quot;soja&quot;:16021,&quot;boi&quot;:1485386,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:2284875},{&quot;nome&quot;:&quot;Mandioca&quot;,&quot;v&quot;:551630},{&quot;nome&quot;:&quot;Banana&quot;,&quot;v&quot;:365831}]},{&quot;uf&quot;:&quot;SE&quot;,&quot;nome&quot;:&quot;Sergipe&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:3119411,&quot;soja&quot;:0,&quot;boi&quot;:1479203,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:1441065},{&quot;nome&quot;:&quot;Laranja&quot;,&quot;v&quot;:516002},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:298966}]},{&quot;uf&quot;:&quot;BA&quot;,&quot;nome&quot;:&quot;Bahia&quot;,&quot;regiao&quot;:&quot;Nordeste&quot;,&quot;lav&quot;:56234180,&quot;soja&quot;:16548254,&quot;boi&quot;:13792045,&quot;incra&quot;:7959,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:16548254},{&quot;nome&quot;:&quot;Algodão&quot;,&quot;v&quot;:7850351},{&quot;nome&quot;:&quot;Cacau&quot;,&quot;v&quot;:5797879}]},{&quot;uf&quot;:&quot;GO&quot;,&quot;nome&quot;:&quot;Goiás&quot;,&quot;regiao&quot;:&quot;Centro-Oeste&quot;,&quot;lav&quot;:72746328,&quot;soja&quot;:37742091,&quot;boi&quot;:22494716,&quot;incra&quot;:27514,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:37742091},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:13735953},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:11499174}]},{&quot;uf&quot;:&quot;MS&quot;,&quot;nome&quot;:&quot;Mato Grosso do Sul&quot;,&quot;regiao&quot;:&quot;Centro-Oeste&quot;,&quot;lav&quot;:47799267,&quot;soja&quot;:25081107,&quot;boi&quot;:17946309,&quot;incra&quot;:35777,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:25081107},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:11253970},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:8145912}]},{&quot;uf&quot;:&quot;DF&quot;,&quot;nome&quot;:&quot;Distrito Federal&quot;,&quot;regiao&quot;:&quot;Centro-Oeste&quot;,&quot;lav&quot;:1880752,&quot;soja&quot;:639922,&quot;boi&quot;:76003,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:639922},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:430535},{&quot;nome&quot;:&quot;Feijão&quot;,&quot;v&quot;:140016}]},{&quot;uf&quot;:&quot;SP&quot;,&quot;nome&quot;:&quot;São Paulo&quot;,&quot;regiao&quot;:&quot;Sudeste&quot;,&quot;lav&quot;:124024556,&quot;soja&quot;:9737209,&quot;boi&quot;:10291548,&quot;incra&quot;:68897,&quot;top&quot;:[{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:58710192},{&quot;nome&quot;:&quot;Laranja&quot;,&quot;v&quot;:16398927},{&quot;nome&quot;:&quot;Café arábica&quot;,&quot;v&quot;:10717896}]},{&quot;uf&quot;:&quot;MG&quot;,&quot;nome&quot;:&quot;Minas Gerais&quot;,&quot;regiao&quot;:&quot;Sudeste&quot;,&quot;lav&quot;:109373446,&quot;soja&quot;:17959018,&quot;boi&quot;:22102505,&quot;incra&quot;:23590,&quot;top&quot;:[{&quot;nome&quot;:&quot;Café arábica&quot;,&quot;v&quot;:49572787},{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:17959018},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:12799783}]},{&quot;uf&quot;:&quot;ES&quot;,&quot;nome&quot;:&quot;Espírito Santo&quot;,&quot;regiao&quot;:&quot;Sudeste&quot;,&quot;lav&quot;:33665372,&quot;soja&quot;:3267,&quot;boi&quot;:2164541,&quot;incra&quot;:32391,&quot;top&quot;:[{&quot;nome&quot;:&quot;Café canephora&quot;,&quot;v&quot;:20235596},{&quot;nome&quot;:&quot;Café arábica&quot;,&quot;v&quot;:5465823},{&quot;nome&quot;:&quot;Pimenta-do-reino&quot;,&quot;v&quot;:2494825}]},{&quot;uf&quot;:&quot;RJ&quot;,&quot;nome&quot;:&quot;Rio de Janeiro&quot;,&quot;regiao&quot;:&quot;Sudeste&quot;,&quot;lav&quot;:3976270,&quot;soja&quot;:9215,&quot;boi&quot;:2783227,&quot;incra&quot;:null,&quot;top&quot;:[{&quot;nome&quot;:&quot;Café arábica&quot;,&quot;v&quot;:796362},{&quot;nome&quot;:&quot;Tomate&quot;,&quot;v&quot;:452812},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:436073}]},{&quot;uf&quot;:&quot;PR&quot;,&quot;nome&quot;:&quot;Paraná&quot;,&quot;regiao&quot;:&quot;Sul&quot;,&quot;lav&quot;:87713471,&quot;soja&quot;:42532361,&quot;boi&quot;:8472972,&quot;incra&quot;:66507,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:42532361},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:18357722},{&quot;nome&quot;:&quot;Cana-de-açúcar&quot;,&quot;v&quot;:4832378}]},{&quot;uf&quot;:&quot;SC&quot;,&quot;nome&quot;:&quot;Santa Catarina&quot;,&quot;regiao&quot;:&quot;Sul&quot;,&quot;lav&quot;:22069297,&quot;soja&quot;:6433149,&quot;boi&quot;:4250624,&quot;incra&quot;:77206,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:6433149},{&quot;nome&quot;:&quot;Fumo&quot;,&quot;v&quot;:4160660},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:2684960}]},{&quot;uf&quot;:&quot;RS&quot;,&quot;nome&quot;:&quot;Rio Grande do Sul&quot;,&quot;regiao&quot;:&quot;Sul&quot;,&quot;lav&quot;:71284591,&quot;soja&quot;:28266881,&quot;boi&quot;:11403760,&quot;incra&quot;:38252,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:28266881},{&quot;nome&quot;:&quot;Arroz&quot;,&quot;v&quot;:13991461},{&quot;nome&quot;:&quot;Fumo&quot;,&quot;v&quot;:6726514}]},{&quot;uf&quot;:&quot;MT&quot;,&quot;nome&quot;:&quot;Mato Grosso&quot;,&quot;regiao&quot;:&quot;Centro-Oeste&quot;,&quot;lav&quot;:165621998,&quot;soja&quot;:90342154,&quot;boi&quot;:31645874,&quot;incra&quot;:22165,&quot;top&quot;:[{&quot;nome&quot;:&quot;Soja&quot;,&quot;v&quot;:90342154},{&quot;nome&quot;:&quot;Milho&quot;,&quot;v&quot;:38682732},{&quot;nome&quot;:&quot;Algodão&quot;,&quot;v&quot;:29875552}]}]"><div class="campos"><div><label for="cmp-a">Estado A</label><select id="cmp-a"><option value="RO">Rondônia</option><option value="AC">Acre</option><option value="AM">Amazonas</option><option value="RR">Roraima</option><option value="PA">Pará</option><option value="AP">Amapá</option><option value="TO">Tocantins</option><option value="MA">Maranhão</option><option value="PI">Piauí</option><option value="CE">Ceará</option><option value="RN">Rio Grande do Norte</option><option value="PB">Paraíba</option><option value="PE">Pernambuco</option><option value="AL">Alagoas</option><option value="SE">Sergipe</option><option value="BA">Bahia</option><option value="GO">Goiás</option><option value="MS">Mato Grosso do Sul</option><option value="DF">Distrito Federal</option><option value="SP">São Paulo</option><option value="MG">Minas Gerais</option><option value="ES">Espírito Santo</option><option value="RJ">Rio de Janeiro</option><option value="PR">Paraná</option><option value="SC">Santa Catarina</option><option value="RS">Rio Grande do Sul</option><option value="MT" selected>Mato Grosso</option></select></div><div><label for="cmp-b">Estado B</label><select id="cmp-b"><option value="RO">Rondônia</option><option value="AC">Acre</option><option value="AM">Amazonas</option><option value="RR">Roraima</option><option value="PA">Pará</option><option value="AP">Amapá</option><option value="TO">Tocantins</option><option value="MA">Maranhão</option><option value="PI">Piauí</option><option value="CE">Ceará</option><option value="RN">Rio Grande do Norte</option><option value="PB">Paraíba</option><option value="PE">Pernambuco</option><option value="AL">Alagoas</option><option value="SE">Sergipe</option><option value="BA">Bahia</option><option value="GO" selected>Goiás</option><option value="MS">Mato Grosso do Sul</option><option value="DF">Distrito Federal</option><option value="SP">São Paulo</option><option value="MG">Minas Gerais</option><option value="ES">Espírito Santo</option><option value="RJ">Rio de Janeiro</option><option value="PR">Paraná</option><option value="SC">Santa Catarina</option><option value="RS">Rio Grande do Sul</option><option value="MT">Mato Grosso</option></select></div></div><div class="saida" aria-live="polite"><noscript>Ative o JavaScript para comparar. A tabela completa está logo abaixo.</noscript></div></div>
+<h2 id="tabela-dos-27-estados" tabindex="-1">Tabela dos 27 estados</h2>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table class="ordenavel">
+<thead>
+<tr>
+<th>Estado</th>
+<th>Região do país</th>
+<th>Lavouras 2025 (R$ bilhões)</th>
+<th>Soja 2025 (R$ bilhões)</th>
+<th>Soja no valor das lavouras (%)</th>
+<th>Rebanho bovino 2025 (milhões)</th>
+<th>Terra nua, mediana do Incra (R$/ha)</th>
+<th>Maior cultura em valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="mato-grosso.html">Mato Grosso</a></td>
+<td>Centro-Oeste</td>
+<td>165,62</td>
+<td>90,34</td>
+<td>54,5</td>
+<td>31,65</td>
+<td>22.165</td>
+<td>Soja, 54,5%</td>
+</tr>
+<tr>
+<td><a href="sao-paulo.html">São Paulo</a></td>
+<td>Sudeste</td>
+<td>124,02</td>
+<td>9,74</td>
+<td>7,9</td>
+<td>10,29</td>
+<td>68.897</td>
+<td>Cana-de-açúcar, 47,3%</td>
+</tr>
+<tr>
+<td><a href="minas-gerais.html">Minas Gerais</a></td>
+<td>Sudeste</td>
+<td>109,37</td>
+<td>17,96</td>
+<td>16,4</td>
+<td>22,10</td>
+<td>23.590</td>
+<td>Café arábica, 45,3%</td>
+</tr>
+<tr>
+<td><a href="parana.html">Paraná</a></td>
+<td>Sul</td>
+<td>87,71</td>
+<td>42,53</td>
+<td>48,5</td>
+<td>8,47</td>
+<td>66.507</td>
+<td>Soja, 48,5%</td>
+</tr>
+<tr>
+<td><a href="goias.html">Goiás</a></td>
+<td>Centro-Oeste</td>
+<td>72,75</td>
+<td>37,74</td>
+<td>51,9</td>
+<td>22,49</td>
+<td>27.514</td>
+<td>Soja, 51,9%</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-sul.html">Rio Grande do Sul</a></td>
+<td>Sul</td>
+<td>71,28</td>
+<td>28,27</td>
+<td>39,7</td>
+<td>11,40</td>
+<td>38.252</td>
+<td>Soja, 39,7%</td>
+</tr>
+<tr>
+<td><a href="bahia.html">Bahia</a></td>
+<td>Nordeste</td>
+<td>56,23</td>
+<td>16,55</td>
+<td>29,4</td>
+<td>13,79</td>
+<td>7.959</td>
+<td>Soja, 29,4%</td>
+</tr>
+<tr>
+<td><a href="mato-grosso-do-sul.html">Mato Grosso do Sul</a></td>
+<td>Centro-Oeste</td>
+<td>47,80</td>
+<td>25,08</td>
+<td>52,5</td>
+<td>17,95</td>
+<td>35.777</td>
+<td>Soja, 52,5%</td>
+</tr>
+<tr>
+<td><a href="para.html">Pará</a></td>
+<td>Norte</td>
+<td>38,38</td>
+<td>8,38</td>
+<td>21,8</td>
+<td>25,56</td>
+<td>9.419</td>
+<td>Soja, 21,8%</td>
+</tr>
+<tr>
+<td><a href="espirito-santo.html">Espírito Santo</a></td>
+<td>Sudeste</td>
+<td>33,67</td>
+<td>0,00</td>
+<td>0,0</td>
+<td>2,16</td>
+<td>32.391</td>
+<td>Café canephora, 60,1%</td>
+</tr>
+<tr>
+<td><a href="santa-catarina.html">Santa Catarina</a></td>
+<td>Sul</td>
+<td>22,07</td>
+<td>6,43</td>
+<td>29,1</td>
+<td>4,25</td>
+<td>77.206</td>
+<td>Soja, 29,1%</td>
+</tr>
+<tr>
+<td><a href="tocantins.html">Tocantins</a></td>
+<td>Norte</td>
+<td>15,08</td>
+<td>9,65</td>
+<td>64,0</td>
+<td>11,53</td>
+<td>9.970</td>
+<td>Soja, 64,0%</td>
+</tr>
+<tr>
+<td><a href="maranhao.html">Maranhão</a></td>
+<td>Nordeste</td>
+<td>13,94</td>
+<td>8,92</td>
+<td>64,0</td>
+<td>10,32</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Soja, 64,0%</td>
+</tr>
+<tr>
+<td><a href="rondonia.html">Rondônia</a></td>
+<td>Norte</td>
+<td>12,94</td>
+<td>4,90</td>
+<td>37,9</td>
+<td>17,09</td>
+<td>16.806</td>
+<td>Soja, 37,9%</td>
+</tr>
+<tr>
+<td><a href="pernambuco.html">Pernambuco</a></td>
+<td>Nordeste</td>
+<td>11,63</td>
+<td>0,00</td>
+<td>0,0</td>
+<td>2,78</td>
+<td>10.881</td>
+<td>Uva, 36,1%</td>
+</tr>
+<tr>
+<td><a href="piaui.html">Piauí</a></td>
+<td>Nordeste</td>
+<td>10,63</td>
+<td>6,90</td>
+<td>64,9</td>
+<td>1,36</td>
+<td>1.184</td>
+<td>Soja, 64,9%</td>
+</tr>
+<tr>
+<td><a href="ceara.html">Ceará</a></td>
+<td>Nordeste</td>
+<td>6,64</td>
+<td>0,03</td>
+<td>0,5</td>
+<td>2,99</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Banana, 12,9%</td>
+</tr>
+<tr>
+<td><a href="alagoas.html">Alagoas</a></td>
+<td>Nordeste</td>
+<td>4,71</td>
+<td>0,02</td>
+<td>0,3</td>
+<td>1,49</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Cana-de-açúcar, 48,5%</td>
+</tr>
+<tr>
+<td><a href="rio-de-janeiro.html">Rio de Janeiro</a></td>
+<td>Sudeste</td>
+<td>3,98</td>
+<td>0,01</td>
+<td>0,2</td>
+<td>2,78</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Café arábica, 20,0%</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-norte.html">Rio Grande do Norte</a></td>
+<td>Nordeste</td>
+<td>3,93</td>
+<td>0,00</td>
+<td>0,0</td>
+<td>1,50</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Cana-de-açúcar, 19,4%</td>
+</tr>
+<tr>
+<td><a href="amazonas.html">Amazonas</a></td>
+<td>Norte</td>
+<td>3,84</td>
+<td>0,07</td>
+<td>1,8</td>
+<td>2,69</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Mandioca, 34,1%</td>
+</tr>
+<tr>
+<td><a href="paraiba.html">Paraíba</a></td>
+<td>Nordeste</td>
+<td>3,59</td>
+<td>0,00</td>
+<td>0,0</td>
+<td>1,56</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Cana-de-açúcar, 29,7%</td>
+</tr>
+<tr>
+<td><a href="sergipe.html">Sergipe</a></td>
+<td>Nordeste</td>
+<td>3,12</td>
+<td>0,00</td>
+<td>0,0</td>
+<td>1,48</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Milho, 46,2%</td>
+</tr>
+<tr>
+<td><a href="roraima.html">Roraima</a></td>
+<td>Norte</td>
+<td>1,95</td>
+<td>0,89</td>
+<td>45,6</td>
+<td>1,23</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Soja, 45,6%</td>
+</tr>
+<tr>
+<td><a href="distrito-federal.html">Distrito Federal</a></td>
+<td>Centro-Oeste</td>
+<td>1,88</td>
+<td>0,64</td>
+<td>34,0</td>
+<td>0,08</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Soja, 34,0%</td>
+</tr>
+<tr>
+<td><a href="acre.html">Acre</a></td>
+<td>Norte</td>
+<td>0,98</td>
+<td>0,11</td>
+<td>11,4</td>
+<td>5,19</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Mandioca, 36,4%</td>
+</tr>
+<tr>
+<td><a href="amapa.html">Amapá</a></td>
+<td>Norte</td>
+<td>0,25</td>
+<td>0,03</td>
+<td>13,7</td>
+<td>0,06</td>
+<td><span class="nd">dado não localizado</span></td>
+<td>Açaí, 36,8%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="claim claim-fato"><p class="claim-tipo">Fato documentado</p><div class="claim-corpo">
+<p>O valor das lavouras vem da Pesquisa Agrícola Municipal do IBGE, ano civil de 2025, e soma as culturas que o IBGE publica na tabela 5457 por estado.<sup class="ref"><a href="#fonte-1" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Mato Grosso">1</a></sup><sup class="ref"><a href="#fonte-2" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em São Paulo">2</a></sup><sup class="ref"><a href="#fonte-3" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Minas Gerais">3</a></sup><sup class="ref"><a href="#fonte-4" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Paraná">4</a></sup><sup class="ref"><a href="#fonte-5" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Goiás">5</a></sup><sup class="ref"><a href="#fonte-6" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio Grande do Sul">6</a></sup><sup class="ref"><a href="#fonte-7" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Bahia">7</a></sup><sup class="ref"><a href="#fonte-8" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Mato Grosso do Sul">8</a></sup><sup class="ref"><a href="#fonte-9" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Pará">9</a></sup><sup class="ref"><a href="#fonte-10" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Espírito Santo">10</a></sup><sup class="ref"><a href="#fonte-11" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Santa Catarina">11</a></sup><sup class="ref"><a href="#fonte-12" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Tocantins">12</a></sup><sup class="ref"><a href="#fonte-13" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Maranhão">13</a></sup><sup class="ref"><a href="#fonte-14" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rondônia">14</a></sup><sup class="ref"><a href="#fonte-15" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Pernambuco">15</a></sup><sup class="ref"><a href="#fonte-16" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Piauí">16</a></sup><sup class="ref"><a href="#fonte-17" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Ceará">17</a></sup><sup class="ref"><a href="#fonte-18" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Alagoas">18</a></sup><sup class="ref"><a href="#fonte-19" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio de Janeiro">19</a></sup><sup class="ref"><a href="#fonte-20" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio Grande do Norte">20</a></sup><sup class="ref"><a href="#fonte-21" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Amazonas">21</a></sup><sup class="ref"><a href="#fonte-22" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Paraíba">22</a></sup><sup class="ref"><a href="#fonte-23" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Sergipe">23</a></sup><sup class="ref"><a href="#fonte-24" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Roraima">24</a></sup><sup class="ref"><a href="#fonte-25" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Distrito Federal">25</a></sup><sup class="ref"><a href="#fonte-26" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Acre">26</a></sup><sup class="ref"><a href="#fonte-27" title="IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Amapá">27</a></sup> O rebanho bovino vem da Pesquisa da Pecuária Municipal, tabela 3939.<sup class="ref"><a href="#fonte-28" title="IBGE, Pesquisa da Pecuária Municipal (SIDRA 3939): rebanho bovino por UF">28</a></sup> A mediana de terra nua é do Atlas do Mercado de Terras do Incra, com preços de referência de dezembro de 2024.<sup class="ref"><a href="#fonte-29" title="Compre Rural: Quanto custa comprar uma fazenda pequena no Brasil em 2026 (medianas estaduais do Atlas do Mercado de Terras 2025, do Incra)">29</a></sup> A soma das lavouras dos 27 estados na tabela é de R$ 928,00 bilhões (conta da ficha).</p>
+</div></div>
+<h2 id="como-ler" tabindex="-1">Como ler</h2>
+<ul>
+<li><strong>Valor não é volume nem renda.</strong> O valor da produção é quantidade vezes o preço médio recebido pelo produtor no ano, sem descontar custo. Um estado de lavoura cara por hectare (fruta irrigada, café) pode ter valor alto em área pequena.</li>
+<li><strong>O rebanho é o de fim de 2025,</strong> e não o abate. A relação entre os dois depende do ciclo e do peso de abate, que variam por estado.</li>
+<li><strong>A mediana do Incra é de preço pedido em anúncios, de todos os tipos de terra, e não é comparável com a Scot ou com valores de lavoura.</strong> Cada ficha mostra as fontes de terra que existem para o estado, e a divergência entre elas. Onde a coluna da terra diz &quot;<span class="nd">dado não localizado</span>&quot;, a fonte lida não trazia a mediana do estado. A mediana do Piauí, de R$ 1.184 por hectare, destoa das vizinhas, e o manual não conseguiu confirmar a causa: consulte o Atlas do Incra antes de usá-la.</li>
+<li><strong>No mapa:</strong> as mesmas medidas aparecem em camadas na <a href="index.html">página inicial de Regiões</a>.</li>
+</ul>
+<h2 id="estrutura-fundiaria-por-estado" tabindex="-1">Estrutura fundiária por estado</h2>
+<div class="claim claim-fato"><p class="claim-tipo">Fato documentado</p><div class="claim-corpo">
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table class="ordenavel">
+<thead>
+<tr>
+<th>Estado</th>
+<th>Estabelecimentos</th>
+<th>Área (mil ha)</th>
+<th>% dos estabelecimentos com menos de 20 ha</th>
+<th>% da área deles</th>
+<th>% da área em estabelecimentos de 1.000 ha ou mais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="acre.html">Acre</a></td>
+<td>37.356</td>
+<td>4.233</td>
+<td>36,7%</td>
+<td>2,0%</td>
+<td>34,0%</td>
+</tr>
+<tr>
+<td><a href="alagoas.html">Alagoas</a></td>
+<td>98.542</td>
+<td>1.637</td>
+<td>89,7%</td>
+<td>19,8%</td>
+<td>30,7%</td>
+</tr>
+<tr>
+<td><a href="amapa.html">Amapá</a></td>
+<td>8.507</td>
+<td>1.506</td>
+<td>40,6%</td>
+<td>0,9%</td>
+<td>69,1%</td>
+</tr>
+<tr>
+<td><a href="amazonas.html">Amazonas</a></td>
+<td>80.959</td>
+<td>4.019</td>
+<td>62,7%</td>
+<td>5,2%</td>
+<td>37,3%</td>
+</tr>
+<tr>
+<td><a href="bahia.html">Bahia</a></td>
+<td>762.848</td>
+<td>28.021</td>
+<td>75,0%</td>
+<td>10,1%</td>
+<td>38,2%</td>
+</tr>
+<tr>
+<td><a href="ceara.html">Ceará</a></td>
+<td>394.330</td>
+<td>6.908</td>
+<td>78,9%</td>
+<td>13,6%</td>
+<td>14,9%</td>
+</tr>
+<tr>
+<td><a href="distrito-federal.html">Distrito Federal</a></td>
+<td>5.246</td>
+<td>257</td>
+<td>76,2%</td>
+<td>8,1%</td>
+<td>35,5%</td>
+</tr>
+<tr>
+<td><a href="espirito-santo.html">Espírito Santo</a></td>
+<td>108.014</td>
+<td>3.247</td>
+<td>72,6%</td>
+<td>16,9%</td>
+<td>18,9%</td>
+</tr>
+<tr>
+<td><a href="goias.html">Goiás</a></td>
+<td>152.174</td>
+<td>26.275</td>
+<td>32,2%</td>
+<td>1,7%</td>
+<td>47,4%</td>
+</tr>
+<tr>
+<td><a href="maranhao.html">Maranhão</a></td>
+<td>219.765</td>
+<td>12.238</td>
+<td>60,9%</td>
+<td>3,1%</td>
+<td>43,6%</td>
+</tr>
+<tr>
+<td><a href="mato-grosso.html">Mato Grosso</a></td>
+<td>118.679</td>
+<td>54.923</td>
+<td>24,4%</td>
+<td>0,4%</td>
+<td>80,1%</td>
+</tr>
+<tr>
+<td><a href="mato-grosso-do-sul.html">Mato Grosso do Sul</a></td>
+<td>71.164</td>
+<td>30.549</td>
+<td>45,5%</td>
+<td>1,0%</td>
+<td>77,3%</td>
+</tr>
+<tr>
+<td><a href="minas-gerais.html">Minas Gerais</a></td>
+<td>607.557</td>
+<td>38.169</td>
+<td>58,5%</td>
+<td>6,4%</td>
+<td>29,6%</td>
+</tr>
+<tr>
+<td><a href="parana.html">Paraná</a></td>
+<td>305.154</td>
+<td>14.742</td>
+<td>67,0%</td>
+<td>10,4%</td>
+<td>25,7%</td>
+</tr>
+<tr>
+<td><a href="paraiba.html">Paraíba</a></td>
+<td>163.218</td>
+<td>3.425</td>
+<td>82,1%</td>
+<td>17,3%</td>
+<td>14,6%</td>
+</tr>
+<tr>
+<td><a href="para.html">Pará</a></td>
+<td>281.699</td>
+<td>28.419</td>
+<td>49,7%</td>
+<td>2,2%</td>
+<td>50,7%</td>
+</tr>
+<tr>
+<td><a href="pernambuco.html">Pernambuco</a></td>
+<td>281.688</td>
+<td>4.471</td>
+<td>84,1%</td>
+<td>20,9%</td>
+<td>15,0%</td>
+</tr>
+<tr>
+<td><a href="piaui.html">Piauí</a></td>
+<td>245.601</td>
+<td>10.010</td>
+<td>68,0%</td>
+<td>7,0%</td>
+<td>39,4%</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-norte.html">Rio Grande do Norte</a></td>
+<td>63.452</td>
+<td>2.723</td>
+<td>66,1%</td>
+<td>10,0%</td>
+<td>22,1%</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-sul.html">Rio Grande do Sul</a></td>
+<td>365.094</td>
+<td>21.685</td>
+<td>61,0%</td>
+<td>8,6%</td>
+<td>33,3%</td>
+</tr>
+<tr>
+<td><a href="rio-de-janeiro.html">Rio de Janeiro</a></td>
+<td>65.224</td>
+<td>2.375</td>
+<td>72,8%</td>
+<td>10,9%</td>
+<td>16,0%</td>
+</tr>
+<tr>
+<td><a href="rondonia.html">Rondônia</a></td>
+<td>91.438</td>
+<td>9.220</td>
+<td>33,8%</td>
+<td>2,8%</td>
+<td>35,1%</td>
+</tr>
+<tr>
+<td><a href="roraima.html">Roraima</a></td>
+<td>16.846</td>
+<td>2.636</td>
+<td>36,8%</td>
+<td>0,7%</td>
+<td>54,5%</td>
+</tr>
+<tr>
+<td><a href="santa-catarina.html">Santa Catarina</a></td>
+<td>183.066</td>
+<td>6.449</td>
+<td>64,7%</td>
+<td>16,1%</td>
+<td>21,0%</td>
+</tr>
+<tr>
+<td><a href="sergipe.html">Sergipe</a></td>
+<td>93.275</td>
+<td>1.461</td>
+<td>85,3%</td>
+<td>22,1%</td>
+<td>8,9%</td>
+</tr>
+<tr>
+<td><a href="sao-paulo.html">São Paulo</a></td>
+<td>188.620</td>
+<td>16.512</td>
+<td>59,1%</td>
+<td>5,6%</td>
+<td>44,9%</td>
+</tr>
+<tr>
+<td><a href="tocantins.html">Tocantins</a></td>
+<td>63.808</td>
+<td>15.180</td>
+<td>17,7%</td>
+<td>0,7%</td>
+<td>56,2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Censo Agropecuário 2017, porcentagens calculadas pelo manual. Onde o IBGE omite área por sigilo (AC, AL, DF, RJ, RN), o grupo maior foi obtido por diferença.<sup class="ref"><a href="#fonte-30" title="IBGE, Censo Agropecuário 2017, tabela 6880: estabelecimentos e área por grupos de área total">30</a></sup></p>
+</div></div>
+<h2 id="armazenagem-e-abate-por-estado" tabindex="-1">Armazenagem e abate por estado</h2>
+<div class="claim claim-fato"><p class="claim-tipo">Fato documentado</p><div class="claim-corpo">
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table class="ordenavel">
+<thead>
+<tr>
+<th>Estado</th>
+<th>Silos e graneleiros (mil t)</th>
+<th>Bovinos abatidos em 2025 (cabeças)</th>
+<th>Estabelecimentos de abate informantes</th>
+<th>Com inspeção federal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="acre.html">Acre</a></td>
+<td>90</td>
+<td>644.196</td>
+<td>21</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="alagoas.html">Alagoas</a></td>
+<td>95</td>
+<td>184.744</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="amapa.html">Amapá</a></td>
+<td>sigilo</td>
+<td>sigilo</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="amazonas.html">Amazonas</a></td>
+<td>469</td>
+<td>339.858</td>
+<td>21</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="bahia.html">Bahia</a></td>
+<td>4.957</td>
+<td>1.462.911</td>
+<td>30</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="ceara.html">Ceará</a></td>
+<td>422</td>
+<td>180.437</td>
+<td>59</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="distrito-federal.html">Distrito Federal</a></td>
+<td>sigilo</td>
+<td>sigilo</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="espirito-santo.html">Espírito Santo</a></td>
+<td>612</td>
+<td>316.804</td>
+<td>11</td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="goias.html">Goiás</a></td>
+<td>21.575</td>
+<td>4.270.135</td>
+<td>56</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="maranhao.html">Maranhão</a></td>
+<td>3.556</td>
+<td>857.470</td>
+<td>43</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="mato-grosso.html">Mato Grosso</a></td>
+<td>62.194</td>
+<td>7.337.954</td>
+<td>66</td>
+<td>32</td>
+</tr>
+<tr>
+<td><a href="mato-grosso-do-sul.html">Mato Grosso do Sul</a></td>
+<td>14.483</td>
+<td>3.930.703</td>
+<td>35</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="minas-gerais.html">Minas Gerais</a></td>
+<td>6.013</td>
+<td>3.784.124</td>
+<td>113</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="parana.html">Paraná</a></td>
+<td>31.774</td>
+<td>1.640.760</td>
+<td>105</td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="paraiba.html">Paraíba</a></td>
+<td>sigilo</td>
+<td>sigilo</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="para.html">Pará</a></td>
+<td>3.468</td>
+<td>3.989.126</td>
+<td>59</td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="pernambuco.html">Pernambuco</a></td>
+<td>sigilo</td>
+<td>479.638</td>
+<td>44</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="piaui.html">Piauí</a></td>
+<td>4.027</td>
+<td>160.129</td>
+<td>30</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-norte.html">Rio Grande do Norte</a></td>
+<td>sigilo</td>
+<td>125.301</td>
+<td>48</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="rio-grande-do-sul.html">Rio Grande do Sul</a></td>
+<td>36.310</td>
+<td>1.771.442</td>
+<td>141</td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="rio-de-janeiro.html">Rio de Janeiro</a></td>
+<td>sigilo</td>
+<td>251.297</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="rondonia.html">Rondônia</a></td>
+<td>2.348</td>
+<td>3.603.495</td>
+<td>40</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="roraima.html">Roraima</a></td>
+<td>sigilo</td>
+<td>132.829</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="santa-catarina.html">Santa Catarina</a></td>
+<td>6.335</td>
+<td>678.707</td>
+<td>69</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="sergipe.html">Sergipe</a></td>
+<td>sigilo</td>
+<td>354.288</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="sao-paulo.html">São Paulo</a></td>
+<td>9.919</td>
+<td>4.770.098</td>
+<td>70</td>
+<td>17</td>
+</tr>
+<tr>
+<td><a href="tocantins.html">Tocantins</a></td>
+<td>4.596</td>
+<td>1.508.103</td>
+<td>26</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Armazenagem no 1º semestre de 2026 e abate sob inspeção em 2025 (soma dos trimestres).<sup class="ref"><a href="#fonte-31" title="IBGE, Pesquisa de Estoques, tabela 278: capacidade útil dos armazéns, 1º semestre de 2026">31</a></sup><sup class="ref"><a href="#fonte-32" title="IBGE, Pesquisa Trimestral do Abate, tabela 1092: bovinos abatidos e estabelecimentos informantes, 2025">32</a></sup></p>
+</div></div>
+<section class="fontes"><h2 id="fontes">Fontes desta página</h2><ol><li id="fonte-1"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/51/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Mato Grosso</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/51/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-2"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/35/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em São Paulo</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/35/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-3"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/31/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Minas Gerais</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/31/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-4"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/41/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Paraná</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/41/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-5"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/52/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Goiás</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/52/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-6"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/43/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio Grande do Sul</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/43/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-7"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/29/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Bahia</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/29/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-8"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/50/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Mato Grosso do Sul</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/50/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-9"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/15/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Pará</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/15/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-10"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/32/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Espírito Santo</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/32/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-11"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/42/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Santa Catarina</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/42/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-12"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/17/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Tocantins</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/17/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-13"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/21/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Maranhão</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/21/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-14"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/11/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rondônia</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/11/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-15"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/26/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Pernambuco</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/26/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-16"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/22/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Piauí</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/22/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-17"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/23/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Ceará</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/23/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-18"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/27/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Alagoas</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/27/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-19"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/33/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio de Janeiro</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/33/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-20"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/24/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Rio Grande do Norte</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/24/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-21"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/13/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Amazonas</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/13/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-22"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/25/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Paraíba</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/25/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-23"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/28/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Sergipe</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/28/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-24"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/14/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Roraima</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/14/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-25"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/53/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Distrito Federal</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/53/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-26"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/12/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Acre</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/12/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-27"><a href="https://apisidra.ibge.gov.br/values/t/5457/n3/16/v/214,215/p/last%201/c782/all?formato=json" rel="noopener">IBGE, PAM (SIDRA 5457): quantidade e valor da produção por cultura em Amapá</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/5457/n3/16/v/214,215/p/last%201/c782/all?formato=json</span></li>
+<li id="fonte-28"><a href="https://apisidra.ibge.gov.br/values/t/3939/n3/all/v/105/p/last%201/c79/2670?formato=json" rel="noopener">IBGE, Pesquisa da Pecuária Municipal (SIDRA 3939): rebanho bovino por UF</a> <span class="fonte-meta">órgão oficial, ano 2025</span><span class="url-impressa">https://apisidra.ibge.gov.br/values/t/3939/n3/all/v/105/p/last%201/c79/2670?formato=json</span></li>
+<li id="fonte-29"><a href="https://comprerural.com/quanto-custa-comprar-uma-fazenda-pequena-no-brasil-em-2026-veja-os-precos-por-regiao/" rel="noopener">Compre Rural: Quanto custa comprar uma fazenda pequena no Brasil em 2026 (medianas estaduais do Atlas do Mercado de Terras 2025, do Incra)</a> <span class="fonte-meta">imprensa especializada, 2026 (referência de 2024)</span><span class="url-impressa">https://comprerural.com/quanto-custa-comprar-uma-fazenda-pequena-no-brasil-em-2026-veja-os-precos-por-regiao/</span></li>
+<li id="fonte-30"><a href="https://servicodados.ibge.gov.br/api/v3/agregados/6880/metadados" rel="noopener">IBGE, Censo Agropecuário 2017, tabela 6880: estabelecimentos e área por grupos de área total</a> <span class="fonte-meta">órgão oficial, 2017</span><span class="url-impressa">https://servicodados.ibge.gov.br/api/v3/agregados/6880/metadados</span></li>
+<li id="fonte-31"><a href="https://servicodados.ibge.gov.br/api/v3/agregados/278/metadados" rel="noopener">IBGE, Pesquisa de Estoques, tabela 278: capacidade útil dos armazéns, 1º semestre de 2026</a> <span class="fonte-meta">órgão oficial, 2026</span><span class="url-impressa">https://servicodados.ibge.gov.br/api/v3/agregados/278/metadados</span></li>
+<li id="fonte-32"><a href="https://servicodados.ibge.gov.br/api/v3/agregados/1092/metadados" rel="noopener">IBGE, Pesquisa Trimestral do Abate, tabela 1092: bovinos abatidos e estabelecimentos informantes, 2025</a> <span class="fonte-meta">órgão oficial, 2025</span><span class="url-impressa">https://servicodados.ibge.gov.br/api/v3/agregados/1092/metadados</span></li></ol></section>
+
+    <!--FONTES-->
+    
+    
+    <nav class="passos" aria-label="Página anterior e próxima">
+      <a class="ant" href="../regioes/polos.html">Anterior: Polos agrícolas</a>
+      <a class="prox" href="../regioes/mato-grosso.html">Próxima: Mato Grosso</a>
+    </nav>
+    
+  </article>
+</main>
+<dialog id="busca" aria-label="Busca"><form method="dialog"><label for="q">Buscar no manual</label><button value="fechar">Fechar</button></form><input id="q" type="search" autocomplete="off" placeholder="ex.: ferrugem, umidade, funrural"><ol id="resultados"></ol></dialog>
+<div id="dica" role="status" hidden></div>
+<div id="definicao" role="dialog" aria-live="polite" hidden><p id="def-titulo"></p><p id="def-texto"></p><button type="button" id="def-fechar">Fechar</button></div>
+<script src="../assets/js/glossario.js"></script>
+<script src="../assets/js/minisearch.js"></script>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/calc.js"></script>
+<script src="../assets/js/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('.calc input,.calc select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
